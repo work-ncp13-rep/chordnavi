@@ -1,0 +1,23 @@
+{
+ "name": "コードナビ ドラム",
+ "short_name": "ドラムナビ",
+ "description": "ドラム練習用。ノリの選択・跳ね具合・16ステップ入力・フィル・キメ・ブレイク・ドラム譜・テンポ自動アップ。",
+ "lang": "ja",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0c1320",
+ "theme_color": "#0c1320",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "ノリをえらぶ", "short_name": "ノリ", "url": "./?tab=nori", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+  {"name": "練習（テンポ自動アップ）", "short_name": "練習", "url": "./?tab=prac", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+  {"name": "16ステップで作る", "short_name": "つくる", "url": "./?tab=make", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+ ]
+}
