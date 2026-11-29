@@ -1,6 +1,6 @@
 // コードナビ ドラム service worker（drum/ の中だけを管理する。ギター版の sw.js とは別）
-const V = 'drumnavi-1d106fea26';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
+const V = 'drumnavi-ed4e2159b1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'sounds/drums.json'];
 const BASE = new URL('./', self.registration.scope).pathname;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 // 自分（drumnavi-）の古いキャッシュだけ消す。chordnavi- には触らない

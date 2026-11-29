@@ -13,7 +13,7 @@ html = (SRC / 'template.html').read_text(encoding='utf-8').replace('/*APP*/', js
 (D / 'index.html').write_text(html, encoding='utf-8')
 
 # オフライン用：中身が変わったらキャッシュ名も変わる
-files = ['index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
+files = ['index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'sounds/drums.json']
 h = hashlib.sha1()
 for f in files:
     p = D / f

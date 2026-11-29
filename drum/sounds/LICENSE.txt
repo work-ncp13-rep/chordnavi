@@ -1,0 +1,4 @@
+drums.json の音は FatBoy soundfont（https://fatboy.site）のドラム音を切り出し・モノラル化したものです。
+ライセンス：Creative Commons Attribution Share-Alike 3.0（https://creativecommons.org/licenses/by-sa/3.0/）
+取得元：midi-js-soundfonts（https://github.com/paulrosen/midi-js-soundfonts, FatBoy/percussion-mp3）
+この音のファイル（drums.json）も同じ CC BY-SA 3.0 で配布します。

@@ -4,13 +4,16 @@
 const A = {ctx:null};
 // キット（音色）。drumSyn がこの数値を読んで音を作る
 const KITS = {
-  std:  {n:'スタンダード', d:'くせのない基本の音', kick:[115,44,.38,.95,.18], sn:[2100,.2,.55,188,162,.38], hatF:[10000,7200], tom:1, lp:18000, rv:.07},
-  rock: {n:'ロック', d:'太いキックと鳴りの長いスネア', kick:[100,40,.48,1.05,.25], sn:[1800,.27,.66,172,150,.5], hatF:[9000,6400], tom:.85, lp:16000, rv:.1},
-  jazz: {n:'ジャズ', d:'小さめのキット。高めのチューニング', kick:[88,62,.3,.72,.1], sn:[2700,.16,.5,236,214,.34], hatF:[11000,8000], tom:1.25, lp:15000, rv:.12},
-  elec: {n:'エレクトロ', d:'打ち込み風（808・909系）', kick:[160,42,.62,1.05,.12], sn:'clap', hatF:[12000,8500], tom:.9, lp:19000, rv:.05, el:1},
-  lofi: {n:'ローファイ', d:'こもった古いレコードの音', kick:[105,48,.34,.95,.08], sn:[1900,.18,.5,180,160,.36], hatF:[8000,6000], tom:1, lp:3400, rv:.04},
+  real: {n:'スタジオ', d:'録音した生ドラム。いちばん自然な音', smp:1, lp:20000, rv:.1},
+  rock: {n:'ロック', d:'録音の生ドラム。太いキックと響くスネア、部屋鳴り多め', smp:1, map:{kick:'kick2', crash:'crash2'}, rate:{snare:.93, tomH:.92, tomM:.92, tomF:.92}, lp:19000, rv:.22},
+  jazz: {n:'ジャズ', d:'録音の生ドラムを小さめ・高めのチューニングに', smp:1, rate:{kick:1.3, snare:1.12, tomH:1.15, tomM:1.15, tomF:1.15, crash:1.08}, map:{crash:'splash'}, lp:15000, rv:.14},
+  lofi: {n:'ローファイ', d:'こもった古いレコードの音（録音サンプル）', smp:1, rate:{all:.9}, lp:3200, rv:.05},
+  elec: {n:'エレクトロ', d:'打ち込み風（808・909系の合成音）', kick:[160,42,.62,1.05,.12], sn:'clap', hatF:[12000,8500], tom:.9, lp:19000, rv:.05, el:1},
+  std:  {n:'シンセ', d:'合成音のドラム（軽い）', kick:[115,44,.38,.95,.18], sn:[2100,.2,.55,188,162,.38], hatF:[10000,7200], tom:1, lp:18000, rv:.07},
 };
-const kit = () => KITS[D.kit] || KITS.std;
+const kit = () => KITS[D.kit] || KITS.real;
+// 合成音の数値（録音キットの読み込み中は std の合成音で代わりに鳴らす）
+const synK = () => { const K = kit(); return K.smp ? KITS.std : K; };
 
 function ac() {
   if (!A.ctx) {
@@ -23,12 +26,16 @@ function ac() {
     comp.threshold.value = -12; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = .003; comp.release.value = .18;
     comp.connect(ctx.destination);
     A.comp = comp; A.master = ctx.createGain(); A.master.gain.value = .95; A.master.connect(comp);
-    A.kf = ctx.createBiquadFilter(); A.kf.type = 'lowpass'; A.kf.Q.value = .4; A.kf.connect(A.master);
+    // ドラムのまとめ用コンプ（音の粒をそろえる）
+    A.dc = ctx.createDynamicsCompressor(); A.dc.threshold.value = -16; A.dc.knee.value = 8; A.dc.ratio.value = 3; A.dc.attack.value = .012; A.dc.release.value = .12;
+    A.dc.connect(A.master);
+    A.kf = ctx.createBiquadFilter(); A.kf.type = 'lowpass'; A.kf.Q.value = .4; A.kf.connect(A.dc);
     A.gD = ctx.createGain(); A.gD.connect(A.kf);
     A.gC = ctx.createGain(); A.gC.connect(A.master);           // クリック（ドラム抜きでも鳴る）
     A.rv = ctx.createConvolver();
-    const sr = ctx.sampleRate, ir = ctx.createBuffer(2, Math.floor(sr * 1.2), sr);
-    for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3); }
+    // 部屋の響き：左右で別々の、高音を少し丸めた短い残響
+    const sr = ctx.sampleRate, ir = ctx.createBuffer(2, Math.floor(sr * .9), sr), pre = Math.floor(sr * .008);
+    for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); let lp = 0; for (let i = pre; i < x.length; i++) { const k = (i - pre) / (x.length - pre); lp += ((Math.random() * 2 - 1) - lp) * (.55 - .35 * k); x[i] = lp * Math.pow(1 - k, 2.4); } }
     A.rv.buffer = ir; A.rvG = ctx.createGain(); A.rv.connect(A.rvG); A.rvG.connect(A.master);
     const snd = ctx.createGain(); snd.gain.value = 1; A.kf.connect(snd); snd.connect(A.rv);
     A.dst = {gD:[A.kf], gC:[A.master]};
@@ -74,7 +81,9 @@ function applyKit() {
   const K = kit();
   A.kf.frequency.setTargetAtTime(K.lp, A.ctx.currentTime, .02);
   A.rvG.gain.setTargetAtTime(K.rv * 2.2, A.ctx.currentTime, .02);
-  if (DRB.kit !== D.kit) { DRB.b = {}; DRB.ready = false; DRB.kit = D.kit; setTimeout(prepDrums, 200); }
+  if (K.smp) loadSmp();
+  const sk = K.smp ? 'std' : D.kit;
+  if (DRB.kit !== sk) { DRB.b = {}; DRB.ready = false; DRB.kit = sk; setTimeout(prepDrums, 200); }
 }
 
 function nz(t, dur, type, f, q, vel, att) {
@@ -112,7 +121,7 @@ const PART = {kick:'kick', snare:'snare', gs:'snare', rim:'snare', clap:'snare',
 const DRB = {b:{}, ready:false, busy:false, kit:null};
 async function prepDrums() {
   if (DRB.busy || DRB.ready || !A.ctx || !window.OfflineAudioContext) return;
-  DRB.busy = true; const sr = A.ctx.sampleRate, built = {}, want = D.kit;
+  DRB.busy = true; const sr = A.ctx.sampleRate, built = {}, want = DRB.kit;
   try {
     for (const [k, len] of Object.entries(DRLEN)) {
       built[k] = [];
@@ -123,22 +132,24 @@ async function prepDrums() {
         built[k].push(await off.startRendering());
       }
     }
-    if (A.ctx && A.ctx.sampleRate === sr && D.kit === want) { DRB.b = built; DRB.ready = true; }
+    if (A.ctx && A.ctx.sampleRate === sr && DRB.kit === want) { DRB.b = built; DRB.ready = true; }
   } catch (e) {}
   DRB.busy = false;
-  if (!DRB.ready && D.kit !== want) prepDrums();
+  if (!DRB.ready && DRB.kit !== want) prepDrums();
 }
 // 1打を予約する。パート抜き・ドラム抜きはここで止める
 function drum(k, t, v = 1) {
   if (k === 'gs') k = 'snare';
   const p = PART[k]; if (p && D.mute[p]) return;
   t += (Math.random() - .5) * .004 * (1 + D.hum * 3); v *= .92 + Math.random() * .16 * (1 + D.hum);
+  const K = kit();
+  if (K.smp && SMPD.ready && k !== 'brush') { playSmp(k, Math.max(t, A.ctx.currentTime), v, K); return; }
   const vs = DRB.ready && DRB.b[k];
   if (vs) { const s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = vs[Math.floor(Math.random() * vs.length)]; g.gain.value = Math.min(1.3, v); s.connect(g); g.connect(A.gD); s.start(Math.max(t, 0)); return; }
   drumSyn(k, Math.max(t, A.ctx.currentTime), v);
 }
 function drumSyn(k, t, v) {
-  const K = kit(), el = !!K.el, T = K.tom;
+  const K = synK(), el = !!K.el, T = K.tom;
   switch (k) {
     case 'kick': { const [f0, f1, d, a, cl] = K.kick; tn(t, 'sine', f0, f1, d, v * a); nz(t, .014, 'highpass', 2500, .7, v * cl); if (el) tn(t, 'triangle', 60, 40, d, v * .3); break; }
     case 'snare':
@@ -167,6 +178,55 @@ function drumSyn(k, t, v) {
 }
 // クリック（メトロノーム）。ドラムとは別の通り道なので、ドラム抜きでも鳴る
 function click(t, one) { tn(t, 'sine', one ? 1900 : 1300, one ? 1900 : 1300, .05, one ? .55 : .38, A.gC); }
+
+/* ===== 録音サンプル（FatBoy soundfont, CC BY-SA 3.0） =====
+   1つの音を、強さに合わせて音量と明るさを変えて鳴らす（弱いほどこもる）。左右の位置はたたく人から見た配置。 */
+const SMPD = {state:'', ready:false, b:{}, off:{}};
+const SGAIN = {kick:1, kick2:1, snare:1.4, snare2:1.3, rim:1.3, clap:1.2, hat:2.6, hatL:2.4, pedal:2, hatO:2.6, tomH:1.2, tomM:1.2, tomF:1.25, crash:1.6, crash2:1.6, splash:1.5, ride:1.25, bell:1.3, cow:1.1};
+const SPAN = {hat:-.32, hatL:-.32, hatO:-.32, pedal:-.25, crash:-.4, splash:-.15, ride:.38, bell:.38, tomH:-.12, tomM:.08, tomF:.3, cow:.2};
+const DARK = new Set(['kick', 'snare', 'rim', 'tomH', 'tomM', 'tomF']);
+function decodeB64(b64) {
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Promise((res, rej) => A.ctx.decodeAudioData(u.buffer, res, rej));
+}
+// mp3 の頭に入る無音（エンコーダの遅れ）を測って、音の立ち上がりから鳴らす
+function onset(buf) {
+  const d = buf.getChannelData(0); let pk = 0;
+  for (let i = 0; i < Math.min(d.length, 8000); i++) pk = Math.max(pk, Math.abs(d[i]));
+  for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > pk * .04) return Math.max(0, i / buf.sampleRate - .0005);
+  return 0;
+}
+async function loadSmp() {
+  if (SMPD.state || !A.ctx) return;
+  SMPD.state = 'loading';
+  try {
+    const j = await (await fetch('sounds/drums.json')).json();
+    await Promise.all(Object.entries(j.smp).map(async ([k, b]) => { const buf = await decodeB64(b); SMPD.b[k] = buf; SMPD.off[k] = onset(buf); }));
+    SMPD.ready = true; SMPD.state = 'ready';
+  } catch (e) { SMPD.state = 'err'; }
+}
+function playSmp(k, t, v, K) {
+  const ctx = A.ctx;
+  let name = (K.map && K.map[k]) || k, cut = 0;
+  if (k === 'hatL') { name = 'hatO'; cut = .19; }
+  const buf = SMPD.b[name]; if (!buf) { drumSyn(k, t, v); return; }
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf;
+  s.playbackRate.value = (K.rate && (K.rate[k] || K.rate.all)) || 1;
+  const vv = Math.min(1.25, v), gain = Math.pow(vv, 1.2) * (SGAIN[name] || 1.2);
+  g.gain.setValueAtTime(gain, t);
+  let node = s;
+  if (DARK.has(k)) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600 + 17000 * Math.pow(Math.min(1, vv), 2); f.Q.value = .5; s.connect(f); node = f; }
+  node.connect(g);
+  let out = g;
+  if (ctx.createStereoPanner && SPAN[k]) { const p = ctx.createStereoPanner(); p.pan.value = SPAN[k]; g.connect(p); out = p; }
+  out.connect(A.gD);
+  // ハイハット：閉じる音が来たら、鳴っているオープンを止める（チョーク）
+  if (/^(hat|hatL|pedal)$/.test(k) && A.openHat && A.openHat.t < t) { const o = A.openHat.g.gain; o.cancelScheduledValues(t); o.setTargetAtTime(0, t, .012); A.openHat = null; }
+  if (k === 'hatO') A.openHat = {g, t};
+  s.start(t, SMPD.off[name] || 0);
+  if (cut) { g.gain.setValueAtTime(gain, t + cut * .5); g.gain.exponentialRampToValueAtTime(.0005, t + cut); s.stop(t + cut + .03); }
+}
 
 /* 先読み予約のタイマー。画面が重くても止まらないよう Worker で回す（ギター版と同じ） */
 const TPB = 12;

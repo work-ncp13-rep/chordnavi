@@ -11,7 +11,7 @@ const SONG_TPL = {
 };
 const tplSecs = id => SONG_TPL[id].secs.map(([n, bars, k, en]) => ({n, bars, k, en, pat:'', kime:[0, 6, 12], kHat:false}));
 const D0 = () => ({
-  v:1, pat:'8beat', bpm:112, sw:.5, su:.5, hat:.35, ghost:.5, hum:.25, kit:'std', vol:.9, cvol:.7,
+  v:1, pat:'8beat', bpm:112, sw:.5, su:.5, hat:.35, ghost:.5, hum:.25, kit:'real', kv:2, vol:.9, cvol:.7,
   click:false, count:true, nodrum:false, nodClick:true, mute:{kick:0, snare:0, hat:0, cym:0, tom:0},
   fill:{on:true, every:4, len:2}, loopBars:4,
   song:{on:false, secs:tplSecs('pop')},
@@ -28,6 +28,8 @@ function load() {
       for (const k of ['mute', 'fill', 'song', 'tr', 'ed']) D[k] = Object.assign(d[k] || {}, x[k] || {});
       // 前回の「ドラム抜き」は持ち越さない（開いて音が出ないと困る）
       D.nodrum = false;
+      // 録音キットを追加した版より前の保存：合成音のままなら スタジオ（録音）に切り替える
+      if (!x.kv) { if (x.kit === 'std') D.kit = 'real'; D.kv = 2; }
     }
   } catch (e) {}
 }

@@ -1,7 +1,7 @@
 /* ===== 画面・操作 ===== */
 const ED = {live:true, col:-1};
 const ICON = {play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor"/></svg>', stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>'};
-const VER = 'drum 0.1（2026-11-28）';
+const VER = 'drum 0.2（2026-11-29）';
 const pc = v => Math.round(v * 100);
 const swName = r => r < .53 ? 'ストレート' : r < .62 ? '少し跳ねる' : r < .71 ? 'シャッフル' : 'ハード';
 const hatName = h => h < .15 ? 'ぜんぶ閉じる' : h < .5 ? 'ふつう' : h < .65 ? 'ゆるめ' : h < .85 ? '終わりで開く' : '裏で開く';
@@ -321,7 +321,8 @@ function menuSheet() {
     <p>② 「構成」で曲の流れ（イントロ・Aメロ・サビ…）を作ると、フィル・キメ・ブレイク・ソロ区間が入ります。</p>
     <p>③ 「練習」でテンポの自動アップ、ドラム抜き（譜面だけ見て自分でたたく）、パート抜き。</p>
     <p>④ 「つくる」の16ステップで自分のノリを打ち込み、「ノリに登録」。</p>
-    <p>iPhoneで音が出ないときは、本体の消音スイッチを確認してください。</p></div>
+    <p>iPhoneで音が出ないときは、本体の消音スイッチを確認してください。</p>
+    <h5>音源</h5><p>録音キットの音：FatBoy soundfont（CC BY-SA 3.0, fatboy.site）を切り出して使用。</p></div>
     <div class="btns"><a class="btn" href="../" style="display:inline-flex;align-items:center;text-decoration:none">ギター版を開く</a><button class="btn dan" data-m="reset">設定を初期化</button></div>
     <p class="hint">${VER}</p>`, e => {
     if (e.type !== 'click') return;
