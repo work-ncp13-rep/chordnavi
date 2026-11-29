@@ -144,7 +144,9 @@ function drum(k, t, v = 1) {
   if (k === 'gs') k = 'snare';
   const p = PART[k]; if (p && D.mute[p]) return;
   if (p && D.pv) v *= D.pv[p] ?? 1;
-  t += (Math.random() - .5) * .004 * (1 + D.hum * 3); v *= .92 + Math.random() * .16 * (1 + D.hum);
+  // 人間っぽさ：0 ならタイミングは完全にジャスト（強さだけごく少し揺らす）
+  if (D.hum > 0) t += (Math.random() - .5) * .014 * D.hum;
+  v *= 1 + (Math.random() - .5) * (.06 + .2 * D.hum);
   const K = kit();
   if (K.smp && SMPD.ready && k !== 'brush') { playSmp(k, Math.max(t, A.ctx.currentTime), v, K); return; }
   const vs = DRB.ready && DRB.b[k];
@@ -184,7 +186,7 @@ function click(t, one) { tn(t, 'sine', one ? 1900 : 1300, one ? 1900 : 1300, .05
 
 /* ===== 録音サンプル（FatBoy soundfont, CC BY-SA 3.0） =====
    1つの音を、強さに合わせて音量と明るさを変えて鳴らす（弱いほどこもる）。左右の位置はたたく人から見た配置。 */
-const SMPD = {state:'', ready:false, b:{}, off:{}};
+const SMPD = {state:'', ready:false, b:{}, off:{}, hp:{}};
 const SGAIN = {kick:1, kick2:1, snare:1.4, snare2:1.3, rim:1.3, clap:1.2, hat:2.6, hatL:2.4, pedal:2, hatO:2.6, tomH:1.2, tomM:1.2, tomF:1.25, crash:1.6, crash2:1.6, splash:1.5, ride:1.25, bell:1.3, cow:1.1};
 const SPAN = {hat:-.32, hatL:-.32, hatO:-.32, pedal:-.25, crash:-.4, splash:-.15, ride:.38, bell:.38, tomH:-.12, tomM:.08, tomF:.3, cow:.2};
 const DARK = new Set(['kick', 'snare', 'rim', 'tomH', 'tomM', 'tomF']);
@@ -200,12 +202,19 @@ function onset(buf) {
   for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > pk * .04) return Math.max(0, i / buf.sampleRate - .0005);
   return 0;
 }
+// 音が「聞こえ始める」点（ピークの半分に届くまでの時間）。この分だけ早く鳴らして、拍ぴったりに聞こえるようにする
+function halfPeak(buf, off) {
+  const d = buf.getChannelData(0), sr = buf.sampleRate, s0 = Math.round(off * sr), n = Math.min(d.length, s0 + Math.round(sr * .06));
+  let pk = 0; for (let i = s0; i < n; i++) pk = Math.max(pk, Math.abs(d[i]));
+  for (let i = s0; i < n; i++) if (Math.abs(d[i]) >= pk * .5) return (i - s0) / sr;
+  return 0;
+}
 async function loadSmp() {
   if (SMPD.state || !A.ctx) return;
   SMPD.state = 'loading';
   try {
     const j = await (await fetch('sounds/drums.json')).json();
-    await Promise.all(Object.entries(j.smp).map(async ([k, b]) => { const buf = await decodeB64(b); SMPD.b[k] = buf; SMPD.off[k] = onset(buf); }));
+    await Promise.all(Object.entries(j.smp).map(async ([k, b]) => { const buf = await decodeB64(b); SMPD.b[k] = buf; SMPD.off[k] = onset(buf); SMPD.hp[k] = halfPeak(buf, SMPD.off[k]); }));
     SMPD.ready = true; SMPD.state = 'ready';
   } catch (e) { SMPD.state = 'err'; }
 }
@@ -227,7 +236,8 @@ function playSmp(k, t, v, K) {
   // ハイハット：閉じる音が来たら、鳴っているオープンを止める（チョーク）
   if (/^(hat|hatL|pedal)$/.test(k) && A.openHat && A.openHat.t < t) { const o = A.openHat.g.gain; o.cancelScheduledValues(t); o.setTargetAtTime(0, t, .012); A.openHat = null; }
   if (k === 'hatO') A.openHat = {g, t};
-  s.start(t, SMPD.off[name] || 0);
+  const rate = s.playbackRate.value, lead = (SMPD.hp[name] || 0) / rate;
+  s.start(Math.max(ctx.currentTime, t - lead), SMPD.off[name] || 0);
   if (cut) { g.gain.setValueAtTime(gain, t + cut * .5); g.gain.exponentialRampToValueAtTime(.0005, t + cut); s.stop(t + cut + .03); }
 }
 

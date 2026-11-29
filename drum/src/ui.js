@@ -1,14 +1,14 @@
 /* ===== 画面・操作 ===== */
 const ED = {live:true, col:-1};
 const ICON = {play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor"/></svg>', stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>'};
-const VER = 'drum 0.3（2026-11-29）';
+const VER = 'drum 0.4（2026-11-29）';
 const pc = v => Math.round(v * 100);
 const swName = r => r < .53 ? 'ストレート' : r < .62 ? '少し跳ねる' : r < .71 ? 'シャッフル' : 'ハード';
 const hatName = h => h < .15 ? 'ぜんぶ閉じる' : h < .5 ? 'ふつう' : h < .65 ? 'ゆるめ' : h < .85 ? '終わりで開く' : '裏で開く';
 const ghostName = g => g <= .02 ? 'なし' : g < .35 ? '少なめ' : g <= .6 ? 'ふつう' : '多め';
 const revName = r => r < .02 ? 'なし' : r < .18 ? '少し' : r < .4 ? 'ふつう' : r < .7 ? '多め' : 'たっぷり';
 const PVROWS = [['kick', 'キック'], ['snare', 'スネア'], ['hat', 'ハイハット'], ['tom', 'タム'], ['cym', 'シンバル']];
-const humName = h => h < .05 ? '機械的' : h < .4 ? '少し' : 'たっぷり';
+const humName = h => h < .02 ? 'ジャスト' : h < .4 ? '少し揺れる' : 'たっぷり揺れる';
 
 /* 部品 */
 const tg = (id, on, label, sub) => `<div class="tg"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><button class="sw" data-tg="${id}" aria-pressed="${!!on}" aria-label="${esc(label)}"></button></div>`;
@@ -40,6 +40,7 @@ function paneSound() {
     ${slider('ghost', 'ゴースト', 0, 100, 1, pc(D.ghost), ghostName(D.ghost))}
     ${hint('ゴースト＝小さく入れるスネア。左でなし、右に行くほど大きく・数も増えます。')}
     ${slider('hum', '人間っぽさ', 0, 100, 1, pc(D.hum), humName(D.hum))}
+    ${hint('0＝タイミングぴったり（練習向け）。右に行くほど、人がたたくような小さなずれが入ります。')}
   </div>
   <div class="sec"><h3>響き（リバーブ）</h3>${slider('rev', '響き', 0, 100, 1, pc(D.rev), revName(D.rev))}${hint('左に行くほど、乾いたスタジオの音。右に行くほど、広い部屋で鳴らした感じ。')}</div>
   <div class="sec"><h3>パートごとの音量</h3>${PVROWS.map(([k, n]) => slider('pv_' + k, n, 0, 150, 1, pc(D.pv[k]), pc(D.pv[k]))).join('')}

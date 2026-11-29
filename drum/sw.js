@@ -1,5 +1,5 @@
 // コードナビ ドラム service worker（drum/ の中だけを管理する。ギター版の sw.js とは別）
-const V = 'drumnavi-6f1061ec64';
+const V = 'drumnavi-1a53cdbb63';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'sounds/drums.json'];
 const BASE = new URL('./', self.registration.scope).pathname;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
