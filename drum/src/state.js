@@ -12,7 +12,7 @@ const SONG_TPL = {
 const tplSecs = id => SONG_TPL[id].secs.map(([n, bars, k, en]) => ({n, bars, k, en, pat:'', kime:[0, 6, 12], kHat:false}));
 const D0 = () => ({
   v:1, pat:'8beat', bpm:112, sw:.5, su:.5, hat:.35, ghost:.5, hum:.25, kit:'real', kv:2, vol:.9, cvol:.7,
-  click:false, count:true, nodrum:false, nodClick:true, mute:{kick:0, snare:0, hat:0, cym:0, tom:0},
+  click:false, count:true, nodrum:false, nodClick:true, mute:{kick:0, snare:0, hat:0, cym:0, tom:0}, pv:{kick:1, snare:1, hat:1, cym:1, tom:1}, rev:.25,
   fill:{on:true, every:4, len:2}, loopBars:4,
   song:{on:false, secs:tplSecs('pop')},
   tr:{on:false, from:80, to:120, step:5, every:2},
@@ -25,7 +25,7 @@ function load() {
     const x = JSON.parse(localStorage.getItem(DKEY) || 'null');
     if (x && x.v === 1) {
       const d = D0(); D = Object.assign(d, x);
-      for (const k of ['mute', 'fill', 'song', 'tr', 'ed']) D[k] = Object.assign(d[k] || {}, x[k] || {});
+      for (const k of ['mute', 'pv', 'fill', 'song', 'tr', 'ed']) D[k] = Object.assign(d[k] || {}, x[k] || {});
       // 前回の「ドラム抜き」は持ち越さない（開いて音が出ないと困る）
       D.nodrum = false;
       // 録音キットを追加した版より前の保存：合成音のままなら スタジオ（録音）に切り替える

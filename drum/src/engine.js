@@ -76,11 +76,13 @@ function setVols() {
   A.gD.gain.setTargetAtTime(D.nodrum ? 0 : D.vol * .85, t, .03);
   A.gC.gain.setTargetAtTime(D.cvol, t, .03);
 }
+// 響き（リバーブ）の量。D.rev＝0〜1（.25が標準）
+function setRev() { if (A.ctx) A.rvG.gain.setTargetAtTime(kit().rv * 4 * D.rev, A.ctx.currentTime, .03); }
 function applyKit() {
   if (!A.ctx) return;
   const K = kit();
   A.kf.frequency.setTargetAtTime(K.lp, A.ctx.currentTime, .02);
-  A.rvG.gain.setTargetAtTime(K.rv * 2.2, A.ctx.currentTime, .02);
+  setRev();
   if (K.smp) loadSmp();
   const sk = K.smp ? 'std' : D.kit;
   if (DRB.kit !== sk) { DRB.b = {}; DRB.ready = false; DRB.kit = sk; setTimeout(prepDrums, 200); }
@@ -141,6 +143,7 @@ async function prepDrums() {
 function drum(k, t, v = 1) {
   if (k === 'gs') k = 'snare';
   const p = PART[k]; if (p && D.mute[p]) return;
+  if (p && D.pv) v *= D.pv[p] ?? 1;
   t += (Math.random() - .5) * .004 * (1 + D.hum * 3); v *= .92 + Math.random() * .16 * (1 + D.hum);
   const K = kit();
   if (K.smp && SMPD.ready && k !== 'brush') { playSmp(k, Math.max(t, A.ctx.currentTime), v, K); return; }

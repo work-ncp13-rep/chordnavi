@@ -1,11 +1,13 @@
 /* ===== 画面・操作 ===== */
 const ED = {live:true, col:-1};
 const ICON = {play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor"/></svg>', stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>'};
-const VER = 'drum 0.2（2026-11-29）';
+const VER = 'drum 0.3（2026-11-29）';
 const pc = v => Math.round(v * 100);
 const swName = r => r < .53 ? 'ストレート' : r < .62 ? '少し跳ねる' : r < .71 ? 'シャッフル' : 'ハード';
 const hatName = h => h < .15 ? 'ぜんぶ閉じる' : h < .5 ? 'ふつう' : h < .65 ? 'ゆるめ' : h < .85 ? '終わりで開く' : '裏で開く';
 const ghostName = g => g <= .02 ? 'なし' : g < .35 ? '少なめ' : g <= .6 ? 'ふつう' : '多め';
+const revName = r => r < .02 ? 'なし' : r < .18 ? '少し' : r < .4 ? 'ふつう' : r < .7 ? '多め' : 'たっぷり';
+const PVROWS = [['kick', 'キック'], ['snare', 'スネア'], ['hat', 'ハイハット'], ['tom', 'タム'], ['cym', 'シンバル']];
 const humName = h => h < .05 ? '機械的' : h < .4 ? '少し' : 'たっぷり';
 
 /* 部品 */
@@ -39,7 +41,10 @@ function paneSound() {
     ${hint('ゴースト＝小さく入れるスネア。左でなし、右に行くほど大きく・数も増えます。')}
     ${slider('hum', '人間っぽさ', 0, 100, 1, pc(D.hum), humName(D.hum))}
   </div>
-  <div class="sec"><h3>音量</h3>${slider('vol', 'ドラム', 0, 100, 1, pc(D.vol), pc(D.vol))}${slider('cvol', 'クリック', 0, 100, 1, pc(D.cvol), pc(D.cvol))}</div>`;
+  <div class="sec"><h3>響き（リバーブ）</h3>${slider('rev', '響き', 0, 100, 1, pc(D.rev), revName(D.rev))}${hint('左に行くほど、乾いたスタジオの音。右に行くほど、広い部屋で鳴らした感じ。')}</div>
+  <div class="sec"><h3>パートごとの音量</h3>${PVROWS.map(([k, n]) => slider('pv_' + k, n, 0, 150, 1, pc(D.pv[k]), pc(D.pv[k]))).join('')}
+    ${hint('100が標準。150まで上げられます。')}<div class="btns"><button class="btn" data-act="pvReset">パートの音量を元に戻す</button></div></div>
+  <div class="sec"><h3>全体の音量</h3>${slider('vol', 'ドラム', 0, 100, 1, pc(D.vol), pc(D.vol))}${slider('cvol', 'クリック', 0, 100, 1, pc(D.cvol), pc(D.cvol))}</div>`;
 }
 function paneSong() {
   let h = `<div class="sec">${tg('songOn', D.song.on, '構成どおりに演奏する', 'オフのときは同じノリをくり返します')}`;
@@ -194,6 +199,8 @@ const SL = {
   sw:v => { let r = v / 100; if (Math.abs(r - .67) < .02) r = .67; D.sw = r; return `${pc(r)}% ${swName(r)}`; },
   hat:v => { D.hat = v / 100; return hatName(D.hat); }, ghost:v => { D.ghost = v / 100; return ghostName(D.ghost); },
   hum:v => { D.hum = v / 100; return humName(D.hum); },
+  rev:v => { D.rev = v / 100; setRev(); return revName(D.rev); },
+  ...Object.fromEntries(['kick', 'snare', 'hat', 'tom', 'cym'].map(k => ['pv_' + k, v => { D.pv[k] = v / 100; return v; }])),
   vol:v => { D.vol = v / 100; setVols(); return v; }, cvol:v => { D.cvol = v / 100; setVols(); return v; },
 };
 const ST = {
@@ -226,6 +233,7 @@ function paneClick(e) {
 }
 const ACT = {
   sec:t => secSheet(+t.dataset.i),
+  pvReset:() => { D.pv = {kick:1, snare:1, hat:1, cym:1, tom:1}; save(); renderPane(); },
   secAdd:() => { D.song.secs.push({n:'Aメロ', bars:4, k:'play', en:'mid', pat:'', kime:[0, 6, 12], kHat:false}); relive(); renderAll(); secSheet(D.song.secs.length - 1); },
   edClear:() => { const old = JSON.stringify(D.ed.cells); D.ed.cells = {}; D.ed.from = null; save(); renderAll(); toast('消しました', '元に戻す', () => { D.ed.cells = JSON.parse(old); save(); renderAll(); }); },
   edLoad:quiet => {
@@ -259,6 +267,7 @@ const ACT = {
 function paneInput(e) {
   const t = e.target; if (!t.dataset.sl) return;
   const out = SL[t.dataset.sl](+t.value); $('#o_' + t.dataset.sl).textContent = out; save();
+  if (e.type === 'change' && !P.on && t.dataset.sl.startsWith('pv_')) pv({kick:'kick', snare:'snare', hat:'hat', tom:'tomM', cym:'crash'}[t.dataset.sl.slice(3)], .85);
   if (!P.ui) renderStage();
 }
 
@@ -347,6 +356,7 @@ function repeatBtn(el, fn) {
 function bind() {
   $('#pane').addEventListener('click', paneClick);
   $('#pane').addEventListener('input', paneInput);
+  $('#pane').addEventListener('change', paneInput);
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; setTab(b.dataset.t); });
   $('.vsw').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; D.view = b.dataset.v; save(); renderStage(); });
   $('#map').addEventListener('click', e => { const b = e.target.closest('[data-msec]'); if (b) secSheet(+b.dataset.msec); });
