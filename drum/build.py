@@ -8,8 +8,14 @@ SRC = D / 'src'
 # 結合の順番（function 宣言はどこからでも呼べる。const は宣言より前に使わないこと）
 ORDER = ['state.js', 'engine.js', 'patterns.js', 'seq.js', 'notation.js', 'ui.js']
 
-js = '\n'.join((SRC / f).read_text(encoding='utf-8') for f in ORDER)
+import sys
+# --test <出力先>：改善コメント機能（feedback.js）を入れたテスト版を別の場所に作る（公開用の drum/ には出さない）
+TEST = sys.argv[sys.argv.index('--test') + 1] if '--test' in sys.argv else None
+js = '\n'.join((SRC / f).read_text(encoding='utf-8') for f in ORDER + (['feedback.js'] if TEST else []))
 html = (SRC / 'template.html').read_text(encoding='utf-8').replace('/*APP*/', js)
+if TEST:
+    html = html.replace('<title>コードナビ ドラム</title>', '<title>コードナビ ドラム（テスト版）</title>')
+    pathlib.Path(TEST).write_text(html, encoding='utf-8'); print('built test', TEST); sys.exit()
 (D / 'index.html').write_text(html, encoding='utf-8')
 
 # オフライン用：中身が変わったらキャッシュ名も変わる
