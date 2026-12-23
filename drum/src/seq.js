@@ -144,10 +144,16 @@ function start(from = 0) {
   P.vis = []; P.bars.clear(); P.now = null; P.bpmUp = 0;
   if (D.tr.on) { D.bpm = D.tr.from; save(); }
   P.next = A.ctx.currentTime + .12;
-  P.on = P.ui = true; clockOn(true); sched();
+  P.on = P.ui = true; P.logT = Date.now(); clockOn(true); sched();
   onPlayState();
 }
+// 練習の記録：ギター版の「今日の練習」と同じ場所に、その日のドラムの時間を足す（10秒以上）
+function logPlay() {
+  const s = P.logT ? Math.round((Date.now() - P.logT) / 1000) : 0; P.logT = 0; if (s < 10 || s > 7200) return;
+  try { const o = JSON.parse(localStorage.getItem('chordnavi-plog') || '{}') || {}, t = new Date(), d = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); o.days = o.days || {}; const x = o.days[d] = o.days[d] || {}; x.d = (x.d || 0) + s; localStorage.setItem('chordnavi-plog', JSON.stringify(o)); } catch (e) {}
+}
 function stop() {
+  logPlay();
   P.on = P.ui = false; clockOn(false); swapBuses(); P.now = null; P.vis = [];
   onPlayState();
 }
