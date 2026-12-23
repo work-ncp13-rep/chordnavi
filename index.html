@@ -7146,7 +7146,7 @@ function ptTick() {
   }
   if (P.ui) requestAnimationFrame(ptTick);
 }
-function ptAll(force) { const a = $('#ptab'), b = $('#stTab'); document.body.dataset.pan = S.pan; if (a) a.hidden = S.pan !== 'tab'; if (b) b.hidden = !((S.ui.stv || 'sheet') === 'sheet' && S.solo.mode !== 'off' && (S.pan === 'tab' || soloOn()) && adlBars()); ptDraw('ptab', force); const y = $('#ptWhy'); if (y && !y.firstChild) ptWhy(); if (!$('#stage').hidden) ptDraw('stTab', force); }
+function ptAll(force) { const a = $('#ptab'), b = $('#stTab'); document.body.dataset.pan = S.pan; if (a) a.hidden = S.pan !== 'tab'; if (b) b.hidden = !((S.ui.stv || 'sheet') === 'sheet' && S.solo.mode !== 'off' && (S.pan === 'tab' || soloOn()) && adlBars()); if (PT.pan !== S.pan) { PT.pan = S.pan; barsFit(); } ptDraw('ptab', force); const y = $('#ptWhy'); if (y && !y.firstChild) ptWhy(); if (!$('#stage').hidden) ptDraw('stTab', force); }
 addEventListener('resize', () => { clearTimeout(PT.rz); PT.rz = setTimeout(() => { ptAll(); barsFit(); }, 120); });
 // 1小節だけ試聴（触ったときだけ）
 function ptHear(bar) {
