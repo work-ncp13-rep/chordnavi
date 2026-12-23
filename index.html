@@ -885,21 +885,22 @@ body[data-turn=me] .gbar,body[data-turn=me] .dock{background:#0f5c3f;border-colo
 .bars.fitb{overflow-y:auto}.bars.fitb .bar{min-height:0;height:var(--rh);margin:1px 0 2px;overflow:hidden}.bars.fitb .ch{padding:0 1px 0 3px;display:block;min-height:0;overflow:hidden;white-space:nowrap}.bars.fitb .ch .r{font-size:clamp(16px,calc(var(--rh)*.6),40px)}.bars.fitb .ch .a{font-size:clamp(12px,calc(var(--rh)*.4),26px)}.bars.fitb .ch .s{font-size:clamp(12px,calc(var(--rh)*.33),22px)}.bars.fitb .ch .b{font-size:clamp(12px,calc(var(--rh)*.33),22px)}
 .bars.cmpb .ch .scl,.bars.cmpb .ch .bt,.bars.cmpb .bar::after{display:none!important}.bars.cmpb .ch{line-height:calc(var(--rh) - 1px)!important}.bars.cmpb .ch>*{line-height:1}.bars.cmpb .sim{font-size:15px;padding:0;line-height:1}.bars.cmpb .plus{margin:0 2px;font-size:16px}
 .bars.fitb .bar.lab{margin-top:1px}.bars.cmpb .bar.lab::before{top:0!important;right:3px!important;left:auto!important;font-size:12px!important;line-height:1!important;background:none!important;padding:0!important;opacity:.8}
+.bars.fitb .bar:has(.ch~.ch) .ch .r{font-size:clamp(15px,calc(var(--rh)*.45),30px)}.bars.fitb .bar:has(.ch~.ch) .ch .a,.bars.fitb .bar:has(.ch~.ch) .ch .s{font-size:clamp(11px,calc(var(--rh)*.26),20px);letter-spacing:-.04em}
 .bars.fitb .bar.now{background-color:color-mix(in srgb,var(--mc) 24%,transparent)}
 .st-sheet.fitb .bar{min-height:0}.st-sheet{align-content:start;grid-auto-rows:auto}
 .ptab{flex:none;margin:0 10px 6px;min-width:0}.ptab[hidden]{display:none}.ptab .note{margin:6px 2px}
 .ptr{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;margin-bottom:4px;overflow:hidden}.ptr svg{display:block;width:100%;height:auto}.ptr.now{border-color:var(--mc)}.ptr:not(.now) svg{opacity:.82}
-.ptr em{position:absolute;right:4px;bottom:2px;font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}.ptr.now em{color:var(--mc)}
+.ptr em{position:absolute;right:24px;top:1px;font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}.ptr.now em{color:var(--mc)}
 .ptab text{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;fill:var(--ink)}.ptab .pl{font-size:12px;fill:var(--mute)}.ptab .pc{font:700 17px Kalam,"Zen Kaku Gothic New",cursive}.ptab .pn{font-size:12px;fill:var(--mute)}.ptab .pp{font-size:12px;fill:var(--mute)}.ptab .pr{font-size:13px;fill:var(--mute)}.ptab .p3{font-size:12px;fill:var(--mute)}
 .ptab .ps{stroke:var(--rule);stroke-width:1;opacity:.55}.ptab .pv{stroke:var(--rule);stroke-width:1.5}.ptab .ph{stroke:var(--mute);stroke-width:3;opacity:.45;stroke-linecap:round}.ptab .pq{stroke:var(--mute);stroke-width:1.5;fill:none}.ptab .pq.b{stroke-width:2.5}.ptab .pt{stroke:var(--ink);stroke-width:1.6;fill:none}
 .ptab .pb{fill:transparent}.ptab .pb.on{fill:color-mix(in srgb,var(--mc) 14%,transparent)}.ptab .pf rect{fill:var(--paper)}.ptab .pf text{font-weight:800;font-variant-numeric:tabular-nums}.ptab .pf.ct text{fill:var(--mc)}.ptab .pf.on rect{fill:#ffe08a}.ptab .pf.on text{fill:#141a26}.ptab .pcur{fill:var(--mc)}.ptab .pcur[hidden]{display:none}
 .ptnav{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.ptnav span{flex:1;text-align:center;line-height:1.3}.ptnav button{flex:none;height:40px;min-width:60px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700}.ptnav button:disabled{opacity:.3}
-.ptc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.ptc .chipb{height:44px;font-size:13px}.ptc [aria-pressed=true]{border-color:var(--mc);color:var(--mc)}
+.ptc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.ptc .chipb{height:44px;font-size:13px;justify-content:center;text-align:center}.ptc [aria-pressed=true]{border-color:var(--mc);color:var(--mc)}
 .ptx summary{min-height:36px;font-weight:700;display:flex;align-items:center;cursor:pointer}.ptx ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}.ptx li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.5}.ptx li b.hand{font-size:17px;line-height:1.2}.ptk{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mc);margin-right:4px}
 body[data-pan=tab]:not([data-turn]) .gbar:not(.must),body[data-pan=tab] #tb{display:none}
 .stage .ptab{margin:0 0 8px;width:100%;max-width:1100px;align-self:center}.stage .ptnav{display:none}
 .devs{display:flex;margin:4px 0 8px}.devs button{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}.devs svg{width:18px;height:18px}
-#devBtn{display:none}@media (min-width:600px){#devBtn{display:inline-flex;border-color:var(--mc)}}
+#devBtn{display:none}@media (min-width:600px){#devBtn{display:inline-flex}}
 html:not(.tabm) .app{max-width:560px}
 @media (orientation:landscape) and (max-height:560px){html:not(.tabm) .app,html.tabm .app{max-width:none}body[data-pan=tab] .app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hd segbar" "sheet ptab" "dock dock"}body[data-pan=tab] .ptab{grid-area:ptab;overflow-y:auto}body[data-pan=tab] #pan,body[data-pan=tab] .gbar{display:none!important}}
 @media (min-width:880px) and (min-height:520px){.app{max-width:1280px;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);grid-template-areas:"hd hd" "sheet pan" "ptab pan" "gb pan" "tb pan" "segb pan" "dock dock"}.ptab{grid-area:ptab}}
@@ -7065,7 +7066,7 @@ function fingerTab(notes) {
 const PT = {};
 const DEVT = () => S.ui.dev === 'tab';
 function ptRow(V, r) {
-  const n = V.n, a = r * V.per, k = Math.min(V.per, V.bars.length - a), W = V.w, L0 = 15, bw = (W - L0 - 2) / V.per, G = 12.5, y0 = 38, yb = y0 + G * 5, H = 116;
+  const n = V.n, a = r * V.per, k = Math.min(V.per, V.bars.length - a), W = V.w, L0 = 15, bw = (W - L0 - 2) / V.per, G = 12.5, y0 = 38, yb = y0 + G * 5, H = 119;
   const nmL = ['e', 'B', 'G', 'D', 'A', 'E']; let s = '';
   nmL.forEach((l, i) => { const y = y0 + i * G; s += `<text x="1" y="${y + 4}" class="pl">${l}</text><line x1="${L0}" x2="${L0 + bw * k}" y1="${y}" y2="${y}" class="ps"/>`; });
   for (let j = 0; j < k; j++) {
@@ -7077,9 +7078,10 @@ function ptRow(V, r) {
     B.cs.forEach((c, q) => { s += `<text x="${c.at ? XT(c.at) - 6 : x0 + 4}" y="17" class="pc">${esc(c.n)}</text>`; });
     if (V.per > 1 || !j) s += `<text x="${x0 + bw - 4}" y="13" text-anchor="end" class="pn">${B.bar + 1}</text>`;
     if (!N.length) s += `<text x="${x0 + bw / 2}" y="${y0 + G * 2.5 + 5}" text-anchor="middle" class="pr">休み</text>`;
+    let lpx = -99;
     N.forEach((x, i) => {
       const X = xs[i], y = y0 + x.s * G, e = x.ex || {}, w = String(x.f).length * fs * .6 + (e.gh ? 9 : 3), nx = xs[i + 1] ?? x0 + bw - 4;
-      if (x.shift) s += `<text x="${Math.min(X - 4, x0 + bw - 62)}" y="31" class="pp">人さし指 ${x.p}</text>`;
+      if (x.shift) { const near = X - 4 < lpx + 62, u = near ? Math.max(X - 4, lpx + 60) : Math.min(X - 4, x0 + bw - 62); s += `<text x="${u}" y="29" class="pp">${near ? '→' : '人さし指 '}${x.p}</text>`; lpx = near ? u - 34 : u; }
       if (x.d >= 1 && nx - X > 24) s += `<line x1="${X + w / 2 + 2}" x2="${Math.min(nx - 9, X + x.d / n * av)}" y1="${y}" y2="${y}" class="ph"/>`;
       s += `<g class="pf${x.ct ? ' ct' : ''}" data-pf="${B.bar}-${i}"><rect x="${X - w / 2}" y="${y - G / 2}" width="${w}" height="${G}" rx="3"/><text x="${X}" y="${y + fs * .36}" text-anchor="middle" font-size="${fs}">${e.gh ? `(${x.f})` : x.f}</text></g>`;
       if (e.sc && X - w / 2 - 8 > x0) s += `<path d="M${X - w / 2 - 8} ${y + 4}L${X - w / 2 - 1} ${y - 3}" class="pt"/>`;
@@ -7087,7 +7089,7 @@ function ptRow(V, r) {
       if (e.fl) s += `<path d="M${X + w / 2 + 1} ${y - 2}l7 6" class="pt"/>`;
     });
     // リズム：1拍ごとに、旗をつないで長さを見せる
-    const ya = yb + 8, yz = yb + 17;
+    const ya = yb + 8, yz = yb + 15;
     for (let q = 0; q < n; q++) {
       const I = N.map((x, i) => i).filter(i => N[i].pos >= q - 1e-6 && N[i].pos < q + 1 - 1e-6); if (!I.length) continue;
       I.forEach(i => { if (N[i].d < 3) s += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${ya}" y2="${yz}" class="pq"/>`; });
@@ -7096,7 +7098,7 @@ function ptRow(V, r) {
       else if (N[I[0]].d < .8) s += `<path d="M${xs[I[0]]} ${yz}l6 -5" class="pq"/>`;
     }
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${a + 1}〜${a + k}小節のTAB譜">${s}<rect class="pcur" x="-9" y="22" width="3" height="${H - 24}" rx="1.5" hidden/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${k > 1 ? `${a + 1}〜${a + k}` : a + 1}小節のTAB譜">${s}<rect class="pcur" x="-9" y="22" width="3" height="${H - 24}" rx="1.5" hidden/></svg>`;
 }
 function ptData(V) {
   const fb = fullTakeBars(); if (!fb) return null; const n = bpb(), all = [], tl = P.ui && P.tl && !DM.cur ? P.tl : timeline(S.chart);
@@ -7111,11 +7113,12 @@ function ptDraw(id, force) {
   const h = $('#' + id); if (!h || h.hidden) return; const V = PT[id] = PT[id] || {slots:[], key:''};
   if (!S.chart.length) { h.innerHTML = '<p class="note">先に曲を開くか、コードを入れてください。ここにアドリブのTAB譜が出ます。</p>'; V.key = ''; V.bars = null; return; }
   if (!P.ui && S.pan === 'tab' && (!adlCheck() || !adlBars())) adlPlan(0);
-  const w = Math.max(300, Math.floor(h.clientWidth || 370)), n = bpb(), per = w >= 660 ? 4 : 2, R = id === 'stTab' ? 2 : DEVT() && innerWidth >= 700 ? 3 : 2;
+  const w = Math.max(300, Math.floor(h.clientWidth || 370)), n = bpb(), per = w >= 660 ? 4 : 2, R = id === 'stTab' ? 2 : DEVT() && innerWidth >= 700 && innerHeight >= 860 ? 3 : 2;
   const key = [w, per, R, n, P.nowLn && P.ui ? P.nowLn : 0, ADL.ver || 0, ADL.sig, kD(), S.key.t].join('|');
   if (key !== V.key || force || !V.bars) { Object.assign(V, {key, w, per, n, R}); V.bars = ptData(V); V.slots = []; V.html = ''; }
   if (!V.bars) { h.innerHTML = '<p class="note">再生すると、ここにアドリブのTAB譜が出ます。</p>'; return; }
   const T = Math.ceil(V.bars.length / per), cb = ptBar(V), cr = Math.floor(cb / per); V.cb = cb;
+  if (V.play !== !!P.ui) { V.play = !!P.ui; V.slots = []; }
   if (V.slots.length !== Math.min(R, T) || V.cr !== cr || force) {
     V.cr = cr; const want = Array.from({length:Math.min(R, T)}, (_, k) => (cr + k) % T);
     if (V.slots.includes(cr) || !V.slots.length || !P.ui) { const keep = P.ui ? V.slots.map(r => want.includes(r) ? r : null) : want.slice(); while (keep.length < want.length) keep.push(null); const rest = want.filter(r => !keep.includes(r)); V.slots = keep.map(r => r != null ? r : rest.shift()); } else V.slots = want;
@@ -7123,8 +7126,8 @@ function ptDraw(id, force) {
   const hk = V.slots.join() + '|' + cr + '|' + (P.ui ? 1 : 0) + '|' + key;
   if (V.html !== hk || force) {
     V.html = hk; V.on = null;
-    h.innerHTML = V.slots.map(r => `<div class="ptr${r === cr ? ' now' : ''}" data-r="${r}">${ptRow(V, r)}<em>${r === cr ? (P.ui ? 'いま' : 'ここから') : '次'}</em></div>`).join('') + (P.ui ? '' : `<div class="ptnav"><button data-ptg="-1" aria-label="前の段"${cr ? '' : ' disabled'}>‹ 前</button><span>${cr * per + 1}〜${Math.min(V.bars.length, (cr + V.slots.length) * per)} / ${V.bars.length}小節　タップでその小節を試聴</span><button data-ptg="1" aria-label="次の段"${cr < T - 1 ? '' : ' disabled'}>次 ›</button></div>`);
-    if (id === 'ptab') ptWhy();
+    h.innerHTML = V.slots.map(r => `<div class="ptr${r === cr ? ' now' : ''}" data-r="${r}">${ptRow(V, r)}<em>${r === cr ? (P.ui ? 'いま' : '') : '次'}</em></div>`).join('') + (P.ui ? '' : `<div class="ptnav"><button data-ptg="-1" aria-label="前の段"${cr ? '' : ' disabled'}>‹ 前</button><span>${cr * per + 1}〜${Math.min(V.bars.length, (cr + V.slots.length) * per)} / ${V.bars.length}小節　タップでその小節を試聴</span><button data-ptg="1" aria-label="次の段"${cr < T - 1 ? '' : ' disabled'}>次 ›</button></div>`);
+    if (id === 'ptab') { ptWhy(); const q = V.slots.length + '|' + (P.ui ? 1 : 0); if (V.q !== q) { V.q = q; barsFit(); } }
   }
   h.querySelectorAll('.pb.on').forEach(x => { if (+x.dataset.pb !== cb) x.classList.remove('on'); }); if (P.ui) { const b = h.querySelector(`.pb[data-pb="${cb}"]`); if (b) b.classList.add('on'); }
 }
@@ -7142,7 +7145,7 @@ function ptTick() {
   if (P.ui) requestAnimationFrame(ptTick);
 }
 function ptAll(force) { const a = $('#ptab'), b = $('#stTab'); document.body.dataset.pan = S.pan; if (a) a.hidden = S.pan !== 'tab'; if (b) b.hidden = !((S.ui.stv || 'sheet') === 'sheet' && S.solo.mode !== 'off' && (S.pan === 'tab' || soloOn()) && adlBars()); ptDraw('ptab', force); const y = $('#ptWhy'); if (y && !y.firstChild) ptWhy(); if (!$('#stage').hidden) ptDraw('stTab', force); }
-addEventListener('resize', () => { clearTimeout(PT.rz); PT.rz = setTimeout(() => { barsFit(); ptAll(); }, 120); });
+addEventListener('resize', () => { clearTimeout(PT.rz); PT.rz = setTimeout(() => { ptAll(); barsFit(); }, 120); });
 // 1小節だけ試聴（触ったときだけ）
 function ptHear(bar) {
   const V = PT.ptab && PT.ptab.bars ? PT.ptab : PT.stTab, B = V && V.bars && V.bars[bar]; if (!B || P.ui || !B.f.length || !ac()) return; applyTone(); PSQ++; const spb = 60 / S.bpm, t = A.ctx.currentTime + .05;
@@ -7181,7 +7184,7 @@ function applyDev() {
 const devSeg = () => `<div class="seg lv devs" role="group" aria-label="画面の並べ方"><button data-dev="phone" aria-pressed="${!DEVT()}">${ICON.phone}スマホ向け</button><button data-dev="tab" aria-pressed="${DEVT()}">${ICON.tablet}タブレット向け</button></div>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-dev],#devBtn'); if (!b) return; S.ui.dev = b.id ? (DEVT() ? 'phone' : 'tab') : b.dataset.dev; save(); applyDev();
-  document.querySelectorAll('[data-dev]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.dev === 'tab') === DEVT())); refresh(); updateStage();
+  document.querySelectorAll('[data-dev]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.dev === 'tab') === DEVT())); refresh(); updateStage(); barsFit();
   toast(!DEVT() ? 'スマホ向けの並べ方にしました' : innerWidth >= 700 ? 'タブレット向けの並べ方にしました' : 'タブレット向けは、横幅の広い画面で左右2列になります。この画面ではスマホ向けのまま表示します');
 });
 function renderTab() {
