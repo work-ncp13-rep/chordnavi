@@ -878,6 +878,7 @@ body[data-turn=me] .gbar,body[data-turn=me] .dock{background:#0f5c3f;border-colo
 .fbw{margin:0 -10px}.fbw .fb{border-radius:0}.fps button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}.fps small{font-size:12px;opacity:.75;letter-spacing:-.05em}.fbt{align-items:center;margin:8px 0}.fbt .seg button{height:46px;flex:1}.fbt .seg{display:flex}
 @media (orientation:landscape) and (max-height:560px){.m15bar{grid-area:gb;margin-bottom:46px}}
 @media (min-width:880px) and (min-height:520px){.m15bar{grid-area:gb;margin-bottom:52px}}
+.bar .ch.ghost{flex:1 1 0}#panSeg.six button{font-size:12.5px;letter-spacing:-.06em;padding:0}
 </style>
 </head>
 <body>
@@ -2323,7 +2324,7 @@ function corpMix(list, h, K) {
   const src = M && M.n >= 12 ? M : All, top = Math.max(...[...src.to].filter(([x]) => x !== a).map(([, v]) => v.n), 1), w = Math.min(.32, src.n / 120);
   list.forEach(c => { if (c.seq || c.pro) return; const x = ctok(c, K), y = src.to.get(x), z = All.to.get(x), t2 = two && two.to.get(x);
     const p = y ? Math.sqrt(y.n / top) * 100 : 0; c.score = Math.max(1, Math.min(99, Math.round(c.score * (1 - w) + p * w + (t2 && t2.s.size >= 3 ? 3 : 0))));
-    if (z) { c.ns = z.s.size; c.data = t2 && t2.s.size >= 3 ? `曲集の${t2.s.size}曲で、この3つ続きの流れが出てきます` : `曲集の${z.s.size}曲で出てくる流れ`; } });
+    if (z) { c.ns = z.s.size; c.data = t2 && t2.s.size >= 3 ? `この3つ続きは、曲集の${t2.s.size}曲に登場` : `この流れは、曲集の${z.s.size}曲に登場`; } });
   return list.sort((a, b) => b.score - a.score);
 }
 /* ===== くり返すたびに転調 ===== */
@@ -3052,7 +3053,7 @@ function candRole(c, K) {
   return c.score >= 40 ? 'chic' : 'wild';
 }
 const PLAIN = [[/王道|小室|カノン|丸サ|枯葉|循環|3-6-2-5/, w => w.replace(/の入り$/, '') + 'の流れ'], [/偽終止/, '落ち着くと見せて続ける'], [/終止|解決/, 'きれいに落ち着く'], [/トニックで|始める|から$|の入り/, '始まりに合う'], [/ツーファイブ|リレイテッド/, 'ジャズの定番の流れ'], [/裏コード/, '半音でなめらかにつなぐ'], [/セカンダリー|ドミナント|V7/, '次へ引っぱる力が強い'], [/借用|マイナー|♭VI|♭VII|ドリアン/, '少し切ない色'], [/ディミニッシュ/, '間をつなぐスパイス'], [/クリシェ/, '1音だけ動いて切ない'], [/強進行|4度/, '自然に前へ進む'], [/半音|全音/, 'なめらかに動く'], [/内の移動/, '雰囲気を変えずに動く'], [/つながる/, '次のコードへ自然につながる'], [/→/, '雰囲気が変わる']];
-function plainWhy(c) { const w = c.why && c.why[0] || ''; if (c.pro || c.seq) return w.replace(/（.*$/, '').slice(0, 24) || '上級の技'; const p = PLAIN.find(([re]) => re.test(w)); return p ? (typeof p[1] === 'function' ? p[1](w) : p[1]) : '流れを作る'; }
+function plainWhy(c) { const w = c.why && c.why[0] || ''; if (c.pro || c.seq) return w.replace(/（.*$/, '').slice(0, 24) || '上級の技'; const p = PLAIN.find(([re]) => re.test(w)); return p ? (typeof p[1] === 'function' ? p[1](w) : p[1]) : {M:'明るくひらける', m:'やわらかく落ち着く', '7':'続きがほしくなる', 'ø':'切なくつなぐ', o:'間をつなぐスパイス', '+':'ふわっと浮く'}[Q[c.q].k] || '流れを作る'; }
 
 /* ---------- panel: manual input ---------- */
 const QCOM = {pop:['maj', 'm', '7', 'maj7', 'm7', 'sus4', 'add9', 'dim'], jazz:['maj7', 'm7', '7', 'm7b5', 'dim7', '6', '9', '13']};
@@ -7437,7 +7438,7 @@ function onTuner(e) {
 let SEGK = '';
 function modeSeg() {
   const M = MODES[S.mode], k = S.mode + M.pans.join();
-  if (SEGK !== k) { SEGK = k; $('#panSeg').innerHTML = M.pans.map(p => `<button data-p="${p}">${PANS[p].n}</button>`).join(''); }
+  if (SEGK !== k) { SEGK = k; $('#panSeg').classList.toggle('six', M.pans.length > 5); $('#panSeg').innerHTML = M.pans.map(p => `<button data-p="${p}">${PANS[p].n}</button>`).join(''); }
   document.body.dataset.mode = S.mode; document.documentElement.style.setProperty('--mc', S.ui.theme === 'soft' ? (SOFTC[M.c] || M.c) : M.c);
   $('#modeBtn').innerHTML = `${ICON[M.ic]}<span>${M.n} ▾</span>`; $('#modeBtn').setAttribute('aria-label', `モード：${M.n}（切りかえ）`);
   $('#folBtn').hidden = true;
@@ -7468,7 +7469,7 @@ function homeOpen() {
     <label class="hchk"><input type="checkbox" id="hmShow"${S.ui.home ? ' checked' : ''}> 起動したときにこの画面を出す</label></div>`;
   h.hidden = false; pillHide();
 }
-function homeClose() { $('#home').hidden = true; }
+function homeClose() { $('#home').hidden = true; const c = document.getElementById('instCard'); if (c) c.remove(); }
 $('#home').addEventListener('click', e => {
   const my = e.target.closest('[data-hmy]'); if (my) { const s = MY.find(x => x.id === my.dataset.hmy); homeClose(); if (s) myLoad(s); return; }
   const b = e.target.closest('[data-hm]'); if (!b) return; const k = b.dataset.hm;
@@ -8266,7 +8267,7 @@ $('#cmpLv').addEventListener('click', e => { const b = e.target.closest('[data-c
 
 </script>
 <style>
-.inst{position:fixed;z-index:80;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));max-width:520px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;background:#152034;border:1px solid #2c3d5e;border-radius:14px;padding:10px;box-shadow:0 10px 30px #000a;color:#e3eaf4;font-size:12px}
+.inst{position:fixed;z-index:80;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;background:#152034;border:1px solid #2c3d5e;border-radius:14px;padding:10px;box-shadow:0 10px 30px #000a;color:#e3eaf4;font-size:12px}
 .inst img{width:44px;height:44px;border-radius:10px;grid-column:1;grid-row:1/span 2}.inst b{font-size:14px;grid-column:2;grid-row:1}.inst span{color:#9fb0c9;grid-column:2;grid-row:2;line-height:1.45}
 .inst button[data-i]{grid-column:3}.inst button[data-x]{grid-column:4}
 .inst button{grid-row:1/span 2;height:40px;min-width:40px;border-radius:10px;border:1px solid #2c3d5e;background:transparent;color:#e3eaf4;font:inherit;font-weight:700;padding:0 12px}
@@ -8281,6 +8282,7 @@ $('#cmpLv').addEventListener('click', e => { const b = e.target.closest('[data-c
   try { seen = localStorage.getItem('chordnavi-install') === '1'; } catch (e) {}
   const show = () => {
     if (standalone || seen || document.getElementById('instCard')) return;
+    const hm = document.getElementById('home'); if (!hm || hm.hidden) return;   // 作業中の画面には出さない（ホームだけ）
     const d = document.createElement('div'); d.id = 'instCard'; d.className = 'inst'; d.setAttribute('role', 'dialog');
     d.innerHTML = '<img src="icons/icon-192.png" alt=""><b>ホーム画面に追加</b>' + (ios
       ? '<span>下の共有ボタン（□↑）→「ホーム画面に追加」で、アプリとして開けます。</span>'
