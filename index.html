@@ -35,11 +35,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto;padding-top:env(safe-area-inset-top)}
 /* header */
 .hd{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;height:50px}
-.ib{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 6px;font-size:10px;font-weight:700;line-height:1}
+.ib{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 6px;font-size:12px;font-weight:700;line-height:1}
 .ib svg{width:18px;height:18px}
 .ib[disabled]{opacity:.35}
 .keyb{flex:none;height:40px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:0 10px;display:flex;align-items:baseline;gap:4px}
-.keyb small{font-size:10px;color:var(--mute)}.keyb b{font-family:Kalam,cursive;font-size:19px}
+.keyb small{font-size:12px;color:var(--mute)}.keyb b{font-family:Kalam,cursive;font-size:19px}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
 .seg button{border:0;background:transparent;height:37px;padding:0 10px;font-weight:700;font-size:12px}
 .seg button[aria-pressed=true]{background:var(--sel);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
@@ -54,10 +54,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .bar::after{content:"";position:absolute;left:0;right:0;bottom:9px;border-top:1px solid var(--line)}
 .ch{position:relative;border:0;background:transparent;text-align:left;padding:1px 2px 0 4px;line-height:1;z-index:1;border-radius:6px;overflow:hidden}
 .ch .r{font-size:clamp(17px,5vw,21px)}.ch .a{font-size:14px}.ch .s{display:inline-block;font-size:12px;vertical-align:super;letter-spacing:-.03em}.ch .b{font-size:13px}
-.ch.half .r{font-size:clamp(15px,4.2vw,18px)}.ch.half .s{font-size:11px;letter-spacing:-.06em}
-.ch .scl{display:block;font:700 10px/1.2 Kalam,cursive;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
+.ch.half .r{font-size:clamp(15px,4.2vw,18px)}.ch.half .s{font-size:12px;letter-spacing:-.06em}
+.ch .scl{display:block;font:700 12px/1.2 Kalam,cursive;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
 .ch .scl.u{color:var(--red)}
-.ch .bt{display:block;margin-top:2px;color:var(--mute);font-size:9px;letter-spacing:.2em;font-family:Kalam,cursive}
+.ch .bt{display:block;margin-top:2px;color:var(--mute);font-size:12px;letter-spacing:.2em;font-family:Kalam,cursive}
 .ch.sel{background:var(--redbg);box-shadow:inset 0 0 0 1.5px var(--red)}
 .ch.sel::after{content:"";position:absolute;right:0;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--red)}
 .ch.on{color:var(--red)}
@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tbn{flex:1;display:flex;flex-direction:column;justify-content:center;line-height:1.1;overflow:hidden}
 .tbn .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbn .nm .r{font-size:22px}.tbn .nm .a{font-size:16px}.tbn .nm .s{font-size:14px;vertical-align:super}.tbn .nm .b{font-size:15px}
-.tbn small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbn small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dur{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);height:40px}
 .dur button{border:0;background:transparent;width:32px;height:38px;font-size:17px;font-weight:700}
 .dur span{font-size:12px;font-weight:700;min-width:3.4em;text-align:center}
@@ -83,24 +83,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .segbar{flex:none;display:flex;gap:6px;padding:0 10px 6px;align-items:center}
 .segbar .seg{flex:1}
 .segbar .seg button{flex:1;padding:0 2px;font-size:12px}
-.fol{flex:none;height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 8px;font-size:11px;font-weight:700;color:var(--mute);line-height:1.1}
+.fol{flex:none;height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 8px;font-size:12px;font-weight:700;color:var(--mute);line-height:1.1}
 .fol[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 /* panel */
 .pan{flex:1;min-height:0;overflow-y:auto;padding:0 10px 8px;overscroll-behavior:contain}
-.cap{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);margin:0 0 5px;min-height:28px;white-space:nowrap}
+.cap{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin:0 0 5px;min-height:28px;white-space:nowrap}
 .cap>span:not(.pg):not(.gap){overflow:hidden;text-overflow:ellipsis}
 .cap b{color:var(--ink);font-size:12px}
 .cap .gap{flex:1}
 .pg{display:flex;align-items:center;gap:2px}
 .pg button{border:1px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:28px;font-weight:700}
-.pg span{font-size:11px;min-width:2.4em;text-align:center}
+.pg span{font-size:12px;min-width:2.4em;text-align:center}
 /* candidates */
 .cands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .cd{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;height:61px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 7px 7px;text-align:left;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cd .cn{line-height:1;white-space:nowrap}.cd .cn .r{font-size:21px}.cd .cn .a{font-size:15px}.cd .cn .s{font-size:13px;vertical-align:super;letter-spacing:-.03em}
 .cd .cs{position:absolute;right:6px;top:5px;font:700 12px Kalam,cursive;color:var(--mute)}
-.cd .cr{font-size:10px;color:var(--mute);white-space:nowrap}
-.cd .cw{font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.cd .cr{font-size:12px;color:var(--mute);white-space:nowrap}
+.cd .cw{font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
 .cd i{position:absolute;left:0;bottom:0;height:3px;width:var(--w);background:var(--red);opacity:.75}
 .cd.lead{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.cd.lead .cn{color:var(--red)}
 .cd.press{transform:scale(.97);background:var(--soft)}
@@ -121,9 +121,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sch{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .sch .t{flex:1;line-height:1.15;overflow:hidden}
 .sch .t b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sch .t small{font-size:11px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch .t small{font-size:12px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notes{display:flex;gap:3px;margin:0 0 4px}
-.nt{flex:1;border:1px solid var(--line);border-radius:6px;text-align:center;line-height:1.1;padding:2px 0;font-size:9px;color:var(--mute);background:var(--card)}
+.nt{flex:1;border:1px solid var(--line);border-radius:6px;text-align:center;line-height:1.1;padding:2px 0;font-size:12px;color:var(--mute);background:var(--card)}
 .nt b{display:block;font:700 13px Kalam,cursive;color:var(--ink)}
 :root{--fr:#ff6a4d;--f3:#ffc94a;--f5:#3fd3c6;--f7:#b59cff}
 .nt.f-r{--fc:var(--fr)}.nt.f-3{--fc:var(--f3)}.nt.f-5{--fc:var(--f5)}.nt.f-7{--fc:var(--f7)}
@@ -132,7 +132,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .nt.ct.f-r,.nt.ct.f-3,.nt.ct.f-5,.nt.ct.f-7{background:var(--fc);color:#1b1208}
 .nt.ct.f-3 b,.nt.ct.f-5 b,.nt.ct.f-7 b{color:#1b1208}.nt.ct.f-r b,.nt.ct.f-r{color:#fff}
 .nt.f-t{opacity:.85}.nt.av{border-style:dashed;opacity:.5}
-.leg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;font-size:10px;color:var(--mute);margin:-2px 0 6px;line-height:1.3}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;font-size:12px;color:var(--mute);margin:-2px 0 6px;line-height:1.3}
 .leg span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .leg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .leg .f-r{background:var(--fr)}.leg .f-3{background:var(--f3)}.leg .f-5{background:var(--f5)}.leg .f-7{background:var(--f7)}.leg .f-t{border:1.5px solid #cdbfa8}
@@ -142,17 +142,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #fbSvg g.hit,#gdFb g.hit{transform:scale(1.5)}#fbSvg g.hit circle,#gdFb g.hit circle{stroke:#ffd166;stroke-width:3}
 .scs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 @media (max-height:760px){.scs button{height:30px}.sch .btn,.sch .seg button{height:34px}}
-.scs button{position:relative;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:10.5px;font-weight:700;padding:0 3px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs button{position:relative;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;font-weight:700;padding:0 3px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scs button.rec{background:var(--red);border-color:var(--red);color:#fff}
 .scs button.view{box-shadow:inset 0 0 0 2px var(--pearl)}
 .scs button .st{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .scs button.rec .st{background:#fff}
-.scs .lb{grid-column:1/-1;font-size:10px;color:var(--mute);margin:3px 0 -1px}
+.scs .lb{grid-column:1/-1;font-size:12px;color:var(--mute);margin:3px 0 -1px}
 /* voicings */
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .vc{position:relative;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:3px 3px 2px;text-align:center}
 .vc.use{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-.vc .vl{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 32px 0 3px;text-align:left;height:24px;line-height:24px}
+.vc .vl{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 32px 0 3px;text-align:left;height:24px;line-height:24px}
 .vc svg{display:block;width:100%;height:auto}
 .vc .pin{position:absolute;right:3px;top:3px;width:30px;height:24px;z-index:2;border:1px solid var(--line);border-radius:7px;background:var(--paper);display:grid;place-items:center;padding:0}
 .vc .pin svg{width:14px;height:14px}
@@ -166,11 +166,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tempo button{border:0;background:transparent;color:var(--pearl);height:44px}
 .tempo .pm{width:24px;font-size:18px;font-weight:700;padding:0}
 .tempo .num{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;line-height:1;padding:0 2px}
-.tempo .num b{font:700 21px Kalam,cursive}.tempo .num small{font-size:9px;opacity:.7}
+.tempo .num b{font:700 21px Kalam,cursive}.tempo .num small{font-size:12px;opacity:.7}
 .dots{display:flex;gap:3px;margin-top:2px;height:5px}.dots i{width:5px;height:5px;border-radius:50%;background:#ffffff33}
 .dots i.on{background:var(--pearl)}.dots i.on.one{background:#ff7a5c}
 .dk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:46px;border:1px solid #ffffff33;border-radius:12px;background:transparent;color:var(--pearl);padding:0 5px;text-align:left;line-height:1.15;overflow:hidden}
-.dk small{font-size:9px;opacity:.7}.dk b{font-size:11.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dk small{font-size:12px;opacity:.7}.dk b{font-size:12px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dk.on{border-color:#ff9a80;background:#ffffff14}
 .dk.dim{opacity:.55}
 .song .mb{color:var(--red);margin-right:4px}
@@ -184,7 +184,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .bs-hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .bs-hd h4{margin:0;font-size:16px;flex:1}
 .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;flex:none}
-.lbl{font-size:11px;color:var(--mute);margin:10px 0 5px;font-weight:700}
+.lbl{font-size:12px;color:var(--mute);margin:10px 0 5px;font-weight:700}
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;height:36px;padding:0 11px;font-size:12px;font-weight:700}
 .chips button[aria-pressed=true]{border-color:var(--red);background:var(--sel);color:#fff}
@@ -199,7 +199,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .look input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;height:40px;padding:0 10px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .rc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 9px;text-align:left;min-height:50px;line-height:1.25}
-.rc b{display:block;font-size:13px}.rc span{display:block;font-size:10px;color:var(--mute)}
+.rc b{display:block;font-size:13px}.rc span{display:block;font-size:12px;color:var(--mute)}
 .rc[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .trow{display:flex;align-items:center;gap:8px}
 .trow input[type=range]{flex:1}
@@ -211,7 +211,7 @@ input[type=range]{accent-color:var(--red);min-height:32px;width:100%}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw[aria-pressed=true]{background:var(--red)}.sw[aria-pressed=true]::after{transform:translateX(20px)}
 .mix{display:grid;grid-template-columns:4.5em 1fr;align-items:center;gap:0 8px;font-size:12px}
-.note{font-size:11px;color:var(--mute);margin:6px 0 0;line-height:1.5}
+.note{font-size:12px;color:var(--mute);margin:6px 0 0;line-height:1.5}
 .note a{color:inherit}
 select{font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;height:38px;padding:0 8px;width:100%}
 /* library */
@@ -222,7 +222,7 @@ select{font-size:14px;color:var(--ink);background:var(--card);border:1px solid v
 .selrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px}
 .song{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;min-height:52px}
 .song .st{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song .sm{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .sm{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song .kc{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .song .kc b{font:700 17px Kalam,cursive;line-height:1}
 .cxm{display:inline-flex;gap:2px}.cxm i{width:9px;height:5px;border-radius:2px;background:var(--soft);border:1px solid var(--line)}.cxm i.on{background:var(--red);border-color:var(--red)}
@@ -231,7 +231,7 @@ select{font-size:14px;color:var(--ink);background:var(--card);border:1px solid v
 .mini span{font-family:Kalam,cursive;font-weight:700;font-size:13px;line-height:1.2;padding:3px 4px;border-left:1.5px solid var(--rule);min-height:24px;overflow-wrap:anywhere}
 .mini span:nth-child(4n){border-right:1.5px solid var(--rule)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;color:var(--mute)}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--mute)}
 .facts b{display:block;font:700 16px Kalam,cursive;color:var(--ink)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);z-index:60;background:#22314d;color:var(--ink);border:1px solid #33476b;padding:9px 12px;border-radius:12px;font-size:13px;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100vw - 24px)}
@@ -281,19 +281,19 @@ body.recording .recb{background:var(--red);border-color:var(--red)}body.recordin
 .recbar button{height:34px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;padding:0 14px;font-size:12px}
 body.recording .hd,body.recording .segbar,body.recording .tb,body.recording .pan,body.recording .dock .tempo,body.recording .dock .dk,body.recording .st-ctl .ib{pointer-events:none;opacity:.38}
 body.recording .sheet{pointer-events:none}
-.sub{display:block;font-size:10.5px;color:var(--mute);font-weight:400;margin-top:2px;line-height:1.35}
+.sub{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px;line-height:1.35}
 .tg>span:first-child{min-width:0;flex:1;white-space:normal}.tg .sub{white-space:normal}
 .rlead{font-size:12.5px;color:var(--ink);margin:0 0 2px}
 .rgo{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:14px}.rgo.three{grid-template-columns:1fr 1fr 1.3fr}.rgo.one{grid-template-columns:1fr}
 .btn.big{height:48px;font-size:14px}
 .ralt{margin:4px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55}.ralt li{margin-bottom:5px}.ralt b{color:var(--ink)}
-.rvhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin:0 0 6px}.rvhd span{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.rvhd em{font-style:normal;color:var(--red);font-size:11px;margin-left:6px}
+.rvhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin:0 0 6px}.rvhd span{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.rvhd em{font-style:normal;color:var(--red);font-size:12px;margin-left:6px}
 .wave{position:relative;height:60px;border-radius:10px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;touch-action:manipulation}
 .wave canvas{display:block;width:100%;height:100%}
 .wave i{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .rvctl{display:flex;align-items:center;gap:12px;margin:8px 0 2px}.rvctl .play{width:46px;height:46px}.rvctl .play svg{width:18px;height:18px}
 .rvsl{flex:1;display:grid;gap:0}
-.rvsl label{white-space:nowrap;letter-spacing:-.03em;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;font-size:11px;color:var(--mute);font-weight:700}
+.rvsl label{white-space:nowrap;letter-spacing:-.03em;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;font-size:12px;color:var(--mute);font-weight:700}
 .nud{display:flex;align-items:center;gap:6px;flex:none}.nud b{min-width:50px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}.nud .rnd{width:36px;height:36px;font-size:18px}
 .seg.fmt{width:100%}.seg.fmt button{flex:1;height:40px;padding:0 4px}
 .prog{height:10px;border-radius:5px;background:var(--card);overflow:hidden;margin:16px 0 8px}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
@@ -310,7 +310,7 @@ body.recording .sheet{pointer-events:none}
 #bsRec .btn .rdot,#bsRec .btn svg{vertical-align:-2px}#bsRec .btn svg{width:13px;height:13px;margin-right:4px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;max-height:38vh;overflow-y:auto;margin:8px 0 4px;padding:2px}
 .pc{position:relative;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 3px 2px;min-width:0;overflow:hidden}
-.pc i{position:absolute;left:4px;top:2px;font-style:normal;font-size:9px;color:var(--mute)}
+.pc i{position:absolute;left:4px;top:2px;font-style:normal;font-size:12px;color:var(--mute)}
 .pc b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc.on{background:var(--sel);border-color:#ff7a6688}.pc.edge{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .pinfo{font-size:12.5px;margin:4px 0 0;color:var(--ink)}
@@ -318,20 +318,20 @@ body.recording .sheet{pointer-events:none}
 /* advanced mode: switches, technique ticker, guide page */
 .seg.lv{width:100%}.seg.lv button{flex:1;height:38px}
 .lvs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
-.lvs button{border:0;background:transparent;height:26px;padding:0 7px;font-size:10.5px;font-weight:700;color:var(--mute)}
+.lvs button{border:0;background:transparent;height:26px;padding:0 7px;font-size:12px;font-weight:700;color:var(--mute)}
 .lvs button[aria-pressed=true]{background:var(--sel);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
 .qbtn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:12px;padding:0}
 .cap .hint{min-width:0}
 @media (max-width:420px){.cap .hint{display:none}}
 .cd.pro{border-style:dashed;border-color:#ff7a6699}
-.cd.pro::after{content:'技';position:absolute;right:5px;bottom:7px;font-size:9px;font-weight:700;color:var(--red);background:#ff7a661f;border-radius:4px;padding:0 3px;line-height:14px}
+.cd.pro::after{content:'技';position:absolute;right:5px;bottom:7px;font-size:12px;font-weight:700;color:var(--red);background:#ff7a661f;border-radius:4px;padding:0 3px;line-height:14px}
 .cd.pro .cw{padding-right:18px}
-.cd .cn em{font-style:normal;font-size:10px;font-weight:700;color:var(--red);margin-left:3px;vertical-align:2px;font-family:inherit}
+.cd .cn em{font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-left:3px;vertical-align:2px;font-family:inherit}
 .cd.pro .cr{width:100%;overflow:hidden;text-overflow:ellipsis}
-.dk.pro{position:relative}.dk.pro::after{content:'技';position:absolute;right:3px;top:3px;font-size:8.5px;font-weight:700;color:#fff;background:var(--red);border-radius:3px;padding:0 2px;line-height:12px}
-.tech{position:fixed;z-index:44;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(78vw,420px);display:flex;align-items:center;gap:7px;padding:6px 10px 6px 7px;border-radius:12px;border:1px solid #ff7a6666;background:#141e31f2;color:var(--ink);font-size:11.5px;text-align:left;box-shadow:0 6px 22px #000a}
+.dk.pro{position:relative}.dk.pro::after{content:'技';position:absolute;right:3px;top:3px;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:3px;padding:0 2px;line-height:12px}
+.tech{position:fixed;z-index:44;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(78vw,420px);display:flex;align-items:center;gap:7px;padding:6px 10px 6px 7px;border-radius:12px;border:1px solid #ff7a6666;background:#141e31f2;color:var(--ink);font-size:12px;text-align:left;box-shadow:0 6px 22px #000a}
 .tech[hidden]{display:none}
-.tech b{flex:none;font-size:9.5px;color:#fff;background:var(--red);border-radius:5px;padding:2px 5px}
+.tech b{flex:none;font-size:12px;color:#fff;background:var(--red);border-radius:5px;padding:2px 5px}
 .tech span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
 .tech.flash{animation:tflash .5s ease-out}
 @keyframes tflash{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
@@ -341,26 +341,26 @@ body.recording .sheet{pointer-events:none}
 .guide[hidden]{display:none}
 .gd-hd{display:flex;align-items:center;gap:8px;padding:8px 10px 6px;max-width:760px;width:100%;margin:0 auto}
 .gd-hd h2{margin:0;font-size:16px;flex:none}
-.gd-now{flex:1;min-width:0;font-size:11px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.gd-now{flex:1;min-width:0;font-size:12px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .gd-tabs{margin:0 10px 6px;max-width:740px;width:calc(100% - 20px);align-self:center}
-.gd-tabs button{flex:1;padding:0 4px;font-size:11.5px;height:36px}
+.gd-tabs button{flex:1;padding:0 4px;font-size:12px;height:36px}
 .gd-body{flex:1;overflow-y:auto;padding:4px 12px calc(20px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
 .gi{font-size:12px;color:var(--mute);line-height:1.6;margin:4px 0 8px}
 .gsw{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
-.gsw .lvs button{height:30px;padding:0 10px;font-size:11.5px}
+.gsw .lvs button{height:30px;padding:0 10px;font-size:12px}
 .gc{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;margin:0 0 9px;scroll-margin-top:8px;transition:box-shadow .3s}
 .gc.hl{box-shadow:0 0 0 2px var(--red)}
-.gc h3{margin:0 0 3px;font-size:15px;line-height:1.3}.gc h3 small{display:block;font-size:10.5px;color:var(--mute);font-weight:600;margin-top:1px}
+.gc h3{margin:0 0 3px;font-size:15px;line-height:1.3}.gc h3 small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:1px}
 .gc p{margin:4px 0;font-size:12.5px;line-height:1.65}
 .gc .gs{font-weight:700;color:var(--pearl)}
-.gc .gx{font-size:12px;color:var(--ink);background:var(--paper);border-radius:8px;padding:6px 8px}.gc .gx b{color:var(--red);margin-right:6px;font-size:11px}
+.gc .gx{font-size:12px;color:var(--ink);background:var(--paper);border-radius:8px;padding:6px 8px}.gc .gx b{color:var(--red);margin-right:6px;font-size:12px}
 .gb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.gb .btn{height:38px;font-size:12px;padding:0 12px;flex:1;min-width:120px}
 .gb .btn svg{width:12px;height:12px;margin-right:5px;vertical-align:-1px}
 .gb .btn.on{background:var(--sel);color:#fff;border-color:var(--red)}
 .glist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .gli{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 10px 10px 12px;color:var(--ink)}
 .gli>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.gli b{font-size:14.5px;color:#fff}.gli small{font-size:10.5px;color:var(--mute);font-weight:600}.gli i{font-style:normal;font-size:12.5px;color:var(--pearl);line-height:1.5}
+.gli b{font-size:14.5px;color:#fff}.gli small{font-size:12px;color:var(--mute);font-weight:600}.gli i{font-style:normal;font-size:12.5px;color:var(--pearl);line-height:1.5}
 .gli em{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}.gli em svg{width:10px;height:10px}
 .gli>svg{flex:none;width:16px;height:16px;color:var(--mute)}
 .gdt{padding-bottom:10px}
@@ -372,7 +372,7 @@ body.recording .sheet{pointer-events:none}
 .gsec{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .glive{min-height:220px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:2px solid var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
 .gl-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--red);letter-spacing:.04em;margin-bottom:6px}
-.gl-h span{font-size:11px;color:#fff;background:var(--red);border-radius:5px;padding:1px 7px;letter-spacing:0}
+.gl-h span{font-size:12px;color:#fff;background:var(--red);border-radius:5px;padding:1px 7px;letter-spacing:0}
 .gl-wait{margin:0;font-size:14px;line-height:1.7;color:var(--pearl)}
 .gl-now{animation:glin .35s ease-out}.gl-now b{display:block;font-size:22px;line-height:1.3;color:#fff}.gl-now p{margin:4px 0 0;font-size:17px;line-height:1.6;color:#ffe2b8;font-weight:700}
 @keyframes glin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -383,24 +383,24 @@ body.recording .sheet{pointer-events:none}
 .gseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.gseg button{border:0;background:var(--card);color:var(--mute);font-size:12px;font-weight:700;padding:6px 9px}.gseg button[aria-pressed=true]{background:var(--sel);color:#fff}
 .gkey{display:inline-flex;align-items:center;gap:4px}.gkey button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:700}.gkey b{min-width:34px;text-align:center;color:#fff;font-size:14px}
 .glbl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-bottom:6px}
-.gcv{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.gcv button{border:0;background:var(--card);color:var(--mute);font-size:11.5px;font-weight:700;padding:5px 10px}.gcv button[aria-pressed=true]{background:var(--sel);color:#fff}
+.gcv{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.gcv button{border:0;background:var(--card);color:var(--mute);font-size:12px;font-weight:700;padding:5px 10px}.gcv button[aria-pressed=true]{background:var(--sel);color:#fff}
 .gbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
 .gbar{display:flex;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:46px}.gbar:nth-child(4n){border-right:0}
 .gcc{min-width:0;border:0;background:none;color:var(--ink);font-family:var(--hand,inherit);font-size:15px;font-weight:700;padding:4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcc.tq{color:var(--f3)}.gcc.now{background:var(--sel);color:#fff;box-shadow:inset 0 -3px 0 var(--red)}
-.gnote{font-size:11.5px;color:var(--mute);margin:6px 0 0}.tqm{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--f3);margin-right:4px;vertical-align:-1px}
+.gnote{font-size:12px;color:var(--mute);margin:6px 0 0}.tqm{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--f3);margin-right:4px;vertical-align:-1px}
 .gsch{font-size:13px;color:var(--pearl);margin:0 0 6px}.gsch b{color:#fff;font-size:15px}
 .gdt .notes{margin-bottom:8px}.gdt .fb{width:100%;height:auto;display:block;margin-bottom:6px}
 .gnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.gnav .btn{height:40px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .glog{list-style:none;margin:0;padding:0}.glog li{margin:0 0 6px}
 .glog button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12px}
-.glog b{font-size:10px;color:#fff;background:var(--red);border-radius:5px;padding:2px 5px}.glog i{font-style:normal;font-size:10px;color:var(--mute)}
+.glog b{font-size:12px;color:#fff;background:var(--red);border-radius:5px;padding:2px 5px}.glog i{font-style:normal;font-size:12px;color:var(--mute)}
 .gempty{font-size:12px;color:var(--mute);text-align:center;margin:30px 0}
 body:has(#bsWall.on) .scrim{background:transparent}
 body:has(.bs.on) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 @media (max-width:380px){.recb{width:32px;height:32px}.dock{gap:3px;padding-left:8px;padding-right:8px}.rgo.three{grid-template-columns:1fr 1fr 1.2fr}.rgo.three .btn{font-size:12px;padding:0 6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media (max-width:380px){.dk b{font-size:11px;letter-spacing:-.03em}.dk{padding:0 4px}.play{width:46px;height:46px}.seg button{padding:0 7px}.hd{gap:4px;padding:6px 8px}.keyb{padding:0 7px}.tempo .pm{width:23px}.ib{min-width:36px}}
+@media (max-width:380px){.dk b{font-size:12px;letter-spacing:-.03em}.dk{padding:0 4px}.play{width:46px;height:46px}.seg button{padding:0 7px}.hd{gap:4px;padding:6px 8px}.keyb{padding:0 7px}.tempo .pm{width:23px}.ib{min-width:36px}}
 @media (max-height:680px){.cd{height:54px}.cd .cn .r{font-size:18px}.cd .cr{display:none}.bars{max-height:clamp(100px,19vh,200px)}.tb{min-height:46px;padding:3px 10px}}
 @media (min-height:800px){.cd{height:72px}.cd .cn .r{font-size:23px}.bars{max-height:clamp(108px,24vh,240px)}}
 /* wallpaper (stored only on this device) */
@@ -429,7 +429,7 @@ body.hasbanner .pan{flex:0 1 auto}
 #wPrev{width:96px;border-radius:12px;border:2px solid var(--line);background:#05080e;position:relative;overflow:hidden}
 #wPrev::after{content:"";position:absolute;inset:0;background:rgba(5,9,16,var(--wdim,.42))}
 #bsWall .lbl{margin-top:8px}
-.wtiles button{position:relative;aspect-ratio:3/4;border:1.5px solid var(--line);border-radius:10px;background:var(--card) center/cover no-repeat;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px;text-shadow:0 1px 3px #000;overflow:hidden}
+.wtiles button{position:relative;aspect-ratio:3/4;border:1.5px solid var(--line);border-radius:10px;background:var(--card) center/cover no-repeat;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px;text-shadow:0 1px 3px #000;overflow:hidden}
 .wtiles button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
 .wtiles .wadd{color:var(--ink);text-shadow:none;align-items:center;flex-direction:column;gap:4px;justify-content:center;padding:0}
 .wtiles .wadd svg{width:22px;height:22px}
@@ -440,15 +440,15 @@ body.hasbanner .pan{flex:0 1 auto}
 .hc p,.hc li{font-size:12.5px;line-height:1.7;margin:3px 0}
 .hc ol,.hc ul{margin:4px 0;padding-left:20px}
 .hc b{color:var(--pearl)}
-.hc .hk{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 5px;font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.6}
+.hc .hk{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 5px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.6}
 .hc .hgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .htoc{display:flex;gap:5px;overflow-x:auto;padding:0 10px 6px;max-width:760px;width:100%;margin:0 auto;scrollbar-width:none;flex:none}
 .htoc::-webkit-scrollbar{display:none}
-.htoc button{flex:none;height:32px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0 11px;font-size:11.5px;font-weight:700}
-.hc .leg{margin:6px 0 2px;font-size:11px}.hc .leg .lx{flex:none}
+.htoc button{flex:none;height:32px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0 11px;font-size:12px;font-weight:700}
+.hc .leg{margin:6px 0 2px;font-size:12px}.hc .leg .lx{flex:none}
 .hfig{margin:8px 0 6px;text-align:center}.hfig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:inline-block;background:#05080e}
 .hfig.tall img{max-width:72%}
-.hn{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#ff5c46;color:#fff;font-size:11px;font-weight:800;margin-right:5px;vertical-align:1px;flex:none}
+.hn{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#ff5c46;color:#fff;font-size:12px;font-weight:800;margin-right:5px;vertical-align:1px;flex:none}
 .hnl{list-style:none;padding-left:0!important}.hnl li{margin:5px 0}
 .hc .leg{margin:6px 0 2px}
 .hsteps{counter-reset:s;list-style:none;padding:0!important}
@@ -460,22 +460,22 @@ body.hasbanner .pan{flex:0 1 auto}
 .app{zoom:var(--fz);height:calc(100dvh / var(--fz))}
 .bs{zoom:var(--fz);max-height:calc(90dvh / var(--fz))}
 .mdb{border-color:var(--mc)!important;color:var(--mc);min-width:46px}
-.mdb span{font-size:9.5px;font-weight:700;line-height:1}
+.mdb span{font-size:12px;font-weight:700;line-height:1}
 body:not([data-mode=make]) #styleSeg{display:none}
-html.big .hd #libBtn{display:none}html.big .hd{gap:4px;padding:6px 8px}html.big .hd .seg button{padding:0 7px;font-size:11px}html.big .hd .keyb{padding:0 7px}html.big .hd .ib{min-width:36px}html.huge .hd .seg button{padding:0 5px}html.huge .hd .ib{min-width:34px;padding:0 4px}html.huge .hd .mdb span{display:none}html.huge .hd .mdb svg{width:20px;height:20px}
+html.big .hd #libBtn{display:none}html.big .hd{gap:4px;padding:6px 8px}html.big .hd .seg button{padding:0 7px;font-size:12px}html.big .hd .keyb{padding:0 7px}html.big .hd .ib{min-width:36px}html.huge .hd .seg button{padding:0 5px}html.huge .hd .ib{min-width:34px;padding:0 4px}html.huge .hd .mdb span{display:none}html.huge .hd .mdb svg{width:20px;height:20px}
 body[data-mode=make] #stageBtn{display:none}
 .segbar .seg button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--mc)}
-.chipb{border:1px solid var(--line);background:var(--card);border-radius:999px;height:30px;padding:0 10px;font-size:11.5px;font-weight:700;flex:none;display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
+.chipb{border:1px solid var(--line);background:var(--card);border-radius:999px;height:30px;padding:0 10px;font-size:12px;font-weight:700;flex:none;display:inline-flex;align-items:center;gap:3px;color:var(--ink)}
 .chipb[aria-pressed=true]{border-color:var(--red);background:var(--sel)}
 .chipb[disabled]{opacity:.4}
 .chipb svg{width:13px;height:13px}
-.mlbl{font-size:11px;color:var(--mute);font-weight:700;margin:10px 0 5px}
+.mlbl{font-size:12px;color:var(--mute);font-weight:700;margin:10px 0 5px}
 .mlbl:first-child{margin-top:0}
 .mgrid.mt button{border-color:color-mix(in srgb,var(--mc) 45%,var(--line))}
 .mgrid+.mgrid{margin-top:6px}
 /* bars: section / loop labels */
 .bar.lab{margin-top:15px}
-.bar.lab::before{content:attr(data-sec);position:absolute;left:2px;top:-15px;font-size:10px;font-weight:700;color:var(--mc);white-space:nowrap;letter-spacing:.02em;pointer-events:none}
+.bar.lab::before{content:attr(data-sec);position:absolute;left:2px;top:-15px;font-size:12px;font-weight:700;color:var(--mc);white-space:nowrap;letter-spacing:.02em;pointer-events:none}
 .bar.lp{background:color-mix(in srgb,#3ccf91 14%,transparent)}
 .bar.lpa{box-shadow:inset 3px 0 0 #3ccf91}.bar.lpb{box-shadow:inset -3px 0 0 #3ccf91}.bar.lpa.lpb{box-shadow:inset 3px 0 0 #3ccf91,inset -3px 0 0 #3ccf91}
 #bars{touch-action:pan-y}
@@ -485,26 +485,26 @@ body[data-mode=make] #stageBtn{display:none}
 .hmt{display:flex;align-items:baseline;gap:8px;margin:4px 2px 14px}
 .hmt b{font:700 30px Kalam,"Zen Kaku Gothic New",cursive}.hmt span{color:var(--mute);font-weight:700}
 .hcont{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;column-gap:8px}
-.hcont small{color:var(--mute);font-size:11px;font-weight:700}.hcont b{font-size:16px;grid-column:1}.hcont span{font-size:11.5px;color:var(--mute);grid-column:1}
+.hcont small{color:var(--mute);font-size:12px;font-weight:700}.hcont b{font-size:16px;grid-column:1}.hcont span{font-size:12px;color:var(--mute);grid-column:1}
 .hcont i{grid-column:2;grid-row:1/4;align-self:center;font-style:normal;font-size:26px;color:var(--mute)}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);border-top:3px solid var(--c);background:var(--paper);border-radius:14px;padding:14px 12px 12px;min-height:138px}
 .hcard svg{width:30px;height:30px;color:var(--c);margin-bottom:4px}
-.hcard b{font-size:21px}.hcard span{font-size:12.5px;font-weight:700}.hcard small{font-size:10.5px;color:var(--mute);line-height:1.4}
+.hcard b{font-size:21px}.hcard span{font-size:12.5px;font-weight:700}.hcard small{font-size:12px;color:var(--mute);line-height:1.4}
 .hcard:active{transform:scale(.98)}
 .hrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.hrow button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 2px;font-size:11px;font-weight:700}
+.hrow button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 2px;font-size:12px;font-weight:700}
 .hrow svg{width:18px;height:18px}
 .hchk{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:16px;font-size:12px;color:var(--mute)}
 /* generic sheet parts */
 .secrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}
-.secrow span{font-size:11px;color:var(--mute)}
+.secrow span{font-size:12px;color:var(--mute)}
 .secrow select{height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px}
 .secbtn{display:flex;gap:4px;grid-column:1/3}
 .secbtn button{height:30px;min-width:36px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;font-weight:700}
 .secbtn button[disabled]{opacity:.3}
 .mood{display:grid;gap:2px;margin:0 0 6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
-.mood label{display:grid;grid-template-columns:4.4em 1fr 4.4em;white-space:nowrap;align-items:center;gap:6px;font-size:10.5px;color:var(--mute);font-weight:700}
+.mood label{display:grid;grid-template-columns:4.4em 1fr 4.4em;white-space:nowrap;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:700}
 .mood label span:last-child{text-align:right}
 .mood input{height:22px;accent-color:var(--mc)}
 .humrec{text-align:center;padding:18px 0}.humrec b{display:block;font:700 34px Kalam,"Zen Kaku Gothic New",cursive;color:var(--red)}
@@ -516,14 +516,14 @@ body[data-mode=make] #stageBtn{display:none}
 .mys{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:4px 0}
 .mys.on .myo b{color:var(--red)}
 .myo{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;padding:6px 2px}
-.myo b{font-size:14px}.myo small{font-size:11px;color:var(--mute)}
+.myo b{font-size:14px}.myo small{font-size:12px;color:var(--mute)}
 /* panels */
 .pcard{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px 10px;margin-bottom:8px}
 .ph{display:flex;align-items:center;gap:8px;min-height:30px}
 .ph b{font-size:13.5px;flex:none}.ph .sub{flex:1;margin:0}.ph .sw{margin-left:auto}
 .lrow{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
 .lrow select{width:auto;flex:1;max-width:9em;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-weight:700}
-.clb{font-size:11px;color:var(--mute);font-weight:700;align-self:center;margin-right:2px}
+.clb{font-size:12px;color:var(--mute);font-weight:700;align-self:center;margin-right:2px}
 .pcard .chips{margin-top:6px}
 .trow2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px}
 .trow2 b{font:700 18px Kalam,cursive}
@@ -538,7 +538,7 @@ body[data-mode=make] #stageBtn{display:none}
 .tnm{width:min(100%,320px);display:block;margin:-4px auto 0}
 .tnc{font-weight:700;font-size:14px;min-height:22px}.tnc.ok{color:#3ccf91}
 .tnstr{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 2px}
-.tnstr button{height:50px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:10px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tnstr button{height:50px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tnstr b{font:700 19px Kalam,cursive;color:var(--ink)}
 .tnstr button.on{border-color:#3ccf91;box-shadow:0 0 0 2px #3ccf9155}
 .tabv{display:flex;flex-direction:column;gap:6px}
@@ -548,13 +548,13 @@ body[data-mode=make] #stageBtn{display:none}
 .lick{border-bottom:1px solid var(--line);padding:4px 0}
 .lick summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:40px}
 .lick summary::-webkit-details-marker{display:none}
-.lick summary b{flex:1;font-size:13px}.lick summary small{color:var(--mute);font-size:11px}
+.lick summary b{flex:1;font-size:13px}.lick summary small{color:var(--mute);font-size:12px}
 .lick .tabb{margin:4px 0}
 .recp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .rbig{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-top:3px solid #ff4d6d;background:var(--paper);border-radius:14px;padding:12px 6px}
-.rbig svg{width:26px;height:26px;color:#ff4d6d}.rbig b{font-size:15px}.rbig span{font-size:11px;color:var(--mute)}
+.rbig svg{width:26px;height:26px;color:#ff4d6d}.rbig b{font-size:15px}.rbig span{font-size:12px;color:var(--mute)}
 .tkr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
-.tkr>div{flex:1;display:flex;flex-direction:column}.tkr b{font-size:13px}.tkr small{font-size:11px;color:var(--mute)}
+.tkr>div{flex:1;display:flex;flex-direction:column}.tkr b{font-size:13px}.tkr small{font-size:12px;color:var(--mute)}
 .tkr.on b{color:var(--red)}
 .tkp{width:40px;height:40px;border-radius:50%;border:0;background:var(--sel);display:grid;place-items:center;flex:none}
 .tkp svg{width:16px;height:16px}
@@ -564,7 +564,7 @@ body[data-mode=make] #stageBtn{display:none}
 .lvbar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvbar i{display:block;height:100%;background:var(--mc)}
 .lvh small{color:var(--mute)}
 .lsn{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}
-.lsn>div{flex:1;display:flex;flex-direction:column}.lsn b{font-size:13px}.lsn span{font-size:11px;color:var(--mute);line-height:1.45}
+.lsn>div{flex:1;display:flex;flex-direction:column}.lsn b{font-size:13px}.lsn span{font-size:12px;color:var(--mute);line-height:1.45}
 .lsn.done b{color:var(--mute);text-decoration:line-through;text-decoration-color:#3ccf91}
 .lsb{display:flex;gap:4px;align-items:center;flex:none}
 .ck{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:transparent;font-weight:700}
@@ -573,7 +573,7 @@ body[data-mode=make] #stageBtn{display:none}
 .tipb{display:flex;flex-direction:column;margin:2px 0 8px}.tipb b{font-size:15px}.tipb span{font-size:12px;color:var(--mute)}
 .anr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:7px 2px}
 .anr b{font-size:13px}.anc{flex-basis:100%;font:700 14px Kalam,"Zen Kaku Gothic New",cursive;color:var(--mute)}
-.anb{font-size:10.5px;color:var(--mc);font-weight:700;border:1px solid var(--mc);border-radius:6px;padding:0 5px}
+.anb{font-size:12px;color:var(--mc);font-weight:700;border:1px solid var(--mc);border-radius:6px;padding:0 5px}
 .anr .chipb{margin-left:auto;height:26px}
 .tagc{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--card)}.arr{color:var(--mute);align-self:center}
 .quiz{text-align:center}.qsc{font-size:13px;margin:6px 0}.qsc b{font:700 22px Kalam,cursive}.streak{margin-left:8px;color:#e0b341;font-weight:700}
@@ -612,27 +612,27 @@ html.lite .bs,html.lite .scrim{transition:none}
 .scs button.out{border-style:dashed}
 .scbar{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.scbar .btn{flex:1;min-width:140px;height:38px;font-size:12px}
 .scd{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 11px 6px;margin:6px 0 4px}
-.scdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}.scdh b{font-size:14px}.scdh small{color:var(--mute);font-size:11px}
-.scd p{margin:3px 0;font-size:12.5px;line-height:1.55}.scd p b{display:inline-block;min-width:5.4em;font-size:11px;color:var(--mc)}
-.scd .scw{color:var(--red);font-size:11.5px}
+.scdh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}.scdh b{font-size:14px}.scdh small{color:var(--mute);font-size:12px}
+.scd p{margin:3px 0;font-size:12.5px;line-height:1.55}.scd p b{display:inline-block;min-width:5.4em;font-size:12px;color:var(--mc)}
+.scd .scw{color:var(--red);font-size:12px}
 .lnk{border:0;background:none;color:var(--mc);font-weight:700;font-size:12px;padding:6px 0}
 .scrw{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid var(--line);padding:4px 0}
 .scrw.on .scnm b{color:var(--red)}
 .scpl{width:40px;flex:none;border:0;border-radius:10px;background:var(--sel);display:grid;place-items:center}.scpl svg{width:15px;height:15px}
 .scnm{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;padding:4px 2px;gap:1px}
-.scnm b{font-size:13.5px}.scnm small{font-size:10.5px;color:var(--mute)}.scf{font-size:11px;color:var(--mute);line-height:1.4}
-.rcm{font-style:normal;font-size:9.5px;color:#fff;background:var(--red);border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:2px}
-.fit{font-size:10.5px;font-weight:700}.fit.ok{color:#3ccf91}.fit.mid{color:#e0b341}.fit.ng{color:var(--red)}
+.scnm b{font-size:13.5px}.scnm small{font-size:12px;color:var(--mute)}.scf{font-size:12px;color:var(--mute);line-height:1.4}
+.rcm{font-style:normal;font-size:12px;color:#fff;background:var(--red);border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.fit{font-size:12px;font-weight:700}.fit.ok{color:#3ccf91}.fit.mid{color:#e0b341}.fit.ng{color:var(--red)}
 .scuse{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0;background:var(--paper)}
 .scuse summary{font-weight:700;font-size:12.5px;cursor:pointer}.scuse ol{margin:6px 0 2px;padding-left:1.3em;font-size:12px;line-height:1.6}
-.htab{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0}.htab th,.htab td{border:1px solid var(--line);padding:4px 5px;vertical-align:top;text-align:left}.htab th{background:var(--soft)}
-.lk{font-style:normal;font-size:8.5px;font-weight:700;background:#e0b341;color:#1a1400;border-radius:4px;padding:0 3px;margin-left:3px;vertical-align:1px}
+.htab{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}.htab th,.htab td{border:1px solid var(--line);padding:4px 5px;vertical-align:top;text-align:left}.htab th{background:var(--soft)}
+.lk{font-style:normal;font-size:12px;font-weight:700;background:#e0b341;color:#1a1400;border-radius:4px;padding:0 3px;margin-left:3px;vertical-align:1px}
 .keepc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 8px}
 .keepc .chipb{height:34px}
 .keepc .chipb.k[aria-pressed=true]{background:#e0b341;border-color:#e0b341;color:#1a1400}
-.keepc small{flex-basis:100%;color:var(--mute);font-size:11px;line-height:1.5}
+.keepc small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.5}
 .tabb{position:relative}.tabb.now{border-color:var(--mc);box-shadow:0 0 0 1px var(--mc)}
-.tabb .tabn{font-size:10px;color:var(--mute);font-weight:700;margin-right:6px}
+.tabb .tabn{font-size:12px;color:var(--mute);font-weight:700;margin-right:6px}
 .tabw{position:relative;display:inline-block;font:12px/1.25 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 .tabpos{position:absolute;top:0;bottom:0;width:2px;background:var(--mc);opacity:.8;pointer-events:none}
 .gdia{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
@@ -648,10 +648,10 @@ html.lite .bs,html.lite .scrim{transition:none}
 .tvt{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;justify-content:center;text-align:center}
 .tvt span{font-size:12px;color:var(--mute)}.tvt span b{font:700 22px Kalam,cursive;color:var(--mc);margin-right:2px}.tvt span i{font-style:normal;margin-left:4px}
 .tvt em{font:700 18px Kalam,"Zen Kaku Gothic New",cursive;font-style:normal;color:var(--red)}
-.tvt small{flex-basis:100%;font-size:11px;color:var(--mute)}
+.tvt small{flex-basis:100%;font-size:12px;color:var(--mute)}
 .tvb{margin-top:4px;min-height:108px}.tvb .tabb{border:0;padding:2px 2px;background:none;overflow-x:auto}.tvb .tabc{display:none}
 .tvb .tabb pre,.tvb .tabw{font-size:clamp(9px, calc((100vw - 70px) / 31.5), 13px)}
-.tvf{display:flex;justify-content:center;min-height:30px;align-items:center}.tvf small{font-size:10.5px;color:var(--mute)}
+.tvf{display:flex;justify-content:center;min-height:30px;align-items:center}.tvf small{font-size:12px;color:var(--mute)}
 .gdia{position:relative}
 
 /* ===== 画面に出すもの（v-*）・目にやさしい・フォーカス ===== */
@@ -672,16 +672,16 @@ html.v-nohint #pan .cap .hint,html.v-nohint #pan .pcard>p.note,html.v-nohint #pa
 html.v-nohdlab .hd .ib>span,html.v-nohdlab .hd .mdb>span{display:none}
 html.v-nohdlab .hd .mdb svg{width:21px;height:21px}
 .moodc{display:flex;gap:6px;align-items:center;margin:-2px 0 6px}
-.moodc .chipb{height:28px;font-size:11.5px}.moodc .chipb.on{border-color:var(--mc);color:var(--mc)}
-.moodc .car{font-size:8px;margin-left:4px;opacity:.7}
-.chipb.fol{height:30px;font-size:11px;padding:0 8px}.chipb.fol[aria-pressed=true]{border-color:var(--mc);color:var(--mc)}
+.moodc .chipb{height:28px;font-size:12px}.moodc .chipb.on{border-color:var(--mc);color:var(--mc)}
+.moodc .car{font-size:12px;margin-left:4px;opacity:.7}
+.chipb.fol{height:30px;font-size:12px;padding:0 8px}.chipb.fol[aria-pressed=true]{border-color:var(--mc);color:var(--mc)}
 #folBtn{display:none!important}
 .visp{margin:2px 0 6px}.visp button{flex:1;height:40px;font-size:14px}
 .mini3{display:flex;gap:4px;flex:none}.mini3 button{height:32px;padding:0 9px;font-size:12px}
 /* 長押しメニュー */
 .lpm{position:fixed;z-index:95;min-width:220px;max-width:calc(100vw - 16px);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 34px #0009;display:flex;flex-direction:column;gap:4px}
 .lpm[hidden],.focx[hidden]{display:none}
-.lpm b{font-size:11px;color:var(--mute);padding:2px 6px}
+.lpm b{font-size:12px;color:var(--mute);padding:2px 6px}
 .lpm button{min-height:42px;border:0;border-radius:9px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-align:left;padding:0 12px}
 .lpm .lpo{background:none;color:var(--mc);font-size:12.5px}
 /* 譜面の高さのつまみ */
@@ -702,7 +702,7 @@ html.v-nohdlab .hd .mdb svg{width:21px;height:21px}
 /* 強調色をモードの色1つに・補助の文字を控えめに */
 html.calm,html.calm.light{--red:var(--mc)}
 html.calm .recb i{background:#ff4d6d}
-html.calm #bars .ch .scl{opacity:.55;font-size:9px;letter-spacing:0}
+html.calm #bars .ch .scl{opacity:.55;font-size:12px;letter-spacing:0}
 html.calm #bars .bt{opacity:.45}
 html.calm #pan .cd .cr,html.calm #pan .cd .cs,html.calm .tbn small,html.calm .dock .dk small,html.calm .cap{opacity:.85}
 html.calm #pan .cd .cr{opacity:.6}
@@ -721,13 +721,129 @@ html.v-nohd .hd #libBtn,html.v-nohd .hd #styleSeg{display:none}
 .chm{display:flex;align-items:center;gap:6px}.chm span{flex:1;text-align:center;font-weight:700;font-size:13px}.chm button{flex:none;min-width:84px}
 #chMenu[hidden]{display:none}
 .dkx{display:flex;gap:6px;margin:0 0 8px}.dkx button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px}
-html:not(.v-nodock) .dkx{display:none}
 .visb{flex:none;height:36px;border-radius:18px;border:1.5px solid var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent);color:var(--ink);font-weight:700;font-size:12px;padding:0 10px 0 8px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.visb span{display:flex;flex-direction:column;line-height:1.05;text-align:left}.visb svg{width:15px;height:15px;color:var(--mc)}.visb small{font-size:9px;color:var(--mute);font-weight:700}
+.visb span{display:flex;flex-direction:column;line-height:1.05;text-align:left}.visb svg{width:15px;height:15px;color:var(--mc)}.visb small{font-size:12px;color:var(--mute);font-weight:700}
 html:not(.v-nohd) .visb small{display:none}
 html.big .visb small{display:none}html.big .visb{padding:0 8px 0 6px}
 @media (max-width:380px){html.big .visb b{display:none}}
 html.huge .visb small,html.huge .visb b{display:none}
+
+/* ===== 見て分かる画面：押す所は48px、文字は12px以上、ボタンには言葉 ===== */
+.hd{height:auto;min-height:60px;gap:6px;padding:6px 8px;position:relative}
+.hd .ib{min-width:48px;height:48px;padding:0 4px;gap:2px;font-size:12px;letter-spacing:-.04em;white-space:nowrap}
+.hd .ib svg{width:20px;height:20px}
+.hd .keyb{border:1px solid var(--line);background:var(--card);border-radius:10px;align-items:center}
+.hd .keyb b{font:700 19px/1 Kalam,cursive}
+#visBtn{border-color:var(--mc);color:var(--ink)}#visBtn svg{color:var(--mc)}
+#libBtn{display:none}@media (min-width:480px){#libBtn{display:inline-flex}}
+body[data-mode=make] #stageBtn{display:none}
+@media (max-width:400px){.hd{gap:4px;padding:6px}.hd .ib{min-width:46px;padding:0 2px}body:not([data-mode=make]) #redoBtn{display:none}}
+html.big .hd .ib,html.huge .hd .ib{min-width:40px;padding:0 2px}html.huge .hd .ib>span{display:none}html.huge #redoBtn{display:none}
+#saved{position:absolute;right:10px;bottom:-8px;z-index:6;font-style:normal;font-size:12px;font-weight:700;color:#3ccf91;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1px 8px;opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none}
+#saved.on{opacity:1;transform:none}
+/* いまやること */
+.gbar{flex:none;display:flex;align-items:center;gap:8px;margin:2px 10px 6px;padding:6px 6px 6px 12px;min-height:44px;border-radius:12px;background:color-mix(in srgb,var(--mc) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--mc) 35%,var(--line));font-size:13px;line-height:1.4}
+.gbar[hidden]{display:none}
+.gbar span{flex:1}.gbar b{font-family:Kalam,"Zen Kaku Gothic New",cursive;font-size:17px}
+.gbar i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--mc);color:#10151f;font-style:normal;font-weight:800;font-size:12px}
+.gbar .btn{flex:none;height:44px;min-width:64px}
+.gbar.must{background:color-mix(in srgb,var(--mc) 24%,var(--paper));border-color:var(--mc)}
+.hint1{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 8px 8px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--mc) 60%,var(--line));font-size:13px;line-height:1.5}
+.hint1 span{flex:1}.hint1 button{flex:none;height:40px;min-width:48px;border:0;border-radius:10px;background:var(--sel);font-weight:700}
+/* 譜面：次に入る所と仮置き */
+.plus{flex:1;min-width:0;border:1.5px dashed color-mix(in srgb,var(--mc) 70%,var(--line));background:transparent;color:var(--mc);border-radius:8px;margin:2px 3px 10px;font-size:22px;font-weight:700;line-height:1;z-index:1}
+.ch.ghost{border:2px dashed var(--mc)!important;background:color-mix(in srgb,var(--mc) 16%,transparent);color:var(--mc);animation:gpulse 1.1s ease-in-out infinite alternate}
+@keyframes gpulse{to{background:color-mix(in srgb,var(--mc) 32%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ch.ghost{animation:none}}
+#pan.flash{animation:pflash .7s}@keyframes pflash{0%{box-shadow:inset 0 0 0 3px var(--mc)}100%{box-shadow:inset 0 0 0 3px transparent}}
+/* その場の操作バー */
+.pill{position:fixed;z-index:42;display:flex;align-items:stretch;gap:2px;padding:4px;border-radius:16px;background:var(--paper);border:1.5px solid var(--mc);box-shadow:0 10px 30px #000a;max-width:calc(100vw - 12px)}
+.pill[hidden]{display:none}
+.pill button{min-width:52px;height:54px;border:0;border-radius:11px;background:transparent;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 3px}
+.pill button:active{background:var(--sel)}.pill svg{width:19px;height:19px}.pill small{font-size:12px;line-height:1.1;font-weight:700;white-space:nowrap;letter-spacing:-.04em}
+.pill .dan{color:#ff8a8a;margin-left:6px;border-left:1px solid var(--line);border-radius:0 11px 11px 0}
+.pilen{display:flex;align-items:center;border-right:1px solid var(--line)}.pilen>button{min-width:42px;font-size:22px;font-weight:700}.pilen>span{display:flex;flex-direction:column;align-items:center;min-width:38px}.pilen b{font-size:13px;white-space:nowrap}.pilen button[disabled]{opacity:.3}
+@media (max-width:370px){.pill button{min-width:47px}.pilen>button{min-width:36px}}
+/* 次のコード */
+.cap{font-size:13px;min-height:40px}.cap b{font-size:14px}.capt b{font:700 19px Kalam,"Zen Kaku Gothic New",cursive;color:var(--mc)}.capt small{font-size:12px}
+.clead{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;min-height:72px;padding:10px 12px;margin-bottom:10px;border-radius:14px;border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 10%,var(--card));text-align:left}
+.clb1{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mc)}
+.clead .cn .r{font-size:32px}.clead .cn .a{font-size:22px}.clead .cn .s{font-size:18px;vertical-align:super}.clead .cn{line-height:1;white-space:nowrap}
+.clw{display:flex;flex-direction:column;line-height:1.35}.clw b{font-size:14px}.clw small{font-size:12px;color:var(--mute)}
+.clgo{display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 14px;border-radius:12px;background:var(--mc);color:#10151f;font-weight:800;font-size:14px}.clgo svg{width:14px;height:14px}
+.clead.try{border-style:dashed}
+.crow{margin:0 0 8px}.crh{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}.crh b{font-size:14px}.crh small{font-size:12px;color:var(--mute)}
+.crs{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 4px;margin-right:-10px;scrollbar-width:none;scroll-snap-type:x proximity}.crs::-webkit-scrollbar{display:none}
+.crs .cd{flex:none;width:auto;min-width:104px;max-width:168px;height:auto!important;min-height:62px!important;padding:8px 10px;gap:3px!important;scroll-snap-align:start;justify-content:center}
+.crs .cd .cw{white-space:normal;line-height:1.3;font-size:12px;color:var(--mute)}
+.crs .cd.try{border:2px dashed var(--mc);background:color-mix(in srgb,var(--mc) 16%,var(--card))}.crs .cd.try .cw{color:var(--mc);font-weight:700}
+.cfoot{flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:10px;opacity:1}.cfoot .lvs button{height:44px;padding:0 12px;font-size:13px}
+/* 自分で入力 */
+.stn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--mc);color:#10151f;font-style:normal;font-weight:800;font-size:12px}
+.lbl{font-size:13px;margin:14px 0 6px}.lbl.first{margin-top:4px}.lbl small{font-weight:400}
+.roots,.quals{gap:8px}.roots button{height:48px;font-size:18px}.roots button.ink{border-color:var(--rule);background:var(--soft)}.roots button[aria-pressed=true]{background:var(--sel);border:2px solid var(--mc)}
+.qcom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qcom button{min-height:58px;border:1px solid var(--line);background:var(--card);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px}.qcom b{font-size:16px;white-space:nowrap}.qcom small{font-size:12px;color:var(--mute);letter-spacing:-.06em;white-space:nowrap}.qcom button[aria-pressed=true]{background:var(--sel);border:2px solid var(--mc)}
+.quals{grid-template-columns:repeat(4,minmax(0,1fr))}.quals button{height:44px;font-size:14px}
+.more{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:0 10px}.more summary{min-height:46px;display:flex;align-items:center;font-weight:700;font-size:13px;cursor:pointer}.more[open]{padding-bottom:10px}
+.prev{margin-top:12px;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:6px 0}.prev .btn{height:48px}
+/* 押す所の大きさ */
+.btn{height:48px}.btn.wide{height:48px}
+.chips{gap:8px}.chips button{height:44px;padding:0 14px;font-size:13px}
+.chipb{height:40px;padding:0 12px;font-size:13px;position:relative}.chipb::after{content:"";position:absolute;inset:-4px 0}
+.segbar{padding-bottom:8px}.segbar .seg button{height:46px;font-size:13px;letter-spacing:-.03em}
+.seg.lv button{height:46px;font-size:13px;padding:0 4px}
+.kgrid,.mgrid,.rgrid{gap:8px}.kgrid button{height:48px}.mgrid button{min-height:52px;height:auto;line-height:1.3}.mgrid button span{flex:1}
+.mlbl{font-size:13px;margin:16px 0 8px}.msep{height:1px;background:var(--line);margin:18px 0 14px}
+.rnd{width:48px;height:48px}.x{width:48px;height:48px}.tg{min-height:56px;font-size:14px}.tg.big{border:1px solid var(--mc);border-radius:12px;padding:6px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--mc) 8%,transparent)}
+.sw{width:52px;height:32px;position:relative}.sw::after{width:26px;height:26px}.sw::before{content:"";position:absolute;inset:-9px -6px}
+.note{font-size:12.5px}.sub{font-size:12px}
+.ms{width:46px;height:44px}.lrow select,select{height:46px}.secbtn button{height:44px;min-width:46px}.ck{width:44px;height:44px}
+.nud .rnd{width:46px;height:46px}.toast button{height:44px;padding:0 8px;font-size:14px}.qbtn{width:44px;height:44px}
+/* 再生バー：再生・テンポ・伴奏と音 */
+.dock{gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.dplay{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px}.dplay small{font-size:12px;font-weight:700;line-height:1}
+.dock .play{width:56px;height:56px}.dock .play.on{background:#e3eaf4;color:#10151f}
+.tempo{height:58px}.tempo button{height:56px}.tempo .pm{width:44px;font-size:22px}.tempo .num{min-width:52px}.tempo .num small{font-size:12px;opacity:.8;margin-bottom:1px}
+.dk{height:58px;padding:0 10px}.dk small{font-size:12px;opacity:.8}.dk b{font-size:15px}
+.dk.snd{border-color:color-mix(in srgb,var(--mc) 60%,#ffffff33)}
+.recb{width:56px;height:58px;border-radius:12px;display:none;grid-template-rows:auto auto;align-content:center;gap:4px}.recb small{font-size:12px;font-weight:700;color:var(--pearl)}.recb i{width:20px;height:20px}
+body[data-mode=rec] .recb,html:not(.v-nodock) .recb{display:grid}
+html.v-nodock body[data-mode=rec] .dock #recBtn{display:grid}
+html:not(.v-nodock) .dock{gap:5px;padding-left:6px;padding-right:6px}html:not(.v-nodock) .dock .play{width:48px;height:48px}html:not(.v-nodock) .dock .recb{width:44px}html:not(.v-nodock) .dock .tempo .pm{width:26px}html:not(.v-nodock) .dock .tempo .num{min-width:40px}html:not(.v-nodock) .dock .dk{padding:0 5px}html:not(.v-nodock) .dock .dk b{font-size:12px}html:not(.v-nodock) .dock .dk small{letter-spacing:-.06em}
+html.hand-l .dock{flex-direction:row-reverse}
+@media (max-width:380px){.dock{gap:7px;padding-left:8px;padding-right:8px}.tempo .pm{width:38px}.dock .play{width:52px;height:52px}}
+/* 伴奏と音 */
+.psets{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:minmax(136px,40%);gap:8px;overflow-x:auto;margin:0 -12px;padding:0 12px 4px;scrollbar-width:none}.psets::-webkit-scrollbar{display:none}
+.psets button{min-height:60px;border:1px solid var(--line);background:var(--card);border-radius:12px;text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}.psets b{font-size:14px}.psets small{font-size:12px;color:var(--mute);line-height:1.3}
+.psets button[aria-pressed=true]{border:2px solid var(--mc);background:var(--sel)}
+#minus button{font-size:12.5px;letter-spacing:-.05em}
+.stabs{margin:16px 0 4px;position:sticky;top:-6px;z-index:2;background:#101928}html.light .stabs{background:#fbf8f1}html.soft .stabs{background:#20283a}
+.bs-hd h4{font-size:18px}.bs-hd .btn{height:44px}
+.rc{min-height:58px}.rc span{font-size:12px}
+.vis3{display:grid;gap:8px}.vis3 button{min-height:62px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;padding:8px 14px;display:flex;flex-direction:column;gap:2px;justify-content:center}.vis3 b{font-size:16px}.vis3 small{font-size:12.5px;color:var(--mute)}.vis3 button[aria-pressed=true]{border:2px solid var(--mc);background:var(--sel)}
+.tapbig{width:100%;height:200px;border-radius:20px;border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 14%,var(--card));font-size:24px;font-weight:800;margin-top:10px;touch-action:manipulation}
+/* ホーム */
+.hcont{border:2px solid var(--mc);padding:14px 16px;gap:2px 8px;grid-template-rows:none}.hcont b{font-size:20px}.hcont small{font-size:13px;color:var(--mc)}.hcont span{font-size:13px}.hcont .hand{font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcont i{grid-row:1/5}.hcont i svg{width:28px;height:28px;color:var(--mc)}
+.hrec{display:grid;gap:6px}.hrec button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;text-align:left}.hrec b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrec small{flex:none;font-size:12px;color:var(--mute)}
+.hnew{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.hnew button{min-height:96px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left}.hnew svg{width:24px;height:24px;color:var(--mc)}.hnew b{font-size:16px}.hnew small{font-size:12.5px;color:var(--mute)}.hnew .pri{border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--card))}
+.hcard{flex-direction:row;align-items:center;gap:10px;min-height:68px;padding:10px 12px;border-top:1px solid var(--line);border-left:4px solid var(--c)}.hcard svg{width:26px;height:26px;margin:0;flex:none}.hcard span{display:flex;flex-direction:column;gap:1px}.hcard b{font-size:17px}.hcard small{font-size:12px;font-weight:400}
+.hrow button{min-height:60px;justify-content:center;font-size:12px}
+/* 録音 */
+.recbig{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;margin-bottom:10px}
+.rgoo{flex:none;width:92px;height:92px;border-radius:50%;border:4px solid #ff4d6d66;background:transparent;display:grid;place-items:center}.rgoo i{width:62px;height:62px;border-radius:50%;background:#ff4d6d}.rgoo:active i{transform:scale(.92)}
+.recbig>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.recbig b{font-size:17px}.recbig span{font-size:13px;color:var(--mute)}
+.rgo.top{margin:2px 0 14px}.rgo .btn{height:50px}
+/* 横向き・大きい画面：案内の行を足す */
+@media (orientation:landscape) and (max-height:560px){
+  .app{grid-template-rows:auto minmax(0,1fr) auto auto auto;grid-template-areas:"hd segbar" "sheet pan" "gb pan" "tb pan" "dock dock"}.gbar{grid-area:gb;margin:2px 8px;min-height:40px;font-size:12px}
+  .hd{min-height:52px;padding:4px 6px}.hd .ib{height:44px;min-width:42px}.dock{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.dock .play{width:46px;height:46px}.dplay small{display:none}.tempo,.dk,.recb{height:46px}.tempo button{height:44px}
+}
+@media (min-width:880px) and (min-height:520px){
+  .app{grid-template-rows:auto minmax(0,1fr) auto auto auto auto;grid-template-areas:"hd hd" "sheet pan" "gb pan" "tb pan" "segb pan" "dock dock"}.gbar{grid-area:gb}
+  .hgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:879px),(max-height:519px){body.focus .gbar:not(.must){display:none}}
+body.recording .gbar{display:none}
 </style>
 </head>
 <body>
@@ -735,28 +851,30 @@ html.huge .visb small,html.huge .visb b{display:none}
 <div class="app">
 <header class="hd">
   <button class="ib mdb" id="modeBtn" aria-label="モード"></button>
-  <button class="visb" id="visBtn" aria-label="表示の切りかえ"></button>
-  <button class="ib" id="libBtn" aria-label="曲集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M9 7h7M9 11h5"/></svg><span>曲集</span></button>
-  <button class="keyb" id="keyBtn" aria-label="キーを変更"><small>Key</small><b id="keyName">C</b></button>
-  <div class="seg" id="styleSeg" role="group" aria-label="スタイル"><button data-s="pop" aria-pressed="false">ポップ</button><button data-s="jazz" aria-pressed="true">ジャズ</button></div>
+  <button class="ib keyb" id="keyBtn" aria-label="キーを変更"><b id="keyName">C</b><span>キー</span></button>
+  <button class="ib" id="visBtn" aria-label="画面の表示の切りかえ"></button>
+  <button class="ib" id="libBtn" aria-label="曲集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M9 7h7M9 11h5"/></svg><span>曲集</span></button>
   <span class="gap"></span>
-  <button class="ib" id="stageBtn" aria-label="演奏モード（大きく表示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>演奏</span></button>
-  <button class="ib" id="undoBtn" aria-label="元に戻す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-  <button class="ib" id="menuBtn" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  <button class="ib" id="stageBtn" aria-label="演奏モード（大きく表示）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>大きく</span></button>
+  <button class="ib" id="undoBtn" aria-label="元に戻す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>戻す</span></button>
+  <button class="ib" id="redoBtn" aria-label="やり直す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>やり直す</span></button>
+  <button class="ib" id="menuBtn" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></button>
+  <i id="saved" role="status">✓ 保存しました</i>
 </header>
 <section class="sheet" aria-label="譜面"><div class="bars" id="bars"></div></section>
+<div class="gbar" id="gbar" aria-live="polite"></div>
 <div class="tb" id="tb"></div>
 <div class="segbar">
-  <div class="seg" id="panSeg" role="tablist" aria-label="パネル"><button data-p="cand">次の候補</button><button data-p="input">入力</button><button data-p="scale">スケール</button><button data-p="voicing">押さえ方</button></div>
+  <div class="seg" id="panSeg" role="tablist" aria-label="パネル"><button data-p="cand">次のコード</button><button data-p="input">自分で入力</button><button data-p="scale">スケール</button><button data-p="voicing">押さえ方</button></div>
   <button class="fol" id="folBtn" aria-label="再生中のコードに追従">追従</button>
 </div>
 <section class="pan" id="pan"></section>
 <div id="banner" aria-hidden="true"></div>
 <nav class="dock" aria-label="再生">
-  <button class="play" id="playBtn" aria-label="再生"></button>
-  <button class="recb" id="recBtn" aria-label="録音"><i></i></button>
-  <div class="tempo"><button class="pm" id="bpmDn" aria-label="テンポを下げる">−</button><button class="num" id="bpmNum" aria-label="続けてタップでテンポ入力"><b id="bpmVal">140</b><span class="dots" id="dots"></span></button><button class="pm" id="bpmUp" aria-label="テンポを上げる">＋</button></div>
-  <button class="dk" id="rhyBtn"><small>伴奏</small><b id="rhyName">ジャズ 4ビート</b></button>
+  <div class="dplay"><button class="play" id="playBtn" aria-label="再生"></button><small id="playLb">再生</small></div>
+  <button class="recb" id="recBtn" aria-label="録音"><i></i><small>録音</small></button>
+  <div class="tempo"><button class="pm" id="bpmDn" aria-label="テンポを下げる">−</button><button class="num" id="bpmNum" aria-label="テンポ。続けてタップすると、その速さになります"><small>テンポ</small><b id="bpmVal">140</b><span class="dots" id="dots"></span></button><button class="pm" id="bpmUp" aria-label="テンポを上げる">＋</button></div>
+  <button class="dk snd" id="rhyBtn"><small>伴奏と音</small><b id="rhyName">ジャズ 4ビート</b></button>
   <button class="dk" id="melBtn"><small>メロディ</small><b id="melName">なし</b></button>
   <button class="dk" id="adlBtn"><small>アドリブ<i class="lk" id="adlLock" hidden>固定</i></small><b id="adlName">スケール時</b></button>
 </nav>
@@ -865,40 +983,54 @@ html.huge .visb small,html.huge .visb b{display:none}
   <div class="lbl">テキストでまとめて入力（スペース区切り）</div>
   <form class="look" id="bulk"><input id="bulkIn" placeholder="Dm7 G7 Cmaj7 A7" autocomplete="off" enterkeyhint="done"><button class="btn">追加</button></form>
 </section>
-<section class="bs" id="bsSet" aria-label="伴奏の設定">
+<section class="bs" id="bsSet" aria-label="伴奏と音">
   <div class="grab"></div>
-  <div class="bs-hd"><h4>伴奏・アドリブ・音</h4><button class="x" data-close aria-label="閉じる">×</button></div>
-  <div class="rgrid" id="rhythms"></div>
-  <div class="lbl">ギターの音色（楽器）</div><div class="chips" id="instSel"></div>
-  <div class="lbl">ノリ（グルーヴ）</div><div id="grooveBox"></div>
-  <div class="lbl">コードの技（伴奏と候補）</div><div class="seg lv" id="cmpLv"><button data-cl="easy">かんたん</button><button data-cl="pro">高度</button></div>
-  <p class="note" id="cmpNote"></p>
-  <div class="lbl">テンポ</div>
-  <div class="trow"><button class="rnd" id="sDn" aria-label="テンポを下げる">−</button><span class="big" id="sBpm">140</span><input type="range" id="bpmRange" min="40" max="260" step="1" aria-label="テンポ"><button class="rnd" id="sUp" aria-label="テンポを上げる">＋</button></div>
-  <div class="chips" id="bpmChips" style="margin-top:4px"></div>
-  <div class="tg">ループ再生<button class="sw" id="loopSw" aria-label="ループ再生"></button></div>
-  <div class="tg">1小節カウントしてから始める<button class="sw" id="cinSw" aria-label="カウントイン"></button></div>
-  <div class="lbl">アドリブ（自動ソロ）</div>
-  <div class="chips" id="soloMode"></div>
-  <div class="chips" id="soloTone" style="margin-top:5px"></div>
-  <div class="chips" id="soloDens" style="margin-top:5px"></div>
-  <div class="lbl">曲のメロディ</div>
-  <div class="tg">メロディを鳴らす（♪付きの曲）<button class="sw" id="melSw" aria-label="メロディを鳴らす"></button></div>
-  <div class="chips" id="melInst" style="margin-top:6px"></div>
-  <p class="note" id="melInfo"></p>
-  <div class="lbl">音源</div>
-  <div class="tg">録音した楽器の音を使う（ギター・ピアノ・ベース・ドラム）<button class="sw" id="realSw" aria-label="リアル音源を使う"></button></div>
-  <p class="note" id="sndStat"></p>
-  <div class="tg"><span>反応の速さを優先<small class="sub">ONにするとタップへの反応は速くなりますが、音が途切れやすくなります。ふだんはOFF（音切れ防止）のままがおすすめです。</small></span><button class="sw" id="latSw" aria-label="反応の速さを優先"></button></div>
-  <div class="lbl">音量</div>
-  <div class="mix">
-    <label for="vg">ギター</label><input type="range" id="vg" min="0" max="1" step=".01">
-    <label for="vb">ベース</label><input type="range" id="vb" min="0" max="1" step=".01">
-    <label for="vd">ドラム</label><input type="range" id="vd" min="0" max="1" step=".01">
-    <label for="vm">メロディ</label><input type="range" id="vm" min="0" max="1" step=".01">
-    <label for="vs">アドリブ</label><input type="range" id="vs" min="0" max="1" step=".01">
+  <div class="bs-hd"><h4>伴奏と音</h4><button class="btn ghost" id="setPlay"></button><button class="x" data-close aria-label="閉じる">×</button></div>
+  <div class="lbl first">おまかせセット（1つ押すだけで、リズム・楽器・テンポがそろいます）</div>
+  <div class="psets" id="psets"></div>
+  <div class="lbl">いっしょに弾くとき</div>
+  <div class="seg lv" id="minus"><button data-mn="">全部鳴らす</button><button data-mn="g">自分がギター</button><button data-mn="b">自分がベース</button><button data-mn="d">自分がドラム</button></div>
+  <div class="seg lv stabs" id="setTabs" role="tablist"><button data-st="band">伴奏</button><button data-st="gtr">楽器</button><button data-st="adl">アドリブ</button><button data-st="vol">音量</button></div>
+  <div data-tab="band">
+    <div class="lbl">リズム</div><div class="rgrid" id="rhythms"></div>
+    <div class="lbl">テンポ</div>
+    <div class="trow"><button class="rnd" id="sDn" aria-label="テンポを下げる">−</button><span class="big" id="sBpm">140</span><input type="range" id="bpmRange" min="40" max="260" step="1" aria-label="テンポ"><button class="rnd" id="sUp" aria-label="テンポを上げる">＋</button></div>
+    <div class="chips" id="bpmChips" style="margin-top:4px"></div>
+    <div class="lbl">ノリ</div><div id="grooveBox"></div>
+    <div class="tg">最後まで行ったら頭に戻る（ループ）<button class="sw" id="loopSw" aria-label="ループ再生"></button></div>
+    <div class="tg">1小節カウントしてから始める<button class="sw" id="cinSw" aria-label="カウントイン"></button></div>
   </div>
-  <p class="note">iPhoneで音が出ないときは、本体のマナーモード（消音スイッチ）を解除してください。ギター・ベース・ビブラフォンの音源: FluidR3_GM SoundFont（Frank Wen、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>）。<a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>（gleitz）の書き出しから一部の音を抜き出して使っています。ピアノの音源: Salamander Grand Piano V3（Alexander Holm、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>、短く切ってモノラルにしています）。ドラムの音源: FatBoy soundfont（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。ブラシは合成音）。録音の書き出し: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>・<a href="https://github.com/Vanilagy/webm-muxer">webm-muxer</a>（MIT）、<a href="https://github.com/zhuker/lamejs">lamejs</a>（LGPL-3.0）。</p>
+  <div data-tab="gtr" hidden>
+    <div class="lbl">コードを弾く楽器</div><div class="chips" id="instSel"></div>
+    <div class="lbl">伴奏の和音</div><div class="seg lv" id="cmpLv"><button data-cl="easy">かんたん</button><button data-cl="pro">高度</button></div>
+    <p class="note" id="cmpNote"></p>
+    <div class="tg"><span>録音した楽器の音を使う<small class="sub">ギター・ピアノ・ベース・ドラム。オフ＝軽い合成音</small></span><button class="sw" id="realSw" aria-label="録音した楽器の音を使う"></button></div>
+    <p class="note" id="sndStat"></p>
+  </div>
+  <div data-tab="adl" hidden>
+    <div class="lbl">アドリブ（自動のソロ）を鳴らすとき</div><div class="chips" id="soloMode"></div>
+    <div class="lbl">音色と音の数</div><div class="chips" id="soloTone"></div>
+    <div class="chips" id="soloDens" style="margin-top:8px"></div>
+    <div id="tradeBox"></div>
+    <button class="btn ghost wide" id="setAdl">弾き方・固定・技の設定をひらく</button>
+    <div class="lbl">曲のメロディ</div>
+    <div class="tg">メロディを鳴らす<button class="sw" id="melSw" aria-label="メロディを鳴らす"></button></div>
+    <div class="chips" id="melInst" style="margin-top:6px"></div>
+    <p class="note" id="melInfo"></p>
+  </div>
+  <div data-tab="vol" hidden>
+    <div class="lbl">音量</div>
+    <div class="mix">
+      <label for="vg">コード</label><input type="range" id="vg" min="0" max="1" step=".01">
+      <label for="vb">ベース</label><input type="range" id="vb" min="0" max="1" step=".01">
+      <label for="vd">ドラム</label><input type="range" id="vd" min="0" max="1" step=".01">
+      <label for="vm">メロディ</label><input type="range" id="vm" min="0" max="1" step=".01">
+      <label for="vs">アドリブ</label><input type="range" id="vs" min="0" max="1" step=".01">
+    </div>
+    <div class="lbl">イヤホンの遅れ</div><div id="latBox"></div>
+    <div class="tg"><span>反応の速さを優先<small class="sub">ONにするとタップへの反応は速くなりますが、音が途切れやすくなります。ふだんはOFFのままがおすすめです。</small></span><button class="sw" id="latSw" aria-label="反応の速さを優先"></button></div>
+    <details class="more"><summary>使っている音源とライセンス</summary><p class="note">iPhoneで音が出ないときは、本体のマナーモード（消音スイッチ）を解除してください。ギター・ベース・ビブラフォンの音源: FluidR3_GM SoundFont（Frank Wen、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>）。<a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>（gleitz）の書き出しから一部の音を抜き出して使っています。ピアノの音源: Salamander Grand Piano V3（Alexander Holm、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>、短く切ってモノラルにしています）。ドラムの音源: FatBoy soundfont（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。ブラシは合成音）。録音の書き出し: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>・<a href="https://github.com/Vanilagy/webm-muxer">webm-muxer</a>（MIT）、<a href="https://github.com/zhuker/lamejs">lamejs</a>（LGPL-3.0）。</p></details>
+  </div>
 </section>
 <section class="bs tall" id="bsLib" aria-label="曲集">
   <div class="libtop">
@@ -2129,6 +2261,7 @@ const TONE = {crunch:{br:.62, lp:3600, slp:5200, g:'gtr-clean', b:'bass-el', dri
 /* ---------- state ---------- */
 const P0 = s => TH.parse(s);
 const sample = () => [['Fmaj7',4],['E7',4],['Am7',4],['Gm7',2],['C7',2]].map(([s, d]) => ({...P0(s), dur:d, v:null}));
+const K12 = {on:false, live:false, base:null, mode:'4', n:0};   // くり返すたびに転調（練習）
 const S = {chart:sample(), key:{t:0, minor:false}, style:'jazz', rid:'swing', bpm:140, vol:{g:.8, b:.75, d:.5},
   loop:true, cin:false, sample:true, sel:4, pan:'cand', page:0, vpage:0, follow:true, showSc:true, real:true, fbNames:false, scView:null,
   mel:null, melTitle:'', title:'', melOn:true, melInst:'vibes', melVol:.85,
@@ -2156,7 +2289,7 @@ try {
     if (d.groove && typeof d.groove === 'object') { const g = d.groove; S.groove = {sw:typeof g.sw === 'number' ? Math.max(-1, Math.min(1, g.sw)) : null, lb:Math.max(0, Math.min(40, +g.lb || 0)), hu:g.v === 2 || g.hu ? Math.max(0, Math.min(1, +g.hu || 0)) : .35, v:2}; }
     if (d.live && typeof d.live === 'object') { for (const k of ['on', 'bass', 'comp', 'dyn', 'vl', 'end', 'intro']) if (typeof d.live[k] === 'boolean') S.live[k] = d.live[k]; if ([0, 4, 8].includes(d.live.fill)) S.live.fill = d.live.fill; }
     if (d.mix && typeof d.mix === 'object') for (const k of ['g', 'b', 'd', 's', 'm']) if (d.mix[k]) S.mix[k] = {m:!!d.mix[k].m, s:!!d.mix[k].s};
-    if (d.ui && typeof d.ui === 'object') { const u = d.ui; if ([.9, 1, 1.15, 1.3].includes(u.fz)) S.ui.fz = u.fz; if (['dark', 'light', 'soft'].includes(u.theme)) S.ui.theme = u.theme; if (u.vis && typeof u.vis === 'object') S.ui.vis = u.vis; if (typeof u.barsH === 'number') S.ui.barsH = u.barsH; if (['auto', 'light', 'full'].includes(u.perf)) S.ui.perf = u.perf; S.ui.home = u.home !== false; S.ui.swipe = u.swipe !== false; S.ui.tut = !!u.tut; }
+    if (d.ui && typeof d.ui === 'object') { const u = d.ui; if ([.9, 1, 1.15, 1.3].includes(u.fz)) S.ui.fz = u.fz; if (['dark', 'light', 'soft'].includes(u.theme)) S.ui.theme = u.theme; if (u.vis && typeof u.vis === 'object') S.ui.vis = u.vis; if (typeof u.barsH === 'number') S.ui.barsH = u.barsH; if (['auto', 'light', 'full'].includes(u.perf)) S.ui.perf = u.perf; S.ui.home = u.home !== false; S.ui.swipe = u.swipe !== false; S.ui.tut = !!u.tut; if (u.hn && typeof u.hn === 'object') S.ui.hn = u.hn; if (u.hand === 'l') S.ui.hand = 'l'; if (typeof u.lat === 'number' && u.lat >= 0 && u.lat <= 600) S.ui.lat = u.lat; S.ui.tap1 = !!u.tap1; if (['one', 'three', 'sheet'].includes(u.stv)) S.ui.stv = u.stv; }
     if (typeof d.songId === 'string') S.songId = d.songId;
     if (d.mood && typeof d.mood === 'object') S.mood = {b:Math.max(-1, Math.min(1, +d.mood.b || 0)), c:Math.max(-1, Math.min(1, +d.mood.c || 0))};
     S.secFx = d.secFx !== false;
@@ -2172,7 +2305,7 @@ try {
   }
 } catch (e) {}
 const DM = {cur:null, saved:null};   // お手本の再生中だけ使う一時設定
-const save = () => { if (DM.cur) return; try { localStorage.setItem(STORE, JSON.stringify({chart:S.chart, cmp:S.cmp, key:S.key, style:S.style, rid:S.rid, bpm:S.bpm, vol:S.vol, loop:S.loop, cin:S.cin, sample:S.sample,
+const save = () => { if (DM.cur || K12.live) return; histTick(); try { localStorage.setItem(STORE, JSON.stringify({chart:S.chart, cmp:S.cmp, key:S.key, style:S.style, rid:S.rid, bpm:S.bpm, vol:S.vol, loop:S.loop, cin:S.cin, sample:S.sample,
   showSc:S.showSc, real:S.real, lowLat:!!S.lowLat, follow:S.follow, pan:S.pan, sel:S.sel, solo:S.solo, mel:S.mel, melTitle:S.melTitle, title:S.title, melOn:S.melOn, melInst:S.melInst, melVol:S.melVol, sb:{feel:S.sb.feel, key:S.sb.key, sort:S.sb.sort},
   mode:S.mode, pans:S.pans, inst:S.inst, groove:S.groove, live:S.live, mix:S.mix, ui:S.ui, songId:S.songId, mood:S.mood, secFx:S.secFx})); if (S.songId) mySync(); } catch (e) {} };
 const R = () => RHY.find(r => r.id === (DM.cur && DM.cur.rid || S.rid)) || RHY[0];
@@ -2182,7 +2315,36 @@ function chordHTML(c, key = c && c.lk || S.key) {
   const p = TH.parts(c, key);
   return `<span class="r">${esc(p.r)}</span><span class="a">${esc(p.a)}</span><span class="s">${esc(p.s)}</span><span class="b">${esc(p.b)}</span>`;
 }
-function pushUndo() { S.undo.push(JSON.stringify({chart:S.chart, key:S.key, sel:S.sel, mel:S.mel, melTitle:S.melTitle})); if (S.undo.length > 80) S.undo.shift(); }
+// 元に戻す・やり直す：譜面だけでなく、テンポ・リズム・音量などの設定も1手ずつ覚える。保存のたびに前の状態とくらべて、変わっていたら1手として積む
+const HI = {base:null, sel:-1, redo:[], t:0, k:'', off:false};
+const HSLIDE = new Set(['bpm', 'vol', 'groove', 'melVol', 'solo', 'title', 'mood']);
+const hsnap = () => JSON.stringify({chart:S.chart.map(c => c.scAuto === false ? c : {...c, sc:undefined, scr:undefined}), key:S.key, mel:S.mel, melTitle:S.melTitle, title:S.title, songId:S.songId, style:S.style, rid:S.rid, bpm:S.bpm,
+  inst:S.inst, groove:S.groove, live:S.live, vol:S.vol, solo:S.solo, mix:S.mix, cmp:S.cmp, loop:S.loop, cin:S.cin, melOn:S.melOn, melInst:S.melInst, melVol:S.melVol, secFx:S.secFx});
+function histTick() {
+  if (HI.off || DM.cur) return;
+  const s = hsnap(); if (HI.base == null) { HI.base = s; HI.sel = S.sel; return; }
+  if (s === HI.base) { HI.sel = S.sel; return; }
+  const a = JSON.parse(HI.base), b = JSON.parse(s), ch = Object.keys(b).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])), k = ch.length === 1 && HSLIDE.has(ch[0]) ? ch[0] : '', now = Date.now();
+  if (!(k && k === HI.k && now - HI.t < 900)) { S.undo.push({s:HI.base, sel:HI.sel}); if (S.undo.length > 120) S.undo.shift(); }   // つまみを動かしている間は1手にまとめる
+  HI.redo = []; HI.base = s; HI.sel = S.sel; HI.k = k; HI.t = now; histBtns(); savedTip();
+}
+function histBtns() { const u = $('#undoBtn'), r = $('#redoBtn'); if (u) u.disabled = !S.undo.length; if (r) r.disabled = !HI.redo.length; }
+function pushUndo() { histTick(); HI.k = ''; }
+function histAbsorb() { HI.base = hsnap(); }   // 自動のテンポアップなど、戻す対象にしない変化
+function histGroup(fn) { histTick(); const b = HI.base, sel = HI.sel, u = S.undo.length; fn(); histTick(); S.undo.length = Math.min(S.undo.length, u); if (HI.base !== b) S.undo.push({s:b, sel}); histBtns(); }
+function histApply(x) {
+  const d = JSON.parse(x.s), n0 = bpb(); HI.off = true;
+  try {
+    Object.assign(S, d, {mel:d.mel || null, melTitle:d.melTitle || '', title:d.title || '', songId:d.songId || null}); S.chart.forEach(c => { if (c.scAuto !== false) c.scAuto = true; });
+    S.sel = Number.isInteger(x.sel) ? Math.min(x.sel, S.chart.length - 1) : S.chart.length - 1; S.trial = null; S.repl = null; S.page = 0; S.scView = null;
+    if (P.ui && (bpb() !== n0 || !S.chart.length)) stop();
+    if (A.ctx) { applyTone(); setVols(); }
+    refresh(); if (openBS && openBS.id === 'bsSet') renderSet();
+  } finally { HI.off = false; }
+  HI.base = hsnap(); HI.sel = S.sel; HI.k = ''; histBtns(); revealSel(); savedTip();
+}
+let svT = 0;
+function savedTip() { const el = $('#saved'); if (!el) return; el.classList.add('on'); clearTimeout(svT); svT = setTimeout(() => el.classList.remove('on'), 1300); }
 function touch() { S.sample = false; }
 
 /* ---------- toast ---------- */
@@ -2192,7 +2354,7 @@ function toast(msg, act, fn) {
   const b = $('#toastAct');
   b.hidden = !act; b.textContent = act || ''; b.onclick = () => { $('#toast').classList.remove('on'); fn && fn(); };
   $('#toast').classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), act ? 4200 : 2200);
+  clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), act ? 6000 : 2400);
 }
 
 /* ---------- scales recorded on the chart ---------- */
@@ -2256,7 +2418,7 @@ function cur() {
 const insAt = () => S.sel < 0 ? S.chart.length : S.sel + 1;
 function selectChord(i, byUser) {
   S.sel = Math.max(-1, Math.min(S.chart.length - 1, i));
-  S.vpage = 0; S.scView = null; S.page = 0;
+  S.vpage = 0; S.scView = null; S.page = 0; S.trial = null;
   if (S.pan === 'input') syncInp();
   if (byUser && P.ui && S.follow && (S.pan === 'scale' || S.pan === 'voicing')) { S.follow = false; toast('追従をオフにしました（「追従」で戻せます）'); }
   refresh(); revealSel();
@@ -2274,20 +2436,19 @@ function revealSel() {
 /* ---------- lead sheet ---------- */
 function renderHead() {
   $('#keyName').textContent = TH.keyName(S.key);
-  document.querySelectorAll('#styleSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.style));
-  $('#undoBtn').disabled = !S.undo.length;
+  histBtns();
 }
 function renderChart() {
   const n = bpb(), ch = S.chart;
   let html = '';
-  if (!ch.length) html = '<p class="empty">まだコードがありません。下の候補をタップすると、ここに譜面ができていきます。</p>' + '<div class="bar"></div>'.repeat(4);
+  if (!ch.length) html = S.trial ? `<div class="bar">${ghostHTML()}</div>` + '<div class="bar blank"></div>'.repeat(3) : `<div class="bar blank"><button class="plus" data-plus aria-label="ここに1つ目のコードが入ります">＋</button></div>` + '<div class="bar blank"></div>'.repeat(3) + '<p class="empty">ここに譜面ができていきます。下からコードを選んでください。</p>';
   else {
     let pos = 0;
     const st = ch.map(c => { const s = pos; pos += c.dur; return s; });
-    const total = Math.max(1, Math.ceil(pos / n)), nb = Math.ceil(total / 4) * 4;
+    const total = Math.max(1, Math.ceil(pos / n)), room = P.ui ? 0 : pos % n ? 0 : 1, nb = Math.ceil((total + room) / 4) * 4, rest = pos % n ? n - pos % n : 0;
     for (let b = 0; b < nb; b++) {
       const b0 = b * n, b1 = b0 + n;
-      if (b0 >= pos) { html += `<div class="bar blank" data-b="${b}"></div>`; continue; }
+      if (b0 >= pos) { html += `<div class="bar blank" data-b="${b}">${b0 === pos && room ? (S.trial && insAt() >= ch.length ? ghostHTML() : plusHTML()) : ''}</div>`; continue; }
       let inner = '', any = false, cont = -1, lab = '';
       ch.forEach((c, i) => {
         const s = st[i], e = s + c.dur;
@@ -2302,8 +2463,10 @@ function renderChart() {
           inner += `<button class="ch hand${f <= .5 ? ' half' : ''}${i === S.sel ? ' sel' : ''}${i === P.curI && P.ui ? ' on' : ''}" data-i="${i}" style="flex:${f} 1 0" aria-label="${esc(nm(c))}">`
             + (S.showSc && c.sc ? `<span class="scl${c.scAuto === false ? ' u' : ''}">${esc(scLabel(c))}</span>` : '')
             + chordHTML(c) + `<span class="bt">${'/'.repeat(Math.max(1, beats))}</span></button>`;
+          if (S.trial && S.repl == null && i === insAt() - 1 && i < ch.length - 1) inner += ghostHTML(.6);
         } else { cont = i; inner += `<button class="cont${i === S.sel ? ' selc' : ''}" data-cont="${i}" style="flex:${f} 1 0" aria-label="${esc(nm(c))} の続き"></button>`; }
       });
+      if (rest && b === total - 1 && !P.ui) inner += S.trial && insAt() >= ch.length ? ghostHTML(rest / n) : plusHTML(rest / n);
       if (!any) inner = `<button class="sim hand${cont === S.sel ? ' selc' : ''}" data-cont="${cont}" aria-label="${esc(nm(ch[cont]))} の続き（繰り返し）">%</button>`;
       const multi = (inner.match(/class="ch /g) || []).length > 1;
       html += `<div class="bar${b === total - 1 ? ' end' : ''}${multi ? ' multi' : ''}${lab ? ' lab' : ''}${P.lpA != null || PR.a != null ? lpCls(b) : ''}" data-b="${b}"${lab ? ` data-sec="${esc(lab)}"` : ''}>${inner}</div>`;
@@ -2311,6 +2474,21 @@ function renderChart() {
   }
   $('#bars').innerHTML = html;
   if (P.ui && P.nowAbs != null) setBarNow(P.nowAbs, true);
+}
+const plusHTML = f => `<button class="plus" data-plus${f ? ` style="flex:${f} 1 0"` : ''} aria-label="ここに次のコードを足す">＋</button>`;
+const ghostHTML = f => `<button class="ch ghost hand" data-ghost${f ? ` style="flex:${f} 1 0"` : ''} aria-label="仮に置いたコード。タップで決定">${chordHTML(S.trial.seq ? S.trial.seq[0] : S.trial)}</button>`;
+// 仮置き：1回目のタップで点線で置いて、前のコードからつないで鳴らす。2回目で決定
+function trial(c) {
+  if (S.ui.tap1) { S.repl != null ? replWith(c) : addChord(c); return; }
+  S.trial = c; const at = S.repl != null ? S.repl : insAt(), prev = S.chart[at - 1];
+  renderChart(); renderPan(); renderGbar(); const g = document.querySelector('#bars .ghost'); if (g) { const b = g.parentElement, box = $('#bars'); if (b.offsetTop + b.offsetHeight > box.scrollTop + box.clientHeight || b.offsetTop < box.scrollTop) box.scrollTop = b.offsetTop - 4; }
+  if (P.ui) return;
+  previewSeq([...(prev ? [prev] : []), ...(c.seq || [c])]);
+}
+function trialOk() { const c = S.trial; if (!c) return; S.trial = null; if (S.repl != null) replWith(c); else addChord(c, true); }
+function replWith(c) {
+  const i = S.repl, o = S.chart[i]; S.repl = null; if (!o) return; pushUndo(); touch(); const x = c.seq ? c.seq[0] : c, was = nm(o);
+  Object.assign(o, {root:x.root, q:x.q, bass:x.bass ?? null, pref:x.pref || null, v:null, scAuto:true}); refresh(); toast(`${was} → ${nm(o)} に入れかえました`, '元に戻す', undo);
 }
 function setBarNow(abs, quiet) {
   const n = bpb(), b = Math.floor(abs / n + 1e-6), beat = abs - b * n, box = $('#bars');
@@ -2336,7 +2514,7 @@ const durSteps = () => bpb() === 3 ? [1,2,3,6,9,12] : [1,2,3,4,6,8,12,16];
 const durLabel = d => { const n = bpb(); return d === n ? '1小節' : d % n === 0 ? `${d / n}小節` : `${d}拍`; };
 function renderTb() {
   const {ch, i} = cur();
-  if (i < 0) { $('#tb').innerHTML = '<span class="tbhint">候補をタップすると譜面に入ります（長押しで試聴）。コードをタップすると、その後ろに入れられます。</span>'; return; }
+  if (i < 0) { $('#tb').innerHTML = '<span class="tbhint">下のカードを1回タップで試し聴き、2回で譜面に入ります。</span>'; return; }
   $('#tb').innerHTML = `<button class="ib" data-tb="prev" aria-label="前のコード"${i <= 0 ? ' disabled' : ''}>${ICON.prev}</button>
     <div class="tbn"><span class="nm hand">${chordHTML(ch)}</span><small>${esc(TH.roman(ch, ch.lk || S.key))}${ch.sc ? ' ・ ' + esc(SCJ[ch.sc]) : ''} ・ ${i + 1}/${S.chart.length}</small></div>
     <button class="ib" data-tb="next" aria-label="次のコード"${i >= S.chart.length - 1 ? ' disabled' : ''}>${ICON.next}</button>
@@ -2351,9 +2529,45 @@ function renderSeg() {
   $('#folBtn').innerHTML = `追従<br>${S.follow ? 'ON' : 'OFF'}`;
 }
 
+/* ---------- いまやること（1行の案内と、次の一手のボタン） ---------- */
+const GB = {heard:false};
+const GTXT = {scale:'色の付いた所が、このコードで弾ける音です。再生すると、鳴っている音が光ります', voicing:'このコードの押さえ方です。左右になぞると別の形が見られます', input:'ルート（土台の音）→ 種類の順に選びます。「Am7」のように文字でも打てます',
+  practice:'弾きたい所を決めて再生しましょう', tab:'アドリブの楽譜です。再生すると、今の小節が出ます', tuner:'6弦（いちばん太い弦）から1本ずつ鳴らします',
+  rec:'赤いボタンで、カウントのあと録音が始まります', takes:'保存した録音を聴きくらべられます', export:'楽譜やファイルにして持ち出せます',
+  lesson:'上から順に、気になるものを1つ', analyze:'この曲で使われている「定番の流れ」です', quiz:'音を聴いて当てるクイズです', omc:'2つのコードを1分間で何回切りかえられるか測ります', menu15:'上から順に進めると、15分の練習になります'};
+function nextStep() {
+  const bars = Math.ceil(S.chart.reduce((a, c) => a + c.dur, 0) / bpb());
+  if (S.trial) return {must:1, t:`<b>${esc(S.trial.seq ? S.trial.seq.map(x => nm(x)).join('→') : nm(S.trial))}</b> を仮に置いて鳴らしました`, b:[['ok', '決める', 1], ['no', 'やめる']]};
+  if (S.repl != null && S.chart[S.repl]) return {must:1, t:`<b>${esc(nm(S.chart[S.repl]))}</b> と入れかえるコードを選んでください`, b:[['rx', 'やめる']]};
+  if (P.ui && S.mode === 'make') return {t:'再生中です。左下のボタンで止まります', b:[]};
+  if (S.mode === 'make' && S.pan === 'cand') {
+    if (!S.chart.length) return {t:'<i>1</i>下のカードを1つタップして、最初のコードを選びます', b:[]};
+    if (bars < 4) return {t:`<i>1</i>いま${bars}小節。続きのコードを選んで足していきます`, b:[]};
+    if (!GB.heard) return {t:`<i>2</i>${bars}小節あります。伴奏付きで聴いてみましょう`, b:[['play', '再生', 1]]};
+    if (!S.songId) return {t:'<i>3</i>名前を付けて残せます。伴奏は右下で変えられます', b:[['keep', '保存', 1]]};
+    return {t:'伴奏や楽器を変えると、曲の雰囲気が変わります', b:[['snd', '伴奏を変える']]};
+  }
+  return {t:GTXT[S.pan] || '', b:S.mode === 'play' && S.pan !== 'tuner' ? [['stage', '大きく表示']] : []};
+}
+function renderGbar() {
+  const el = $('#gbar'); if (!el || !el.isConnected) return; if (P.ui && !DM.cur) GB.heard = true;
+  const x = nextStep(); el.hidden = !x.t || (!x.must && !visV('hint')); el.classList.toggle('must', !!x.must);
+  const h = `<span>${x.t}</span>${x.b.map(([k, l, r]) => `<button class="btn ${r ? 'red' : 'ghost'}" data-gb="${k}">${l}</button>`).join('')}`;
+  if (el._h !== h) { el._h = h; el.innerHTML = h; }
+}
+$('#gbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-gb]'); if (!b) return; const k = b.dataset.gb;
+  if (k === 'ok') trialOk(); else if (k === 'no') { S.trial = null; pvCut(); refresh(); } else if (k === 'rx') { S.repl = null; refresh(); }
+  else if (k === 'play') play(); else if (k === 'keep') openMy(); else if (k === 'snd') { renderSet(); bs('#bsSet'); } else if (k === 'stage') openStage();
+});
+/* 1回だけのヒント：その画面を初めて開いたときに出す。メニューからもう一度出せる */
+const HINT1 = {cand:'カードは<b>1回目のタップで試し聴き、2回目で決定</b>。長押しでも聴けます。', scale:'下のスケール名を<b>長押しすると試聴</b>、タップでそのコードに記録します。', voicing:'図を<b>左右になぞる</b>と次の形へ。気に入ったら「伴奏でこの形を使う」。', practice:'譜面のコードをタップすると、<b>くり返す場所</b>をその場で決められます。', rec:'つくる画面でも、<b>再生ボタンの長押し</b>で録音に入れます。', input:'文字の欄に <b>Dm7 G7 C</b> のように続けて打つと、まとめて入ります。'};
+const hint1 = p => HINT1[p] && !(S.ui.hn || {})[p] ? `<div class="hint1"><span>${HINT1[p]}</span><button data-hok="${p}">OK</button></div>` : '';
+document.addEventListener('click', e => { const b = e.target.closest('[data-hok]'); if (!b) return; S.ui.hn = {...(S.ui.hn || {}), [b.dataset.hok]:1}; save(); b.closest('.hint1').remove(); });
+
 /* ---------- panel: next-chord candidates ---------- */
 function renderCand() {
-  const at = insAt(), h = S.chart.slice(0, at), f = S.chart[at] || null;
+  const rp = S.repl != null && S.chart[S.repl], at = rp ? S.repl : insAt(), h = S.chart.slice(0, at), f = S.chart[rp ? at + 1 : at] || null;
   const pro = S.cmp === 'pro';
   const K = (h.length && h[h.length - 1].lk) || (f && f.lk) || S.key;
   let list = TH.suggest(h, f, K, S.style, 24);
@@ -2368,27 +2582,52 @@ function renderCand() {
   if (S.mood && (S.mood.b || S.mood.c)) { list.forEach(c => { c.ms = c.score + moodAdj(c, K); }); list.sort((a, b) => b.ms - a.ms); }
   if (K !== S.key) list.forEach(c => { c.lk = {...K}; if (c.seq) c.seq.forEach(x => x.lk = {...K}); });
   S.cur = list;
-  const PER = visV('cn') || 12, pages = Math.max(1, Math.ceil(list.length / PER));
-  S.page = Math.min(S.page, pages - 1);
-  const show = list.slice(S.page * PER, S.page * PER + PER);
-  const cap = h.length ? `<b>${esc(nm(h[h.length - 1]))}</b> の次${f ? `（${esc(nm(f))} の前）` : ''}` : '<b>最初のコード</b>';
-  const ctl = `<span class="lvs" role="group" aria-label="コードの技"><button data-cl="easy" aria-pressed="${!pro}">かんたん</button><button data-cl="pro" aria-pressed="${pro}">高度</button></span>${pro ? '<button class="qbtn" data-guide="prog" aria-label="コードの技の解説">?</button>' : ''}
-    <span class="pg"><button data-pg="-1" aria-label="前の候補"${S.page ? '' : ' disabled'}>‹</button><span>${S.page + 1}/${pages}</span><button data-pg="1" aria-label="次の候補"${S.page < pages - 1 ? '' : ' disabled'}>›</button></span>`, foot = visV('foot');
-  return `<div class="cap">${cap}<span class="hint">・タップで追加／長押しで試聴</span><span class="gap"></span>${foot ? '' : ctl}</div>
-    ${moodRow()}<div class="cands">${show.map((c, k) => { const idx = S.page * PER + k; return `<button class="cd${idx === 0 ? ' lead' : ''}${c.pro ? ' pro' : ''}" data-k="${idx}" style="--w:${c.score}%">
-      <span class="cn hand">${chordHTML(c)}${c.seq ? `<em>＋${c.seq.length - 1}</em>` : ''}</span><span class="cs">${c.score}</span><span class="cr">${esc(c.seq ? c.seq.map(x => nm(x)).join('→') : TH.roman(c, K))}</span><span class="cw">${esc(c.why[0] || '')}</span><i></i></button>`; }).join('')}</div>${foot ? `<div class="cfoot">${ctl}</div>` : ''}`;
+  const T = S.trial, isT = c => T && T.root === c.root && T.q === c.q && !!T.seq === !!c.seq && (!c.seq || T.why === c.why || T.why[0] === c.why[0]);
+  const word = c => visV('roman') ? (c.why[0] || '') : plainWhy(c), sub = c => c.seq ? c.seq.map(x => nm(x)).join('→') : visV('roman') ? TH.roman(c, K) : '';
+  const face = c => `<span class="cn hand">${chordHTML(c)}${c.seq ? `<em>＋${c.seq.length - 1}</em>` : ''}</span>`;
+  const card = c => { const k = list.indexOf(c); return `<button class="cd${c.pro ? ' pro' : ''}${isT(c) ? ' try' : ''}" data-k="${k}" style="--w:${c.score}%">${face(c)}<span class="cs">${c.score}</span>${sub(c) ? `<span class="cr">${esc(sub(c))}</span>` : ''}<span class="cw">${isT(c) ? 'もう一度で決定' : esc(word(c))}</span><i></i></button>`; };
+  const lead = list[0], rest = list.slice(1), G = {home:[], go:[], chic:[], wild:[]}; rest.forEach(c => G[candRole(c, K)].push(c));
+  const cap = S.repl != null ? `<b>${esc(nm(S.chart[S.repl]))}</b> の代わり` : h.length ? `<b>${esc(nm(h[h.length - 1]))}</b> の次のコード${f ? `<small>（${esc(nm(f))} の前に入ります）</small>` : ''}` : '<b>最初のコード</b>';
+  const row = (k, t, s) => G[k].length ? `<div class="crow"><div class="crh"><b>${t}</b><small>${s}</small></div><div class="crs">${G[k].slice(0, 9).map(card).join('')}</div></div>` : '';
+  return `<div class="cap"><span class="capt">${cap}</span><span class="gap"></span><button class="chipb" data-lucky aria-label="おまかせで1つ選ぶ">おまかせ</button></div>
+    ${lead ? `<button class="clead${isT(lead) ? ' try' : ''}" data-k="0"><span class="clb1">いちばん合う</span>${face(lead)}<span class="clw"><b>${esc(plainWhy(lead))}</b>${visV('roman') ? `<small>${esc(sub(lead))} ${esc(lead.why[0] || '')}</small>` : ''}${lead.data ? `<small>${esc(lead.data)}</small>` : ''}</span><span class="clgo">${isT(lead) ? 'これに決める' : `${ICON.play}聴く`}</span></button>` : ''}
+    ${row('home', '落ち着く', 'ひと区切り・帰ってきた感じ')}${row('go', '次へ進む', '続きがほしくなる感じ')}${row('chic', 'おしゃれ', 'ひとひねりした響き')}${row('wild', '意外', 'ハッとさせたいとき')}
+    ${moodRow()}<div class="cfoot"><span class="lvs" role="group" aria-label="ジャンル"><button data-sty="pop" aria-pressed="${S.style === 'pop'}">ポップス向け</button><button data-sty="jazz" aria-pressed="${S.style === 'jazz'}">ジャズ向け</button></span><span class="lvs" role="group" aria-label="コードの技"><button data-cl="easy" aria-pressed="${!pro}">かんたん</button><button data-cl="pro" aria-pressed="${pro}">高度な技も</button></span>${pro ? '<button class="qbtn" data-guide="prog" aria-label="コードの技の解説">?</button>' : ''}</div>`;
 }
+// 候補の役割：落ち着く（主和音のなかま）／次へ進む（キーの中のほか）／おしゃれ（キーの外・技）／意外（その中でも出番の少ないもの）
+function candRole(c, K) {
+  if (c.pro || c.seq) return c.score >= 45 ? 'chic' : 'wild';
+  const k = Q[c.q].k, dia = TH.diatonic(K, S.style).find(d => mod(K.t + d.d) === c.root && Q[d.q].k === k);
+  if (dia) return dia.fn === 'T' ? 'home' : 'go';
+  if (k === '7' && mod(c.root - K.t) === 7) return 'go';
+  return c.score >= 40 ? 'chic' : 'wild';
+}
+const PLAIN = [[/王道|小室|カノン|丸サ|枯葉|循環|3-6-2-5/, w => w.replace(/の入り$/, '') + 'の流れ'], [/偽終止/, '落ち着くと見せて続ける'], [/終止|解決/, 'きれいに落ち着く'], [/トニックで|始める|から$|の入り/, '始まりに合う'], [/ツーファイブ|リレイテッド/, 'ジャズの定番の流れ'], [/裏コード/, '半音でなめらかにつなぐ'], [/セカンダリー|ドミナント|V7/, '次へ引っぱる力が強い'], [/借用|マイナー|♭VI|♭VII|ドリアン/, '少し切ない色'], [/ディミニッシュ/, '間をつなぐスパイス'], [/クリシェ/, '1音だけ動いて切ない'], [/強進行|4度/, '自然に前へ進む'], [/半音|全音/, 'なめらかに動く'], [/内の移動/, '雰囲気を変えずに動く'], [/つながる/, '次のコードへ自然につながる'], [/→/, '雰囲気が変わる']];
+function plainWhy(c) { const w = c.why && c.why[0] || ''; if (c.pro || c.seq) return w.replace(/（.*$/, '').slice(0, 24) || '上級の技'; const p = PLAIN.find(([re]) => re.test(w)); return p ? (typeof p[1] === 'function' ? p[1](w) : p[1]) : '流れを作る'; }
 
 /* ---------- panel: manual input ---------- */
+const QCOM = {pop:['maj', 'm', '7', 'maj7', 'm7', 'sus4', 'add9', 'dim'], jazz:['maj7', 'm7', '7', 'm7b5', 'dim7', '6', '9', '13']};
+const QJ = {maj:'明るい', m:'暗い・切ない', '7':'次へ引っぱる', maj7:'おしゃれ', m7:'やわらかい', sus4:'宙に浮く', add9:'きらっと', dim:'不安', m7b5:'切ない', dim7:'不安', '6':'なごやか', '9':'大人っぽい', '13':'華やか'};
 function renderInputP() {
-  const I = S.inp, {i} = cur();
-  const roots = Array.from({length:12}, (_, k) => mod(S.key.t + k));
-  return `<div class="roots">${roots.map(pc => `<button data-r="${pc}" aria-pressed="${I.root === pc}">${esc(TH.spell(pc, S.key))}</button>`).join('')}</div>
-    <div class="quals">${[...TH.BASIC, ...TH.TENS].map(q => `<button data-q="${q}" aria-pressed="${I.q === q}">${esc(Q[q].n || 'メジャー')}</button>`).join('')}</div>
+  const I = S.inp, {i} = cur(), com = QCOM[S.style], rest = [...TH.BASIC, ...TH.TENS].filter(q => !com.includes(q));
+  const roots = Array.from({length:12}, (_, k) => mod(S.key.t + k)), inK = pc => TH.diatonic(S.key, S.style).some(d => mod(S.key.t + d.d) === pc);
+  return `<form class="look" id="typeIn"><input id="typeV" placeholder="文字で打つ：Am7 D7 G" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="コード名を文字で入力"><button class="btn">入れる</button></form>
+    <div class="lbl"><i class="stn">1</i>ルート（土台の音）<small>・濃い枠はキーの音</small></div>
+    <div class="roots">${roots.map(pc => `<button data-r="${pc}" aria-pressed="${I.root === pc}" class="${inK(pc) ? 'ink' : ''}">${esc(TH.spell(pc, S.key))}</button>`).join('')}</div>
+    <div class="lbl"><i class="stn">2</i>種類</div>
+    <div class="qcom">${com.map(q => `<button data-q="${q}" aria-pressed="${I.q === q}"><b class="hand">${esc(TH.spell(I.root, S.key))}${esc(Q[q].n)}</b><small>${QJ[q] || ''}</small></button>`).join('')}</div>
+    <details class="more"${rest.includes(I.q) || S.qopen ? ' open' : ''}><summary data-qmore>ほかの種類（${rest.length}）</summary><div class="quals">${rest.map(q => `<button data-q="${q}" aria-pressed="${I.q === q}">${esc(Q[q].n || 'メジャー')}</button>`).join('')}</div></details>
     <div class="prev"><span class="nm hand">${chordHTML({root:I.root, q:I.q, bass:null, pref:null})}</span>
-      <button class="btn ghost" data-ip aria-label="試聴">${ICON.play}</button>
-      ${i >= 0 ? '<button class="btn ghost" data-irep>置き換え</button>' : ''}<button class="btn red" data-iadd>${i >= 0 ? '後ろに追加' : '追加'}</button></div>`;
+      <button class="btn ghost" data-ip aria-label="試聴">${ICON.play}聴く</button>
+      ${i >= 0 ? '<button class="btn ghost" data-irep>入れかえ</button>' : ''}<button class="btn red" data-iadd>${i >= 0 ? '後ろに足す' : '足す'}</button></div>`;
 }
+$('#pan').addEventListener('submit', e => {
+  if (e.target.id !== 'typeIn') return; e.preventDefault(); const v = $('#typeV').value, toks = v.split(/[\s|,、]+/).filter(Boolean), ok = [], bad = [];
+  toks.forEach(t => { const c = TH.parse(t); c ? ok.push(c) : bad.push(t); }); if (!toks.length) return;
+  if (ok.length) histGroup(() => ok.forEach(c => addChord(c, true)));
+  const x = $('#typeV'); if (x) x.value = bad.join(' ');
+  toast((ok.length ? `${ok.length}個入れました` : '読めませんでした') + (bad.length ? `／読めなかった：${bad.join(' ')}` : ''), ok.length ? '元に戻す' : null, undo);
+});
 
 /* ---------- panel: scales ---------- */
 let SROWS = [];
@@ -2491,11 +2730,13 @@ function renderPan() {
   const el = $('#pan'), p = S.pan;
   if (p !== 'tuner' && TN.on) tunerOff();
   el.dataset.p = p; focusUpd();
-  el.innerHTML = p === 'cand' ? renderCand() : p === 'input' ? renderInputP() : p === 'scale' ? renderScaleP() : p === 'voicing' ? renderVoicingP() : PANS[p] && PANS[p].r ? PANS[p].r() : renderCand();
+  el.innerHTML = hint1(p) + (p === 'cand' ? renderCand() : p === 'input' ? renderInputP() : p === 'scale' ? renderScaleP() : p === 'voicing' ? renderVoicingP() : PANS[p] && PANS[p].r ? PANS[p].r() : renderCand());
+  renderGbar();
 }
 function renderDock() {
   $('#playBtn').innerHTML = P.ui ? ICON.stop : ICON.play;
   $('#playBtn').setAttribute('aria-label', P.ui ? '停止' : '再生');
+  $('#playLb').textContent = P.ui ? '止める' : '再生'; $('#playBtn').classList.toggle('on', P.ui); renderGbar();
   $('#bpmVal').textContent = S.bpm;
   $('#dots').innerHTML = '<i></i>'.repeat(bpb());
   $('#rhyName').textContent = {swing:'4ビート', comp:'コンプ', ballad:'バラード', waltz:'ワルツ', bossa:'ボサノバ', pop8:'8ビート', arp:'アルペジオ', city:'シティ16', rock:'ロック', dance:'4つ打ち', shuffle:'シャッフル', funk16:'ファンク', reggae:'レゲエ', samba:'サンバ', hiphop:'ヒップホップ', tri:'3連バラード', pop16:'16ビート', train:'2ビート'}[S.rid] || R().n;
@@ -3338,7 +3579,7 @@ function setPlaying(i) {
 }
 function setDot(b) { document.querySelectorAll('#dots i').forEach((d, k) => { d.className = k === b ? (k === 0 ? 'on one' : 'on') : ''; }); }
 // 画面の動きは、実際に耳に届く時刻（出力の遅れぶん後ろ）に合わせる
-const outLat = () => { const c = A.ctx; return c ? Math.min(.4, c.outputLatency || c.baseLatency || 0) : 0; };
+const outLat = () => { if (typeof S.ui.lat === 'number') return S.ui.lat / 1000; const c = A.ctx; return c ? Math.min(.4, c.outputLatency || c.baseLatency || 0) : 0; };
 function frame() {
   if (!A.ctx) return;
   const now = A.ctx.currentTime - outLat();
@@ -3368,9 +3609,9 @@ function play(fromTick = 0) {
   P.lpA = lp && lp.b > lp.a ? lp.a : null; P.lpB = P.lpA != null ? lp.b : null; P.lpN = 0; P.lpPending = null;
   if (P.lpA != null && (P.tick < P.lpA || P.tick >= P.lpB)) P.tick = P.lpA;
   P.next = ctx.currentTime + (P.lead || .1) + Math.max(0, (cb ? .9 : .25) - warm); P.t0 = P.next + cb * bpb() * 60 / S.bpm; P.vis = []; P.last = 40; P.dir = 1;
-  P.on = true; P.ui = true; pvCut(); soloReset(); adlStart(); setVols();
+  P.on = true; P.ui = true; pillHide(); pvCut(); soloReset(); adlStart(); setVols();
   clockOn(true); sched(); focusUpd();
-  requestAnimationFrame(frame); renderDock();
+  requestAnimationFrame(frame); renderDock(); renderChart();
   if (S.pan === 'scale') renderPan();
 }
 function stop() {
@@ -3382,7 +3623,7 @@ function stop() {
     else { const g = A.master.gain, t = A.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .08); g.setValueAtTime(.9, t + .5); }
   }
   techHide(); if (DM.cur) demoEnd(); outSleep();
-  setPlaying(-1); setDot(-1); clearBarNow(); renderDock(); updateStage();
+  setPlaying(-1); setDot(-1); clearBarNow(); renderChart(); renderDock(); updateStage();
   if (S.pan === 'scale') renderPan();
 }
 function restartIfPlaying() { if (P.ui) { stop(); setTimeout(play, 520); } }
@@ -3620,7 +3861,7 @@ function driveCurve(a) {
 function loopTick() {
   P.lpN = (P.lpN || 0) + 1;
   const T = PR.tr; if (!T.on) return;
-  if (P.lpN % T.every === 0 && S.bpm < T.to) { S.bpm = Math.min(T.to, Math.round(S.bpm * (1 + T.step / 100))); requestAnimationFrame(() => { renderDock(); if (S.pan === 'practice') renderPan(); }); }
+  if (P.lpN % T.every === 0 && S.bpm < T.to) { S.bpm = Math.min(T.to, Math.round(S.bpm * (1 + T.step / 100))); histAbsorb(); requestAnimationFrame(() => { renderDock(); if (S.pan === 'practice') renderPan(); }); }
 }
 // アドリブの音を TAB 用に記録
 const TAB = {buf:[], saved:[]};
@@ -4763,7 +5004,7 @@ const HF = (src, alt, cls = '') => { const [w, h] = HIMG[src] || [0, 0]; return 
 const HELP = [
   {id:'start', t:'はじめに（3ステップ）', h:`${HF('h_home', 'ホーム画面')}<ol class="hsteps">
     <li><b>モードを選ぶ</b>：起動するとホーム画面が出ます。作曲なら${HK('つくる')}、練習なら${HK('ひく')}、録音なら${HK('とる')}、勉強なら${HK('まなぶ')}。左上のボタンでいつでも切りかえられます。</li>
-    <li><b>コードを入れて再生</b>：「次の候補」をタップすると譜面に入ります（長押しで試聴）。いちばん下の ▶ で伴奏が鳴ります。${HK('曲集')}から曲を読み込むこともできます。</li>
+    <li><b>コードを入れて再生</b>：「次のコード」のカードを1回タップすると仮に置いて鳴り、もう1回で決まります。いちばん下の ▶ で伴奏が鳴ります。${HK('曲集')}から曲を読み込むこともできます。</li>
     <li><b>合わせて弾く・歌う・残す</b>：スケールを見ながら合わせたり、● で録音したり。作った曲は${HK('マイ曲')}に何曲でも保存できます。</li></ol>
     <p>入れた進行や設定は、このスマホの中に自動で保存されます。ホーム画面は「表示と動作」で出さないようにもできます。</p>`, go:[['m-make', 'つくる'], ['m-play', 'ひく'], ['m-rec', 'とる'], ['m-learn', 'まなぶ']]},
   {id:'modes', t:'4つのモード', h:`<ul>
@@ -4773,15 +5014,16 @@ const HELP = [
     <li><b>まなぶ</b>：段階的なレッスンと今日の1技、いまの進行の分析（定番進行・技・似ている曲）、耳トレ、スケール。</li>
     <li>譜面・キー・伴奏はどのモードでも共通です。モードを変えても曲はそのまま。</li></ul>
     ${HF('h_menu', 'メニュー（モードごとの道具）')}`, go:[['menu', 'メニューを開く']]},
-  {id:'screen', t:'画面の見方', h:`${HF('h_main', 'ふだんの画面', 'tall')}<ul class="hnl">
-    <li>${HN(1)}<b>上の列</b>：左端がモード（タップでホーム画面）／${HK('曲集')} 曲を読み込む／${HK('Key')} キーの変更・移調／${HK('ポップ・ジャズ')} 候補と伴奏の雰囲気（つくる）／${HK('演奏')} 大きな文字の演奏画面（ひく・とる・まなぶ）／↶ 元に戻す／… メニュー</li>
-    <li>${HN(2)}<b>譜面</b>：入れたコードが並びます。タップで選ぶと音が鳴り、編集の対象になります。</li>
-    <li>${HN(3)}<b>選んだコードの列</b>：‹ › で前後へ、${HK('−')}${HK('＋')}で長さ、▶| でそこから再生、ごみ箱で削除。</li>
-    <li>${HN(4)}<b>パネルの切り替え</b>：モードごとに中身が変わります（つくる：次の候補・入力・スケール・押さえ方）。スケール・押さえ方の画面にある${HK('追従')}をONにすると、再生中のコードに画面がついていきます。譜面の下のつまみ（━）を上下にドラッグすると、譜面とパネルの広さを変えられます（ダブルタップで元に戻る）。</li>
-    <li>${HN(5)}<b>パネル</b>：選んだ内容がここに出ます。下が空いていれば、好きなバナー画像も出せます。</li>
-    <li>${HN(6)}<b>いちばん下</b>：再生・録音・テンポ・伴奏・メロディ・アドリブ。</li></ul>`},
+  {id:'screen', t:'画面の見方', h:`<ul>
+    <li><b>上の列</b>：左から、モード（タップでホーム）／<b>キー</b>（曲のキーを変える・移調）／<b>表示</b>（はじめて・ふつう・くわしくの3段階）／<b>大きく</b>（演奏画面。ひく・とる・まなぶ）／<b>戻す・やり直す</b>／<b>メニュー</b>。</li>
+    <li><b>譜面</b>：コードをタップすると音が鳴り、その場に「長さ・複製・置換・ここから・削除」のバーが出ます。点線の <b>＋</b> が、次のコードが入る場所です。</li>
+    <li><b>色の付いた1行</b>：「いま何をすればいいか」がここに出ます。右のボタンを押すと、そのまま進みます。</li>
+    <li><b>切りかえのボタン</b>：モードごとの道具です。譜面の下のつまみ（━）を上下に動かすと広さが変わります（ダブルタップで元に戻る）。</li>
+    <li><b>いちばん下</b>：<b>再生</b>（長押しですぐ録音）・<b>テンポ</b>・<b>伴奏と音</b>（リズム・楽器・アドリブ・音量）。</li></ul>
+    <p>「戻す」は、譜面だけでなく設定・削除・テンポにも効きます。1手ごとに自動で保存しています。</p>
+    <p class="note">この「使い方」の写真の一部は、前の画面のものです。ボタンの場所が少し違うことがあります。</p>`},
   {id:'chord', t:'コードを入れる・直す', h:`${HF('h_cand', '次の候補')}<ul class="hnl">
-    <li>${HN(1)}<b>次の候補</b>：今のコードの次に合うコードが、相性のよい順に並びます。タップで追加、長押しで試聴。相性の点数や説明は「画面に出すもの」でオンにすると表示されます。</li>
+    <li>${HN(1)}<b>次の候補</b>：今のコードの次に合うコードが、相性のよい順に並びます。1回目のタップで仮に置いて鳴らし、2回目で決定。相性の点数や説明は「画面に出すもの」でオンにすると表示されます。</li>
     <li>${HN(2)}<b>かんたん／高度</b>：高度にすると、上級の技（裏コードなど）も候補に出ます。</li>
     <li><b>雰囲気</b>：候補の上の「雰囲気」ボタンを押すとスライダーが開きます。「切ない↔明るい」「素直↔おしゃれ」を動かすと、候補の並び順が変わります。</li>
     <li><b>途中に入れる</b>：譜面のコードをタップして選ぶと、その後ろに入ります。</li></ul>
@@ -5049,7 +5291,7 @@ async function micOpen() {
 }
 function estLat(stream) {
   if (typeof RP.cal === 'number') return RP.cal;
-  const c = A.ctx; let l = (c.outputLatency > 0 ? c.outputLatency : .03) + (c.baseLatency || 0);
+  const c = A.ctx; let l = typeof S.ui.lat === 'number' ? S.ui.lat / 1000 : (c.outputLatency > 0 ? c.outputLatency : .03) + (c.baseLatency || 0);
   try { const s = stream.getAudioTracks()[0].getSettings(); l += s.latency > 0 ? s.latency : .012; } catch (e) { l += .012; }
   return Math.round(Math.min(.4, Math.max(0, l)) * 1000) / 1000;
 }
@@ -5450,7 +5692,7 @@ function recView(v, arg) {
   } else if (v === 'review') {
     H.textContent = 'テイクを確認';
     const o = tk.o, sl = (id, l, val, max = 1.6) => `<label>${l}<input type="range" id="${id}" min="0" max="${max}" step=".01" value="${val}" aria-label="${l}"></label>`;
-    B.innerHTML = `<div class="rvhd"><b>${tk.voice ? (tk.inst ? '楽器＋伴奏' : '声＋伴奏') : '伴奏のみ'}${tk.quiet ? `<em>${tk.inst ? '音' : '声'}がほとんど入っていません</em>` : ''}</b><span id="rvT"></span></div>
+    B.innerHTML = `<div class="rgo three top"><button class="btn ghost" id="rvPlay2">${ICON.play}聴く</button><button class="btn ghost" id="rvMore">もう1回録る</button><button class="btn red big" id="rvSave2">保存する</button></div><div class="rvhd"><b>${tk.voice ? (tk.inst ? '楽器＋伴奏' : '声＋伴奏') : '伴奏のみ'}${tk.quiet ? `<em>${tk.inst ? '音' : '声'}がほとんど入っていません</em>` : ''}</b><span id="rvT"></span></div>
       <div class="wave" id="rvWave"><canvas></canvas><i id="rvHead"></i></div>
       <div class="rvctl"><button class="play" id="rvPlay" aria-label="試聴">${ICON.play}</button><div class="rvsl">
         ${tk.voice ? sl('rvVo', tk.inst ? '楽器' : '声', o.voice) : ''}${sl('rvAc', '伴奏', o.acc)}${tk.st.adl ? sl('rvAd', 'アドリブ', o.adl) : ''}${tk.st.mel ? sl('rvMe', 'メロディ', o.mel) : ''}</div></div>
@@ -5799,12 +6041,14 @@ $('#bsRec').addEventListener('click', e => {
   if (id === 'recEc') { if (isInst()) RP.iec = !RP.iec; else RP.ec = !RP.ec; saveRP(); b.setAttribute('aria-pressed', isInst() ? RP.iec : RP.ec); }
   if (id === 'recGo') recStart(true);
   if (id === 'recAcc') recStart(false);
-  if (id === 'recStage') { closeBS(); $('#stage').hidden = false; updateStage(); }
+  if (id === 'recStage') { closeBS(); openStage(); }
   if (!tk) return;
   if (id === 'rvPlay') { if (REC.pv) pvStop(); else pvPlay(REC.pvPos); }
   if (id === 'rvLm' || id === 'rvLp') { tk.o.lat = Math.round(Math.max(-.2, Math.min(.5, tk.o.lat + (id === 'rvLp' ? .01 : -.01))) * 1000) / 1000; $('#rvLat').textContent = Math.round(tk.o.lat * 1000) + 'ms'; rvWave(); if (REC.pv) pvPlay(REC.pvPos); }
   if (id === 'rvCin') { const pos = REC.pvPos - tk.pre(); tk.o.cin = !tk.o.cin; b.setAttribute('aria-pressed', tk.o.cin); REC.pvPos = Math.max(0, pos + tk.pre()); rvWave(); rvHead(); if (REC.pv) pvPlay(REC.pvPos); }
-  if (id === 'rvSave') { pvStop(); recExport(); }
+  if (id === 'rvPlay2') { if (REC.pv) pvStop(); else pvPlay(REC.pvPos); }
+  if (id === 'rvMore') { pvStop(); closeBS(); setTimeout(recQuick, 150); return; }   // 今のテイクは「聴き比べ」に残る
+  if (id === 'rvSave' || id === 'rvSave2') { pvStop(); recExport(); }
   if (id === 'rvPunch') recView('punch');
   if (id === 'rvOd') { pvStop(); punchStart(true); }
   if (b.dataset.lm != null) { const L = tk.layers[+b.dataset.lm]; L.mute = !L.mute; REC.out = null; pvStop(); recView('review'); }
@@ -6279,7 +6523,7 @@ function onTab(e) {
   if (d.anew != null) { adlNew(); return true; }
   if (d.tbsave != null) { const fb = fullTakeBars(); let bars = tabBars(2); if (fb && TV.tvP) { const k = TV.tvP.idx; bars = fb.slice(k, k + 2).map(x => ({ch:x.ch, notes:x.notes})); } if (!bars.length) return true; LICKS.unshift({name:bars.map(x => x.ch).filter(Boolean).join(' → ') || 'フレーズ', bpm:S.bpm, n:bpb(), key:TH.keyName(S.key), bars}); saveLicks(); renderPan(); toast('フレーズを保存しました'); return true; }
   if (d.lkp != null) { e.preventDefault(); const L = LICKS[+d.lkp]; if (!L || !ac()) return true; const spb = 60 / L.bpm, t0 = A.ctx.currentTime + .08; L.bars.forEach((B, k) => B.notes.forEach(x => lead(x.m, t0 + (k * L.n + x.pos) * spb, Math.max(.08, x.d * .95), .75))); return true; }
-  if (d.lkd != null) { e.preventDefault(); LICKS.splice(+d.lkd, 1); saveLicks(); renderPan(); return true; }
+  if (d.lkd != null) { e.preventDefault(); const at = +d.lkd, [gone] = LICKS.splice(at, 1); saveLicks(); renderPan(); toast('フレーズを削除しました', '元に戻す', () => { LICKS.splice(at, 0, gone); saveLicks(); renderPan(); }); return true; }
   return false;
 }
 /* ===== とる：録音パネル・テイクの保存と聴き比べ・MIDI／コード譜PDF・画像・バックアップ・遅れの自動測定 ===== */
@@ -6296,10 +6540,14 @@ async function saveBlob(blob, name) {
 const fileBase = () => (S.title || 'chordnavi').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40);
 
 /* ---- 録音パネル ---- */
+const recSum = () => `${isInst() ? '楽器' : '声'}・${RP.loops ? RP.loops + '周' : '止めるまで'}・カウント${RP.cnt}小節${REC.adl ? '・アドリブあり' : ''}`;
+// 前回の設定のまま、すぐ録る
+function recQuick() { if (REC.on) { recStopNow(); return; } if (!S.chart.length) { toast('先にコードを入れてください'); return; } recStart(true); }
 function renderRecP() {
   const cal = typeof RP.cal === 'number';
-  return `<div class="recp"><button class="rbig" data-rsrc="voice">${ICON.mic}<b>声を録る</b><span>歌・スキャット・鼻歌</span></button><button class="rbig" data-rsrc="inst">${ICON.mic}<b>楽器を録る</b><span>ギター・ウクレレなど</span></button></div>
-    ${REC.take ? `<div class="pcard"><div class="ph"><b>いまのテイク</b><span class="sub">${esc(REC.take.snap.title)}・${fmtT(REC.take.dur())}${REC.take.layers && REC.take.layers.length ? `・${REC.take.layers.length + 1}トラック` : ''}</span></div><button class="btn ghost wide" data-rcur>確認・重ね録り・書き出し</button></div>` : ''}
+  return `<div class="recbig"><button class="rgoo" data-rq aria-label="録音をはじめる"><i></i></button><div><b>押すとすぐ録音</b><span>${esc(recSum())}</span><button class="chipb" data-rset>設定を変える</button></div></div>
+    <div class="seg lv"><button data-rsw="voice" aria-pressed="${!isInst()}">声を録る</button><button data-rsw="inst" aria-pressed="${isInst()}">楽器を録る</button></div>
+    ${REC.take ? `<div class="pcard"><div class="ph"><b>いまのテイク</b><span class="sub">${esc(REC.take.snap.title)}・${fmtT(REC.take.dur())}${REC.take.layers && REC.take.layers.length ? `・${REC.take.layers.length + 1}トラック` : ''}</span></div><button class="btn ghost wide" data-rcur>聴く・重ねて録る・保存</button></div>` : ''}
     <div class="pcard"><div class="ph"><b>重ね録り（マルチトラック）</b></div><p class="note">1回録ったあと「このテイクに重ねて録る」で、声や楽器を何本でも重ねられます。トラックごとに音量・ミュートできます。ヘッドホンを使うと、前に録った音がマイクに入らずきれいに重なります。</p></div>
     <div class="pcard"><div class="ph"><b>音の遅れの自動測定</b><span class="sub">${cal ? `測定値 ${Math.round(RP.cal * 1000)}ms を使用中` : '端末の情報から自動で推定中'}</span></div>
       <p class="note">スピーカーから「カッ」という音を6回鳴らし、マイクで聞いて、録音のずれを測ります。録音するときと同じ状態（スピーカー／有線イヤホン）で、静かな場所で測ってください。Bluetoothイヤホンはマイクが拾えないため測れません。</p>
@@ -6362,7 +6610,7 @@ function onTakes(e) {
   if (e.type !== 'click') return false; const b = e.target.closest('button'); if (!b) return false; const d = b.dataset;
   if (d.tkp) { takePlay(d.tkp); return true; }
   if (d.tks) { const t = TKS.list.find(x => x.id === d.tks); wGet('take-' + d.tks).then(bl => bl instanceof Blob && saveBlob(bl, t.name)); return true; }
-  if (d.tkd) { if (TKS.cur === d.tkd && TKS.aud) { TKS.aud.pause(); TKS.cur = null; } TKS.list = TKS.list.filter(x => x.id !== d.tkd); wPut(null, 'take-' + d.tkd); wPut(JSON.stringify(TKS.list), 'takes'); renderPan(); toast('削除しました'); return true; }
+  if (d.tkd) { const L0 = TKS.list; if (TKS.cur === d.tkd && TKS.aud) { TKS.aud.pause(); TKS.cur = null; } TKS.list = TKS.list.filter(x => x.id !== d.tkd); const old = L0, tm = setTimeout(() => wPut(null, 'take-' + d.tkd), 8000); wPut(JSON.stringify(TKS.list), 'takes'); renderPan(); toast('テイクを削除しました', '元に戻す', () => { clearTimeout(tm); TKS.list = old; wPut(JSON.stringify(old), 'takes'); renderPan(); }); return true; }
   return false;
 }
 
@@ -6486,6 +6734,9 @@ async function onExport(e) {
 }
 function onRecP(e) {
   if (e.type !== 'click') return false; const b = e.target.closest('button'); if (!b) return false; const d = b.dataset;
+  if (d.rq != null) { recQuick(); return true; }
+  if (d.rset != null) { recView('ready'); REC.open = true; if (ac()) outWake(); bs('#bsRec'); return true; }
+  if (d.rsw) { setSrc(d.rsw); saveRP(); renderPan(); return true; }
   if (d.rsrc) { setSrc(d.rsrc); saveRP(); if (!REC.take) REC.view = 'ready'; recView('ready'); recOpen(); return true; }
   if (d.rcur != null) { recOpen(); return true; }
   if (d.rcal != null) { calibrate(); return true; }
@@ -6494,7 +6745,7 @@ function onRecP(e) {
 }
 /* ===== まなぶ：レッスン・進行の分析・耳トレ・解説の音名をキーに合わせる・曲集の技 ===== */
 const LESSONS = [
-  {lv:'はじめて', id:'l1', t:'候補をタップして4小節つくる', d:'「つくる」の「次の候補」で、上の方（よく合う順）からタップ。4つ入れたら再生してみよう。', go:{mode:'make', pan:'cand', clear:true}, chk:() => S.chart.length >= 4},
+  {lv:'はじめて', id:'l1', t:'コードを選んで4小節つくる', d:'「つくる」の「次のコード」で、カードを1回タップで試し聴き、もう1回で決定。4つ入れたら再生してみよう。', go:{mode:'make', pan:'cand', clear:true}, chk:() => S.chart.length >= 4},
   {lv:'はじめて', id:'l2', t:'リズムを変えて聴きくらべる', d:'下の再生バーのリズム名を押して、ボサノバや8ビートに変えてみよう。同じ進行でも雰囲気が変わります。', go:{mode:'make', set:true}, chk:() => S.rid !== LS.rid0},
   {lv:'はじめて', id:'l3', t:'押さえ方を見る', d:'「押さえ方」で、選んだコードの押さえ方を何通りも見られます。鍵マークで伴奏にも使えます。', go:{mode:'make', pan:'voicing'}},
   {lv:'はじめて', id:'l4', t:'チューニングする', d:'「ひく」のチューナーで、6弦から順に合わせよう。', go:{mode:'play', pan:'tuner'}},
@@ -6679,7 +6930,7 @@ const MODES = {
   rec:{n:'とる', ic:'rec', d:'録音して残す', sub:'重ね録り・テイク・MIDI/PDF', pans:['rec', 'takes', 'export'], c:'#ff4d6d'},
   learn:{n:'まなぶ', ic:'learn', d:'理論と耳をきたえる', sub:'レッスン・進行の分析・耳トレ', pans:['lesson', 'analyze', 'quiz', 'scale'], c:'#6aa8ff'},
 };
-const PANS = {cand:{n:'次の候補'}, input:{n:'入力'}, scale:{n:'スケール'}, voicing:{n:'押さえ方'},
+const PANS = {cand:{n:'次のコード'}, input:{n:'自分で入力'}, scale:{n:'スケール'}, voicing:{n:'押さえ方'},
   practice:{n:'練習', r:() => renderPractice(), h:e => onPractice(e)}, tuner:{n:'チューナー', r:() => renderTuner(), h:e => onTuner(e)}, tab:{n:'TAB', r:() => renderTab(), h:e => onTab(e)},
   rec:{n:'録音', r:() => renderRecP(), h:e => onRecP(e)}, takes:{n:'テイク', r:() => renderTakes(), h:e => onTakes(e)}, export:{n:'書き出し', r:() => renderExport(), h:e => onExport(e)},
   lesson:{n:'レッスン', r:() => renderLesson(), h:e => onLesson(e)}, analyze:{n:'分析', r:() => renderAnalyze(), h:e => onAnalyze(e)}, quiz:{n:'耳トレ', r:() => renderQuiz(), h:e => onQuiz(e)}};
@@ -6697,7 +6948,7 @@ function modeSeg() {
   const M = MODES[S.mode], k = S.mode + M.pans.join();
   if (SEGK !== k) { SEGK = k; $('#panSeg').innerHTML = M.pans.map(p => `<button data-p="${p}">${PANS[p].n}</button>`).join(''); }
   document.body.dataset.mode = S.mode; document.documentElement.style.setProperty('--mc', S.ui.theme === 'soft' ? (SOFTC[M.c] || M.c) : M.c);
-  $('#modeBtn').innerHTML = `${ICON[M.ic]}<span>${M.n}</span>`; $('#modeBtn').setAttribute('aria-label', `モード：${M.n}（切りかえ）`);
+  $('#modeBtn').innerHTML = `${ICON[M.ic]}<span>${M.n} ▾</span>`; $('#modeBtn').setAttribute('aria-label', `モード：${M.n}（切りかえ）`);
   $('#folBtn').hidden = true;
 }
 function setMode(m, pan) {
@@ -6705,7 +6956,7 @@ function setMode(m, pan) {
   if (S.mode !== m) S.pans[S.mode] = S.pan;
   S.mode = m; const ps = MODES[m].pans;
   S.pan = pan && ps.includes(pan) ? pan : ps.includes(S.pans[m]) ? S.pans[m] : ps[0]; S.pans[m] = S.pan;
-  S.scView = null; if (S.pan === 'input') syncInp();
+  S.scView = null; S.trial = null; S.repl = null; pillHide(); if (S.pan === 'input') syncInp();
   homeClose(); closeBS(); refresh(); setVols();
   if (m === 'make' && !S.ui.tut) setTimeout(() => coach(), 350);
 }
@@ -6713,17 +6964,25 @@ $('#panSeg').addEventListener('click', e => { const b = e.target.closest('[data-
 
 /* ---- ホーム ---- */
 function homeOpen() {
-  const h = $('#home'), M = MODES[S.mode], nb = Math.ceil(S.chart.reduce((a, c) => a + c.dur, 0) / bpb());
+  const h = $('#home'), nb = s => Math.ceil(s.chart.reduce((a, c) => a + c.dur, 0) / 4), rec = MY.filter(x => x.id !== S.songId && x.chart.length).sort((a, b) => (b.upd || 0) - (a.upd || 0)).slice(0, 3);
+  const mini = ch => ch.slice(0, 5).map(c => esc(nm(c))).join(' – ') + (ch.length > 5 ? ' …' : '');
+  const has = S.chart.length && !S.sample;
   h.innerHTML = `<div class="hm"><div class="hmt"><b>コードナビ</b><span>ギター</span></div>
-    ${S.chart.length ? `<button class="hcont" data-hm="cont"><small>続きから</small><b>${esc(S.title || (S.sample ? 'サンプル進行' : '無題の曲'))}</b><span>Key ${esc(TH.keyName(S.key))}・${nb}小節・${M.n}</span><i>›</i></button>` : ''}
-    <div class="hgrid">${Object.entries(MODES).map(([k, x]) => `<button class="hcard" data-hm="${k}" style="--c:${x.c}">${ICON[x.ic]}<b>${x.n}</b><span>${x.d}</span><small>${x.sub}</small></button>`).join('')}</div>
-    <div class="hrow"><button data-hm="my">${ICON.folder}マイ曲</button><button data-hm="lib">${ICON.book}曲集</button><button data-hm="help">${ICON.help}使い方</button><button data-hm="disp">${ICON.text}表示と動作</button></div>
+    ${has ? `<button class="hcont" data-hm="cont"><small>続きから</small><b>${esc(S.title || '無題の曲')}</b><span class="hand">${mini(S.chart)}</span><span>キー ${esc(TH.keyName(S.key))}・${Math.ceil(S.chart.reduce((a, c) => a + c.dur, 0) / bpb())}小節・${MODES[S.mode].n}</span><i>${ICON.next}</i></button>` : ''}
+    ${rec.length ? `<div class="mlbl">最近の曲</div><div class="hrec">${rec.map(s => `<button data-hmy="${s.id}"><b>${esc(s.title)}</b><small>キー ${esc(TH.keyName(s.key || {t:0, minor:false}))}・${nb(s)}小節・${new Date(s.upd || 0).toLocaleDateString('ja-JP', {month:'numeric', day:'numeric'})}</small></button>`).join('')}</div>` : ''}
+    <div class="hnew"><button data-hm="new" class="${has ? '' : 'pri'}">${ICON.make}<b>新しい曲を作る</b><small>コードを1つずつ選ぶだけ</small></button><button data-hm="lib">${ICON.book}<b>曲集から弾く</b><small>${SL.LIB.length}曲のコード進行</small></button></div>
+    <div class="mlbl">やりたいこと</div>
+    <div class="hgrid">${Object.entries(MODES).map(([k, x]) => `<button class="hcard" data-hm="${k}" style="--c:${x.c}">${ICON[x.ic]}<span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div>
+    <div class="hrow"><button data-hm="my">${ICON.folder}マイ曲</button><button data-hm="drum">${ICON.layers}ドラム版</button><button data-hm="help">${ICON.help}使い方</button><button data-hm="disp">${ICON.text}文字・色</button></div>
     <label class="hchk"><input type="checkbox" id="hmShow"${S.ui.home ? ' checked' : ''}> 起動したときにこの画面を出す</label></div>`;
-  h.hidden = false;
+  h.hidden = false; pillHide();
 }
 function homeClose() { $('#home').hidden = true; }
 $('#home').addEventListener('click', e => {
+  const my = e.target.closest('[data-hmy]'); if (my) { const s = MY.find(x => x.id === my.dataset.hmy); homeClose(); if (s) myLoad(s); return; }
   const b = e.target.closest('[data-hm]'); if (!b) return; const k = b.dataset.hm;
+  if (k === 'new') { homeClose(); newSong(); return; }
+  if (k === 'drum') { location.href = 'drum/'; return; }
   if (k === 'cont') { homeClose(); if (S.mode === 'make' && !S.ui.tut) coach(); }
   else if (MODES[k]) setMode(k);
   else if (k === 'my') { homeClose(); openMy(); }
@@ -6742,15 +7001,14 @@ const MODE_TOOLS = {
   learn:[['guide', 'bulb', '音楽の技・解説'], ['lesson', 'learn', 'レッスン'], ['ana', 'search', '進行の分析'], ['quiz', 'spark', '耳トレ']],
 };
 function menuTools() {
-  return `<div class="mlbl">${MODES[S.mode].n}の道具</div><div class="mgrid mt">${MODE_TOOLS[S.mode].map(([k, ic, l]) => `<button data-m="${k}">${ICON[ic]}${l}</button>`).join('')}</div>
-    ${visV('hd') ? '' : `<div class="mgrid mt"><button data-m="lib">${ICON.book}曲集</button>${S.mode === 'make' ? `<button data-m="sty">${ICON.shift}${S.style === 'pop' ? 'ジャズにする' : 'ポップにする'}</button>` : ''}</div>`}
-    <div class="mgrid mt"><button data-m="home">${ICON.home}モードを切りかえる</button><button data-m="disp">${ICON.text}表示と動作</button></div><div class="mlbl">共通</div>`;
+  return `<div class="mlbl">${MODES[S.mode].n}の道具</div><div class="mgrid mt">${MODE_TOOLS[S.mode].map(([k, ic, l]) => `<button data-m="${k}">${ICON[ic]}<span>${l}</span></button>`).join('')}</div>
+    <div class="mgrid mt"><button data-m="home">${ICON.home}<span>ほかのモードへ（ホーム）</span></button></div>`;
 }
 $('#menu').addEventListener('click', e => {
   const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m;
   if (k === 'sec') openSections(); else if (k === 'mod') openModulate(); else if (k === 'hum') openHum(); else if (k === 'ie') openIntroEnd();
   else if (k === 'ana') setMode('learn', 'analyze'); else if (k === 'my') openMy(); else if (k === 'home') { closeBS(); homeOpen(); }
-  else if (k === 'disp') openDisp(); else if (k === 'vis') openVis(); else if (k === 'stage') { closeBS(); $('#stage').hidden = false; updateStage(); }
+  else if (k === 'disp') openDisp(); else if (k === 'vis') openVis(); else if (k === 'stage') { closeBS(); openStage(); } else if (k === 'hints') { S.ui.hn = {}; const v = visGet(); v.hint = 1; applyVis(); save(); closeBS(); refresh(); toast('ヒントをもう一度出します'); }
   else if (k === 'tuner') setMode('play', 'tuner'); else if (k === 'xp') setMode('rec', 'export'); else if (k === 'lesson') setMode('learn', 'lesson'); else if (k === 'quiz') setMode('learn', 'quiz');
   else if (k === 'tut') { closeBS(); setMode('make', 'cand'); setTimeout(() => coach(true), 300); }
 });
@@ -6770,6 +7028,7 @@ function myLoad(s) {
   S.inst = d.inst || 'auto'; S.secFx = d.secFx !== false; S.songId = s.id; S.sample = false; S.sel = S.chart.length - 1; S.page = 0; S.scView = null; PR.a = null;
   applyTone(); closeBS(); refresh(); $('#bars').scrollTop = 0; toast(`「${S.title}」を開きました`, '元に戻す', undo);
 }
+function newSong() { pushUndo(); if (P.ui) stop(); S.chart = []; S.sel = -1; S.mel = null; S.melTitle = ''; S.title = '新しい曲'; S.sample = false; S.songId = null; PR.a = null; PR.on = false; GB.heard = false; closeBS(); setMode('make', 'cand'); }
 function openMy() {
   const draw = () => {
     const cur = S.songId && MY.find(x => x.id === S.songId);
@@ -6785,10 +7044,10 @@ function openMy() {
     if (e.type !== 'click') return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.my === 'keep') { S.title = ($('#myTitle').value || '').trim() || '無題の曲'; const s = myAdd(mySnap()); S.songId = s.id; save(); toast('マイ曲に保存しました'); }
     else if (d.my === 'dup') { const s = myAdd({...mySnap(), title:(S.title || '無題の曲') + ' のコピー'}); toast(`「${s.title}」を作りました`); }
-    else if (d.my === 'new') { pushUndo(); if (P.ui) stop(); S.chart = []; S.sel = -1; S.mel = null; S.melTitle = ''; S.title = '新しい曲'; S.sample = false; const s = myAdd(mySnap()); S.songId = s.id; PR.a = null; closeBS(); setMode('make', 'cand'); toast('白紙の曲を作りました。候補をタップして始めよう'); return; }
+    else if (d.my === 'new') { newSong(); return; }
     else if (d.myo) { const s = MY.find(x => x.id === d.myo); if (s) myLoad(s); return; }
     else if (d.myc) { const s = MY.find(x => x.id === d.myc); if (s) { const c = JSON.parse(JSON.stringify(s)); delete c.id; c.title += ' のコピー'; c.upd = Date.now(); myAdd(c); } }
-    else if (d.myd) { const k = MY.findIndex(x => x.id === d.myd); if (k >= 0 && confirm(`「${MY[k].title}」を削除しますか？`)) { MY.splice(k, 1); myWrite(); if (S.songId === d.myd) S.songId = null; save(); } }
+    else if (d.myd) { const k = MY.findIndex(x => x.id === d.myd); if (k >= 0) { const [gone] = MY.splice(k, 1), was = S.songId; myWrite(); if (S.songId === d.myd) S.songId = null; save(); toast(`「${gone.title}」を削除しました`, '元に戻す', () => { MY.splice(k, 0, gone); myWrite(); if (was === gone.id && S.songId == null) S.songId = was; if (openBS && openBS.id === 'bsX') openMy(); }); } }
     draw();
   });
   draw();
@@ -6803,7 +7062,7 @@ function applyDisp() {
 function openDisp() {
   const draw = () => { const U = S.ui, ch = (v, cur, a, l) => `<button data-${a}="${v}" aria-pressed="${cur === v}">${l}</button>`;
     sheetBody(`<div class="lbl">文字の大きさ</div><div class="chips">${[[.9, '小さめ'], [1, 'ふつう'], [1.15, '大きめ'], [1.3, '特大']].map(([v, l]) => ch(v, U.fz, 'fz', l)).join('')}</div>
-      <button class="btn red wide" data-visx>画面に出すもの（表示する／しない）</button>
+      <button class="btn red wide" data-visx>表示の量（はじめて・ふつう・くわしく）</button>
       <div class="lbl">テーマ</div><div class="chips">${ch('dark', U.theme, 'th', 'ダーク')}${ch('soft', U.theme, 'th', '目にやさしい')}${ch('light', U.theme, 'th', 'ライト（明るい場所向け）')}</div>
       <div class="lbl">軽さ（品質と安定性）</div><div class="chips">${ch('auto', U.perf, 'pf', '自動')}${ch('light', U.perf, 'pf', '軽さ優先')}${ch('full', U.perf, 'pf', '音質優先')}</div>
       <p class="note">${U.perf === 'auto' ? `この端末は「${lightMode() ? '軽さ優先' : '音質優先'}」で動いています。` : ''}軽さ優先：和音の音数をしぼり、鍵盤系の音色の下ごしらえを省き、画面の効果を減らします。古いスマホで音が途切れるときに。</p>
@@ -6841,11 +7100,11 @@ $('#grooveBox').addEventListener('input', e => { const k = e.target.dataset.gv; 
 
 /* ---- 体験チュートリアル ---- */
 const COACH = [
-  ['#modeBtn', '目的に合わせてモードを切りかえます。「つくる・ひく・とる・まなぶ」で、画面に出る道具が変わります。'],
-  ['#pan', '次に合うコードの候補です。タップで譜面に入ります。長押しで試聴。上の「雰囲気」スライダーで、明るさ・おしゃれ度も選べます。'],
-  ['#bars', '譜面です。コードをタップで選べます。左右になぞると前後のコードへ移動します。'],
-  ['#playBtn', '再生。伴奏とアドリブが鳴ります。リズムやテンポは、この再生バーで変えられます。'],
-  ['#menuBtn', '構成（Aメロ・サビ）、転調、鼻歌からコード、イントロ・エンディングなど作曲の道具はここ。'],
+  ['#pan', '<b>1. コードを選ぶ</b><br>前のコードに合う「次のコード」が並びます。1回タップで試し聴き、もう1回で決定です。'],
+  ['#bars', '<b>2. 譜面ができる</b><br>選んだコードがここに並びます。コードをタップすると、長さ・入れかえ・削除ができます。'],
+  ['.dplay', '<b>3. 聴く</b><br>ギター・ベース・ドラムの伴奏が付いて鳴ります。'],
+  ['#rhyBtn', '<b>4. 伴奏を変える</b><br>「ジャズバー」「弾き語り」など、1つ押すだけで雰囲気が変わります。'],
+  ['#undoBtn', '<b>まちがえても大丈夫</b><br>「戻す」で何手でも戻せます。保存は自動です。'],
 ];
 let CO = null;
 function coach(force) {
@@ -6878,45 +7137,55 @@ swipeOn($('#stage'), d => { if (P.ui) return; const i = S.sel + d; if (i < 0 || 
 /* ===== 画面に出すもの（表示する／しない）・長押しで隠す・譜面の高さ・演奏中フォーカス ===== */
 const SOFTC = {'#ff6a4d':'#e08e78', '#3ccf91':'#74c39f', '#ff4d6d':'#dc7d8c', '#6aa8ff':'#8aa9d8'};
 const VISP = {
-  minimal:{scs:0, sca:0, beat:'off', sec:1, roman:1, score:0, desc:0, bar:0, mood:0, cn:9, tbx:1, hint:0, hdlab:0, focus:1, calm:1, tbrow:0, dock:0, hd:0, foot:1},
-  simple:{tbrow:1, dock:1, hd:1, foot:0, scs:1, sca:0, beat:'auto', sec:1, roman:1, score:0, desc:0, bar:0, mood:1, cn:9, tbx:1, hint:0, hdlab:0, focus:1, calm:1},
-  normal:{tbrow:1, dock:1, hd:1, foot:0, scs:1, sca:1, beat:'auto', sec:1, roman:1, score:0, desc:1, bar:0, mood:1, cn:12, tbx:1, hint:1, hdlab:1, focus:1, calm:1},
-  full:{tbrow:1, dock:1, hd:1, foot:0, scs:1, sca:1, beat:'on', sec:1, roman:1, score:1, desc:1, bar:1, mood:1, cn:12, tbx:1, hint:1, hdlab:1, focus:0, calm:0},
+  easy:{scs:0, sca:0, beat:'off', sec:1, roman:0, score:0, desc:1, bar:0, mood:0, tbx:1, hint:1, hdlab:1, focus:1, calm:1, tbrow:0, dock:0},
+  normal:{scs:1, sca:0, beat:'auto', sec:1, roman:1, score:0, desc:1, bar:0, mood:1, tbx:1, hint:1, hdlab:1, focus:1, calm:1, tbrow:0, dock:0},
+  full:{scs:1, sca:1, beat:'on', sec:1, roman:1, score:1, desc:1, bar:1, mood:1, tbx:1, hint:0, hdlab:1, focus:0, calm:0, tbrow:1, dock:1},
 };
-const VISN = {minimal:'超シンプル', simple:'シンプル', normal:'ふつう', full:'くわしく'};
-function visGet() { let v = S.ui.vis; if (!v || typeof v !== 'object' || v._v !== 2) { v = S.ui.vis = {...VISP.minimal, _v:2}; return v; } for (const k in VISP.simple) if (v[k] == null) v[k] = VISP.simple[k]; return v; }
+const VISN = {easy:'はじめて', normal:'ふつう', full:'くわしく'}, VISD = {easy:'ことばの説明つき。使う物だけ', normal:'理論の記号とスケール名も', full:'全部の数字とボタン。細かく選べる'};
+function visGet() {
+  let v = S.ui.vis; if (v && typeof v === 'object' && v._v === 3) { for (const k in VISP.normal) if (v[k] == null) v[k] = VISP.normal[k]; return v; }
+  // 前の4段階から引っこし：超シンプル→はじめて、シンプル・ふつう→ふつう、くわしく→くわしく
+  const to = !v || typeof v !== 'object' || v.dock === 0 ? 'easy' : v.score ? 'full' : 'normal';
+  return (S.ui.vis = {...VISP[to], _v:3});
+}
 function visV(k) { return visGet()[k]; }
 function visPreset() { const v = visGet(); return Object.keys(VISP).find(p => Object.keys(VISP[p]).every(k => VISP[p][k] === v[k])) || null; }
 function applyVis() {
   const v = visGet(), r = document.documentElement, on = (c, b) => r.classList.toggle(c, !!b);
-  const vb = $('#visBtn'), pn = visPreset(); if (vb) vb.innerHTML = `${ICON.eye}<span><small>表示</small><b>${pn ? VISN[pn] : 'カスタム'}</b></span>`;
+  const vb = $('#visBtn'), pn = visPreset(); if (vb) vb.innerHTML = `${ICON.eye}<span>${pn ? VISN[pn] : '自分用'}</span>`;
   on('v-nosca', !v.sca); on('v-noscs', !v.scs); on('v-beat-off', v.beat === 'off'); on('v-beat-auto', v.beat === 'auto'); on('v-nosec', !v.sec);
   on('v-noroman', !v.roman); on('v-noscore', !v.score); on('v-nodesc', !v.desc); on('v-nobar', !v.bar); on('v-nomood', !v.mood);
-  on('v-notbrow', !v.tbrow); on('v-nodock', !v.dock); on('v-nohd', !v.hd);
+  on('v-notbrow', !v.tbrow); on('v-nodock', !v.dock); on('hand-l', S.ui.hand === 'l');
   on('v-notbx', !v.tbx); on('v-nohint', !v.hint); on('v-nohdlab', !v.hdlab); on('calm', v.calm);
   barsH(); focusUpd();
 }
-function visSet(k, val) { const v = visGet(); v[k] = val; applyVis(); save(); if (k === 'cn') { S.page = 0; renderPan(); } }
+function visSet(k, val) { const v = visGet(); v[k] = val; applyVis(); save(); renderPan(); }
 const VISI = [
   ['譜面', [['scs', 'スケール名（選んだコード）'], ['sca', 'スケール名（ほかのコード）'], ['sec', 'セクション名・転調の表示']]],
   ['次の候補', [['roman', 'ローマ数字'], ['score', '点数'], ['desc', '説明文'], ['bar', '色の棒'], ['mood', '「雰囲気」ボタン']]],
-  ['画面の部品', [['tbrow', 'コードの下のボタン列（隠すと、選んだコードをもう一度タップでメニュー）'], ['dock', '再生バーの録音・メロディ・アドリブ（隠すと伴奏の設定の中へ）'], ['hd', 'ヘッダーの曲集・ポップ／ジャズ（隠すとメニューの中へ）'], ['foot', '候補の「かんたん／高度」・ページ送りを下に置く']]],
-  ['ボタン・文字', [['tbx', '「ここから再生」「削除」ボタン'], ['hint', '説明文・ヒント'], ['hdlab', 'ヘッダーのボタンの文字']]],
+  ['画面の部品', [['tbrow', '選んだコードの名前とボタンの列（隠しても、コードをタップすると操作バーが出ます）'], ['dock', '再生バーの録音・メロディ・アドリブ（隠すと「伴奏と音」の中へ）']]],
+  ['ボタン・文字', [['tbx', '「ここから再生」「削除」ボタン'], ['hint', '「いまやること」の案内と説明文'], ['hdlab', 'ヘッダーのボタンの文字']]],
   ['動きと色', [['focus', '演奏中はフォーカス表示（譜面を大きく）'], ['calm', '強調色をモードの色1つに・補助の文字を控えめに']]],
 ];
+let VOP = false;
 function openVis() {
+  VOP = !visPreset();
   const draw = () => { const v = visGet(), p = visPreset(), sw = (k, l) => `<div class="tg"><span>${l}</span><button class="sw" data-vk="${k}" aria-pressed="${!!v[k]}"></button></div>`;
-    sheetBody(`<div class="seg visp">${Object.keys(VISP).map(k => `<button data-vp="${k}" aria-pressed="${p === k}">${VISN[k]}</button>`).join('')}</div>
-      <p class="note">${p ? `いまは「${VISN[p]}」。` : 'いまは自分で選んだ表示です。'}下のスイッチで、ひとつずつ表示する／しないを選べます。画面の部品を<b>長押し</b>しても隠せます。</p>
-      ${VISI.map(([g, items], gi) => `<div class="lbl">${g}</div>${items.map(([k, l]) => sw(k, l)).join('')}${gi === 0 ? `<div class="tg"><span>拍の線 ////</span><span class="chips mini3">${[['off', 'なし'], ['auto', '必要な所だけ'], ['on', '全部']].map(([x, l]) => `<button data-vbeat="${x}" aria-pressed="${v.beat === x}">${l}</button>`).join('')}</span></div>` : ''}${gi === 1 ? `<div class="tg"><span>一度に出す候補の数</span><span class="chips mini3">${[6, 9, 12].map(x => `<button data-vcn="${x}" aria-pressed="${v.cn === x}">${x}</button>`).join('')}</span></div>` : ''}`).join('')}
-      <div class="lbl">譜面の高さ</div><p class="note">譜面の下のつまみ（━）を上下にドラッグすると、譜面とパネルの広さを変えられます。ダブルタップで元に戻ります。</p>
+    sheetBody(`<div class="vis3">${Object.keys(VISP).map(k => `<button data-vp="${k}" aria-pressed="${p === k}"><b>${VISN[k]}</b><small>${VISD[k]}</small></button>`).join('')}</div>
+      <p class="note">ボタンの場所はどれも同じで、出てくる情報の量だけが変わります。</p>
+      ${p === 'full' || !p || VOP ? `<div class="lbl">ひとつずつ選ぶ</div>${VISI.map(([g, items], gi) => `<div class="lbl">${g}</div>${items.map(([k, l]) => sw(k, l)).join('')}${gi === 0 ? `<div class="tg"><span>拍の線 ////</span><span class="chips mini3">${[['off', 'なし'], ['auto', '必要な所だけ'], ['on', '全部']].map(([x, l]) => `<button data-vbeat="${x}" aria-pressed="${v.beat === x}">${l}</button>`).join('')}</span></div>` : ''}`).join('')}` : ''}
+      <div class="lbl">持ち方</div><div class="chips"><button data-vhand="r" aria-pressed="${S.ui.hand !== 'l'}">右手で押す</button><button data-vhand="l" aria-pressed="${S.ui.hand === 'l'}">左手で押す（再生を右に）</button></div>
+      <p class="note">譜面台に置くときは「大きく」→「譜面」で、文字が大きくボタンの少ない画面になります。</p>
+      <div class="lbl">候補の選び方</div><div class="tg"><span>1回のタップですぐ入れる<small class="sub">オフ＝1回目で試し聴き、2回目で決定</small></span><button class="sw" data-vtap aria-pressed="${!!S.ui.tap1}"></button></div>
+      <div class="lbl">譜面の高さ</div><p class="note">譜面の下のつまみ（━）を上下にドラッグすると、譜面と道具の広さを変えられます。</p>
       <button class="btn ghost wide" data-vbh${S.ui.barsH == null ? ' disabled' : ''}>譜面の高さを元に戻す</button>`); };
-  sheet('画面に出すもの', '', e => {
+  sheet('画面の表示', '', e => {
     if (e.type !== 'click') return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.vp) { S.ui.vis = {...VISP[d.vp], _v:2}; applyVis(); save(); S.page = 0; refresh(); }
+    if (d.vp) { S.ui.vis = {...VISP[d.vp], _v:3}; applyVis(); save(); S.page = 0; refresh(); }
+    else if (d.vhand) { S.ui.hand = d.vhand; applyVis(); save(); }
+    else if (d.vtap != null) { S.ui.tap1 = !S.ui.tap1; save(); }
     else if (d.vk) visSet(d.vk, visV(d.vk) ? 0 : 1);
     else if (d.vbeat) visSet('beat', d.vbeat);
-    else if (d.vcn) visSet('cn', +d.vcn);
     else if (d.vbh != null) { S.ui.barsH = null; barsH(); save(); }
     draw();
   });
@@ -6925,10 +7194,8 @@ function openVis() {
 
 /* 長押しで「これを隠す」 */
 const HIDEG = [
-  ['#bars .ch', [['sca', 'スケール名（ほかのコード）'], ['scs', 'スケール名（選んだコード）'], ['beat', '拍の線 ////'], ['sec', 'セクション名・転調']], 600],
   ['#pan .cd', [['score', '点数'], ['desc', '説明文'], ['bar', '色の棒'], ['roman', 'ローマ数字']], 950],
   ['#tb [data-tb=play], #tb [data-tb=del]', [['tbx', '「ここから再生」「削除」ボタン']], 600],
-  ['.hd .ib, .hd .mdb', [['hdlab', 'ヘッダーのボタンの文字']], 650],
   ['.moodc', [['mood', '「雰囲気」ボタン']], 600],
 ];
 const HLP = {t:0, fired:false, x:0, y:0};
@@ -6943,7 +7210,7 @@ document.addEventListener('pointermove', e => { if (HLP.t && Math.hypot(e.client
 document.addEventListener('click', e => { if (HLP.fired && !e.target.closest('#lpMenu')) { HLP.fired = false; e.stopPropagation(); e.preventDefault(); } }, true);
 function lpOpen(items, x, y) {
   let m = $('#lpMenu'); if (!m) { m = document.createElement('div'); m.id = 'lpMenu'; m.className = 'lpm'; document.body.append(m); }
-  m.innerHTML = `<b>表示を減らす</b>${items.map(([k, l]) => `<button data-hide="${k}">${l}を隠す</button>`).join('')}<button class="lpo" data-hide="__">画面に出すものの設定…</button>`;
+  m.innerHTML = `<b>表示を減らす</b>${items.map(([k, l]) => `<button data-hide="${k}">${l}を隠す</button>`).join('')}<button class="lpo" data-hide="__">表示の設定…</button>`;
   m.hidden = false; const W = m.offsetWidth, H = m.offsetHeight;
   m.style.left = Math.max(8, Math.min(innerWidth - W - 8, x - W / 2)) + 'px'; m.style.top = Math.max(8, y - H - 14 < 8 ? y + 18 : y - H - 14) + 'px';
   try { navigator.vibrate && navigator.vibrate(10); } catch (x2) {}
@@ -6953,7 +7220,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('#lpMenu [data-hide]'); if (!b) return; lpClose(); const k = b.dataset.hide;
   if (k === '__') { openVis(); return; }
   const prev = JSON.stringify(visGet()); visSet(k, k === 'beat' ? 'off' : 0); refresh();
-  toast('隠しました（メニュー→画面に出すもの で戻せます）', '元に戻す', () => { S.ui.vis = JSON.parse(prev); applyVis(); save(); refresh(); });
+  toast('隠しました（「表示」のボタンで戻せます）', '元に戻す', () => { S.ui.vis = JSON.parse(prev); applyVis(); save(); refresh(); });
 });
 
 /* 譜面とパネルの境目：ドラッグで高さを変える */
@@ -6980,32 +7247,42 @@ function focusUpd() {
   b.hidden = !on;
 }
 
-/* 超シンプル：隠した部品の代わりの入り口 */
-// 選んでいるコードをもう一度タップ → 長さ・ここから再生・削除のメニュー
-document.addEventListener('click', e => {
-  const c = e.target.closest('#bars .ch'); if (!c || visV('tbrow') || HLP.fired) return;
-  if (+c.dataset.i !== S.sel) return;
-  const ci = +c.dataset.i;
-  setTimeout(() => {
-    if (S.sel !== ci) return; const cc = document.querySelector(`#bars .ch[data-i="${ci}"]`) || c;
-    let m = $('#chMenu'); if (!m) { m = document.createElement('div'); m.id = 'chMenu'; m.className = 'lpm'; document.body.append(m); }
-    const ch = S.chart[S.sel]; if (!ch) return;
-    m.innerHTML = `<b>${esc(nm(ch))}</b><div class="chm"><button data-tbp="dm">− 短く</button><span>${durLabel(ch.dur)}</span><button data-tbp="dp">＋ 長く</button></div><button data-tbp="play">ここから再生</button><button data-tbp="del">削除</button>`;
-    m.hidden = false; const r = cc.getBoundingClientRect(), W = m.offsetWidth, H = m.offsetHeight;
-    m.style.left = Math.max(8, Math.min(innerWidth - W - 8, r.left + r.width / 2 - W / 2)) + 'px'; m.style.top = (r.bottom + H + 8 < innerHeight ? r.bottom + 6 : Math.max(8, r.top - H - 6)) + 'px';
-  }, 0);
-}, true);
-document.addEventListener('click', e => {
-  const m = $('#chMenu'); if (!m || m.hidden) return;
-  const b = e.target.closest('#chMenu [data-tbp]');
-  if (b) { const t = document.querySelector(`#tb [data-tb="${b.dataset.tbp}"]`); if (t) t.click(); if (b.dataset.tbp === 'dm' || b.dataset.tbp === 'dp') { const ch = S.chart[S.sel]; const sp = m.querySelector('.chm span'); if (ch && sp) sp.textContent = durLabel(ch.dur); return; } m.hidden = true; return; }
-  if (!e.target.closest('#chMenu') && !e.target.closest('#bars .ch.sel')) m.hidden = true;
-}, true);
-// 伴奏の設定の中に、録音・メロディ・アドリブの入り口
-(() => { const h = document.querySelector('#bsSet .bs-hd'); if (!h) return; const d = document.createElement('div'); d.className = 'dkx'; d.innerHTML = '<button data-dkx="recBtn">● 録音</button><button data-dkx="melBtn">メロディ</button><button data-dkx="adlBtn">アドリブ</button>'; h.after(d);
-  d.addEventListener('click', e => { const b = e.target.closest('[data-dkx]'); if (!b) return; closeBS(); setTimeout(() => $('#' + b.dataset.dkx).click(), 60); }); })();
+/* その場の操作バー：コードをタップすると、すぐ近くに出る */
+const PILL = {i:-1};
+const PI = {len:0, dup:ICON.copy, rep:svgI('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'), play:ICON.from, del:ICON.trash, a:svgI('<path d="M6 4v16M6 12h13M14 7l5 5-5 5"/>'), b:svgI('<path d="M18 4v16M18 12H5M10 7l-5 5 5 5"/>'), x:svgI('<path d="M6 6l12 12M18 6 6 18"/>'), more:svgI('<path d="M4 7h16M4 12h16M4 17h10"/>')};
+function pillShow(i) {
+  const c = S.chart[i]; if (!c || REC.on) { pillHide(); return; } PILL.i = i;
+  let m = $('#pill'); if (!m) { m = document.createElement('div'); m.id = 'pill'; m.className = 'pill'; m.setAttribute('role', 'toolbar'); document.body.append(m); m.addEventListener('click', onPill); }
+  const bt = (k, ic, l, x = '') => `<button data-pi="${k}"${x}>${ic}<small>${l}</small></button>`;
+  m.innerHTML = S.mode === 'play'
+    ? bt('play', PI.play, 'ここから') + bt('la', PI.a, 'くり返し<br>はじめ') + bt('lb', PI.b, 'くり返し<br>おわり') + (PR.on ? bt('lx', PI.x, '解除') : '')
+    : `<span class="pilen"><button data-pi="dm" aria-label="短く"${c.dur <= durSteps()[0] ? ' disabled' : ''}>−</button><span><b>${durLabel(c.dur)}</b><small>長さ</small></span><button data-pi="dp" aria-label="長く">＋</button></span>` + bt('rep', PI.rep, '入れかえ') + bt('dup', PI.dup, '複製') + bt('play', PI.play, 'ここから') + bt('del', PI.del, '削除', ' class="dan"');
+  m.hidden = false; pillPos();
+}
+function pillPos() {
+  const m = $('#pill'); if (!m || m.hidden) return; const el = document.querySelector(`#bars .ch[data-i="${PILL.i}"]`), box = $('#bars').getBoundingClientRect(); if (!el) { pillHide(); return; }
+  const r = el.getBoundingClientRect(); if (r.bottom < box.top || r.top > box.bottom) { pillHide(); return; }
+  const W = m.offsetWidth, H = m.offsetHeight, up = r.top - H - 8 >= 4;
+  m.style.left = Math.max(6, Math.min(innerWidth - W - 6, r.left + r.width / 2 - W / 2)) + 'px'; m.style.top = (up ? r.top - H - 8 : r.bottom + 8) + 'px';
+}
+function pillHide() { const m = $('#pill'); if (m) m.hidden = true; PILL.i = -1; }
+function onPill(e) {
+  const b = e.target.closest('[data-pi]'); if (!b || b.disabled) return; const k = b.dataset.pi, i = PILL.i, c = S.chart[i]; if (!c) return;
+  if (k === 'dm' || k === 'dp') { S.sel = i; setDur(k === 'dp' ? 1 : -1); pillShow(i); return; }
+  pillHide();
+  if (k === 'play') playFrom(i);
+  else if (k === 'del') { S.sel = i; delSel(); }
+  else if (k === 'dup') { pushUndo(); touch(); S.chart.splice(i + 1, 0, {...c, sec:undefined, en:undefined, rid:undefined}); S.sel = i + 1; refresh(); revealSel(); toast(`${nm(c)} を複製しました`, '元に戻す', undo); }
+  else if (k === 'rep') { S.sel = i; S.repl = i; S.trial = null; if (S.mode !== 'make' || S.pan !== 'cand') setMode('make', 'cand'); else refresh(); S.repl = i; renderPan(); renderGbar(); }
+  else if (k === 'la' || k === 'lb') { const a = barOf(i), z = Math.max(a, Math.ceil((S.chart.slice(0, i + 1).reduce((s, x) => s + x.dur, 0)) / bpb()) - 1), nb = totalBars();
+    if (k === 'la') { PR.a = a; if (PR.b == null || PR.b < a || !PR.on) PR.b = Math.min(nb - 1, Math.max(z, a + 1)); } else { PR.b = z; if (PR.a == null || PR.a > z || !PR.on) PR.a = Math.max(0, z - 1); }
+    PR.on = true; refresh(); restartLoop(); toast(`${PR.a + 1}〜${PR.b + 1}小節をくり返します`); }
+  else if (k === 'lx') { PR.on = false; refresh(); restartLoop(); toast('くり返しをやめました'); }
+}
+document.addEventListener('pointerdown', e => { const m = $('#pill'); if (m && !m.hidden && !e.target.closest('#pill') && !e.target.closest('#bars .ch')) pillHide(); }, true);
+$('#bars').addEventListener('scroll', () => pillPos(), {passive:true}); addEventListener('resize', pillPos);
 // メニューに曲集とポップ／ジャズ
-$('#menu').addEventListener('click', e => { const b = e.target.closest('[data-m="sty"]'); if (!b) return; const o = document.querySelector(`#styleSeg [data-s="${S.style === 'pop' ? 'jazz' : 'pop'}"]`) || [...document.querySelectorAll('#styleSeg button')].find(x => x.getAttribute('aria-pressed') !== 'true'); closeBS(); if (o) o.click(); });
+$('#menu').addEventListener('click', e => { if (e.target.closest('[data-m="sty"]')) { closeBS(); setStyle(S.style === 'pop' ? 'jazz' : 'pop'); } });
 $('#visBtn').addEventListener('click', openVis);
 applyDisp();
 
@@ -7035,12 +7312,8 @@ function addChord(c, quiet) {
   if (!quiet) previewChord(nc);
   refresh(); revealSel();
 }
-function undo() {
-  const s = S.undo.pop(); if (!s) return;
-  const d = JSON.parse(s);
-  S.chart = d.chart; S.key = d.key; S.mel = d.mel || null; S.melTitle = d.melTitle || ''; S.sel = Number.isInteger(d.sel) ? Math.min(d.sel, S.chart.length - 1) : S.chart.length - 1;
-  refresh(); revealSel();
-}
+function undo() { histTick(); const x = S.undo.pop(); if (!x) return; HI.redo.push({s:HI.base, sel:S.sel}); histApply(x); }
+function redo() { const x = HI.redo.pop(); if (!x) return; S.undo.push({s:HI.base, sel:S.sel}); const keep = HI.redo; histApply(x); HI.redo = keep; histBtns(); }
 function delSel() {
   const {ch, i} = cur(); if (i < 0) return;
   pushUndo(); touch();
@@ -7108,17 +7381,15 @@ $('#trDn').addEventListener('click', () => transpose(-1)); $('#trUp').addEventLi
 
 /* menu */
 const MENU = [
-  ['help', ICON.help, '使い方'], ['wall', ICON.image, '壁紙・バナー'],
-  ['copy', ICON.copy, 'コード進行をコピー'], ['key', ICON.key, 'キーを推定'],
-  ['up', ICON.up, '半音上げる'], ['down', ICON.down, '半音下げる'],
-  ['showsc', ICON.eye, ''], ['scall', ICON.reset, 'スケールを全部おすすめに'],
-  ['rec', ICON.mic, '録音（声・楽器）'], ['guide', ICON.bulb, '音楽の技・解説'], ['set', ICON.sliders, '伴奏・音の設定'], ['lib', ICON.book, '曲集'],
-  ['vis', ICON.eye, '画面に出すもの'], ['my', ICON.folder, 'マイ曲'], ['tut', ICON.spark, '体験チュートリアル'],
-  ['clear', ICON.trash, '譜面をクリア'],
+  ['この曲', [['my', ICON.folder, 'マイ曲（保存・開く）'], ['lib', ICON.book, '曲集から選ぶ'], ['up', ICON.up, 'キーを半音上げる'], ['down', ICON.down, 'キーを半音下げる'], ['key', ICON.key, 'キーを自動で調べる'], ['copy', ICON.copy, 'コードを文字でコピー'], ['xp', ICON.folder, '楽譜・ファイルに書き出す'], ['io', ICON.text, 'ほかのアプリの曲を読み込む']]],
+  ['音', [['set', ICON.sliders, '伴奏と音'], ['rec', ICON.mic, '録音する'], ['sty', ICON.shift, ''], ['stage', ICON.stage, '大きく表示']]],
+  ['画面', [['vis', ICON.eye, '表示の量（3段階）'], ['disp', ICON.text, '文字の大きさ・色'], ['wall', ICON.image, '壁紙・バナー'], ['showsc', ICON.eye, ''], ['scall', ICON.reset, 'スケールをおすすめに戻す']]],
+  ['こまったとき', [['help', ICON.help, '使い方'], ['tut', ICON.spark, '最初の案内をもう一度'], ['guide', ICON.bulb, '音楽の技・解説'], ['hints', ICON.bulb, 'ヒントをもう一度出す']]],
+  ['', [['clear', ICON.trash, '譜面を空にする']]],
 ];
 function renderMenu() {
-  const own = MODE_TOOLS[S.mode].map(x => x[0]);
-  $('#menu').innerHTML = menuTools() + '<div class="mgrid">' + MENU.filter(([k]) => !own.includes(k)).map(([k, ic, l]) => `<button data-m="${k}"${k === 'clear' ? ' class="warn"' : ''}>${ic}${k === 'showsc' ? (S.showSc ? '譜面のスケール表示を消す' : '譜面にスケールを表示') : l}</button>`).join('') + '</div>';
+  const own = MODE_TOOLS[S.mode].map(x => x[0]), lab = {showsc:S.showSc ? '譜面のスケール名を消す' : '譜面にスケール名を出す', sty:S.style === 'pop' ? 'ジャズ向けにする' : 'ポップス向けにする'};
+  $('#menu').innerHTML = menuTools() + MENU.map(([g, L]) => { const x = L.filter(([k]) => !own.includes(k)); return x.length ? `${g ? `<div class="mlbl">${g}</div>` : '<div class="msep"></div>'}<div class="mgrid">${x.map(([k, ic, l]) => `<button data-m="${k}"${k === 'clear' ? ' class="warn"' : ''}>${ic}<span>${lab[k] || l}</span></button>`).join('')}</div>` : ''; }).join('');
 }
 $('#menuBtn').addEventListener('click', () => { renderMenu(); bs('#bsMenu'); });
 $('#menu').addEventListener('click', e => {
@@ -7144,7 +7415,7 @@ $('#bulk').addEventListener('submit', e => {
   if (!toks.length) return;
   const bad = [], ok = [];
   toks.forEach(t => { const c = TH.parse(t); c ? ok.push(c) : bad.push(t); });
-  if (ok.length) { pushUndo(); const u = S.undo.length; ok.forEach(c => addChord(c, true)); S.undo.length = u; }
+  if (ok.length) histGroup(() => ok.forEach(c => addChord(c, true)));
   $('#bulkIn').value = bad.join(' ');
   toast(ok.length + '個追加' + (bad.length ? `／読めなかった: ${bad.join(' ')}` : ''));
   if (!bad.length) closeBS();
@@ -7168,7 +7439,51 @@ function renderSet() {
   $('#vm').value = S.melVol;
   $('#vg').value = S.vol.g; $('#vb').value = S.vol.b; $('#vd').value = S.vol.d; $('#vs').value = S.solo.vol;
   sndStat();
-  renderGroove();
+  renderGroove(); setTab(); renderLat(); if (typeof renderTrade === 'function') renderTrade();
+  $('#psets').innerHTML = PSETS.map((p, k) => `<button data-ps="${k}" aria-pressed="${S.rid === p.rid && S.inst === p.inst}"><b>${p.n}</b><small>${p.d}</small></button>`).join('');
+  const M = S.mix || {}, only = ['g', 'b', 'd'].filter(k => M[k] && M[k].m); document.querySelectorAll('#minus button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mn === (only.length === 1 ? only[0] : only.length ? '?' : '')));
+  $('#setPlay').innerHTML = P.ui ? ICON.stop + '止める' : ICON.play + '聴いてみる';
+}
+/* おまかせセット：リズム・楽器・テンポ・強弱をまとめて */
+const PSETS = [
+  {n:'ジャズバー', d:'歩くベースとピアノ', rid:'comp', inst:'piano', bpm:132, style:'jazz'}, {n:'ギター弾き語り', d:'アコギのストローク', rid:'pop8', inst:'steel', bpm:96, style:'pop', vol:{g:.9, b:.55, d:.25}},
+  {n:'シティポップ', d:'16分のカッティング', rid:'city', inst:'clean', bpm:102, style:'pop'}, {n:'ボサノバ', d:'ナイロンギター', rid:'bossa', inst:'nylon', bpm:128, style:'jazz'},
+  {n:'しっとりバラード', d:'ピアノでゆったり', rid:'arp', inst:'piano', bpm:72, style:'pop'}, {n:'ロック', d:'エレキで力強く', rid:'rock', inst:'crunch', bpm:138, style:'pop'},
+  {n:'ローファイ', d:'エレピともたるドラム', rid:'hiphop', inst:'epiano', bpm:82, style:'jazz'}, {n:'ジャズギター', d:'4つ刻みとブラシ感', rid:'swing', inst:'jazz', bpm:140, style:'jazz'},
+];
+let SETTAB = 'band';
+function setTab(t) { if (t) SETTAB = t; document.querySelectorAll('#setTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === SETTAB)); document.querySelectorAll('#bsSet [data-tab]').forEach(d => { d.hidden = d.dataset.tab !== SETTAB; }); }
+$('#setTabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) setTab(b.dataset.st); });
+$('#setPlay').addEventListener('click', () => { if (REC.on) return; P.ui ? stop() : play(); renderSet(); });
+$('#setAdl').addEventListener('click', () => { renderAdl(); bs('#bsAdl'); });
+$('#psets').addEventListener('click', e => {
+  const b = e.target.closest('[data-ps]'); if (!b) return; const p = PSETS[+b.dataset.ps], old = bpb(); pushUndo();
+  S.rid = p.rid; S.inst = p.inst; S.bpm = p.bpm; S.style = p.style; S.groove.sw = null; S.vol = {g:.8, b:.75, d:.5, ...(p.vol || {})}; const n = bpb();
+  if (old !== n) S.chart.forEach(c => { if (c.dur % old === 0) c.dur = c.dur / old * n; else if (c.dur > n) c.dur = n; });
+  if (A.ctx) { applyTone(); setVols(); } refresh(); renderSet(); toast(`「${p.n}」にしました`, '元に戻す', undo);
+  if (P.ui) restartIfPlaying(); else if (S.chart.length && !REC.on) { play(); renderSet(); }
+});
+$('#minus').addEventListener('click', e => { const b = e.target.closest('[data-mn]'); if (!b) return; setMinus(b.dataset.mn); renderSet(); });
+function setMinus(k) { for (const x of ['g', 'b', 'd']) S.mix[x] = {m:x === k, s:false}; for (const x of ['s', 'm']) if (S.mix[x]) S.mix[x].s = false; setVols(); save(); if (S.pan === 'practice') renderPan(); toast(k ? `${{g:'ギター', b:'ベース', d:'ドラム'}[k]}を消しました。自分で弾いて合わせましょう` : '全部鳴らします'); }
+
+/* イヤホンの遅れ：端末が教えてくれる値を使い、合わないときは手拍子で合わせる */
+function renderLat() {
+  const el = $('#latBox'); if (!el) return; const man = typeof S.ui.lat === 'number', ms = Math.round(outLat() * 1000);
+  el.innerHTML = `<div class="trow2"><span>今の遅れ：約 <b>${A.ctx || man ? ms : '—'}</b> ms<small class="sub">${man ? '手で合わせた値を使っています' : A.ctx ? '端末が教えてくれた値です' : '一度音を出すと測れます'}</small></span><span class="nud"><button class="rnd" data-lat="-10" aria-label="遅れを10ミリ秒へらす">−</button><button class="rnd" data-lat="10" aria-label="遅れを10ミリ秒ふやす">＋</button></span></div>
+    <p class="note">画面の光る位置と音がずれるとき（特に Bluetooth イヤホン）に使います。</p>
+    <div class="row2"><button class="btn ghost" data-lat="tap">手拍子で合わせる</button><button class="btn ghost" data-lat="auto"${man ? '' : ' disabled'}>自動に戻す</button></div>`;
+}
+$('#latBox').addEventListener('click', e => { const b = e.target.closest('[data-lat]'); if (!b) return; const v = b.dataset.lat;
+  if (v === 'tap') { latTap(); return; } if (v === 'auto') S.ui.lat = null; else S.ui.lat = Math.max(0, Math.min(600, Math.round((outLat() * 1000 + +v) / 10) * 10)); save(); renderLat(); });
+function latTap() {
+  if (!ac()) return; if (P.ui) stop(); const st = {d:[], t0:0, n:12, gap:.6, tm:0}, ctx = A.ctx;
+  const draw = () => sheetBody(`<p class="note rlead">「コッ、コッ」と鳴る音に合わせて、下の大きなボタンをたたいてください（12回）。使うイヤホンをつないだ状態で。</p><button class="tapbig" data-tapb>${st.d.length ? st.d.length + ' 回' : 'ここをたたく'}</button><p class="note" id="tapMsg"></p>`);
+  const fin = () => { clearInterval(st.tm); if (st.d.length < 6) { const m = $('#tapMsg'); if (m) m.textContent = '回数が足りませんでした。閉じて、もう一度どうぞ。'; return; }
+    const a = [...st.d].sort((x, y) => x - y), md = a[a.length >> 1], sp = a[Math.floor(a.length * .8)] - a[Math.floor(a.length * .2)];
+    if (sp > .16) { const m = $('#tapMsg'); if (m) m.textContent = 'たたくたびにずれが大きく変わりました。もう一度、音だけをよく聴いてどうぞ。'; return; }
+    S.ui.lat = Math.round(Math.max(0, Math.min(.6, md)) * 100) * 10; save(); renderSet(); setTab('vol'); bs('#bsSet'); toast(`遅れを約${S.ui.lat}msに合わせました`); };
+  sheet('手拍子で合わせる', '', e => { if (e.type !== 'click' || !e.target.closest('[data-tapb]') || !st.t0) return; const x = ctx.currentTime - st.t0, k = Math.round((x - .12) / st.gap), dt = x - k * st.gap; if (k >= 1 && k < st.n + 1 && dt > -.12 && dt < .5) st.d.push(dt); const b = $('[data-tapb]'); if (b) b.textContent = st.d.length + ' 回'; });
+  draw(); warmOut(.6).then(() => { if (!openBS || openBS.id !== 'bsX') return; st.t0 = ctx.currentTime + .5; for (let k = 0; k < st.n; k++) countClick(st.t0 + k * st.gap, k % 4 === 0); st.tm = setTimeout(fin, (st.n * st.gap + 1.2) * 1000); });
 }
 function setBpm(b) { S.bpm = Math.max(40, Math.min(260, Math.round(b))); setVols(); renderDock(); if (openBS && openBS.id === 'bsSet') { $('#sBpm').textContent = S.bpm; $('#bpmRange').value = S.bpm; document.querySelectorAll('#bpmChips button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.b === S.bpm)); } save(); }
 $('#rhythms').addEventListener('click', e => {
@@ -7201,17 +7516,22 @@ $('#melBtn').addEventListener('click', () => {
 });
 
 /* ---------- main events ---------- */
-$('#undoBtn').addEventListener('click', undo);
+$('#undoBtn').addEventListener('click', () => { undo(); toast('1つ前に戻しました', 'やり直す', redo); });
+$('#redoBtn').addEventListener('click', redo);
 $('#libBtn').addEventListener('click', () => { renderSongs(); bs('#bsLib'); });
-$('#styleSeg').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b || S.style === b.dataset.s) return; S.style = b.dataset.s; refresh(); });
+function setStyle(s) { if (S.style === s) return; S.style = s; S.trial = null; refresh(); toast(s === 'pop' ? 'ポップス向けの候補にしました' : 'ジャズ向けの候補にしました'); }
 $('#bars').addEventListener('click', e => {
+  if (e.target.closest('[data-ghost]')) { trialOk(); return; }
+  if (e.target.closest('[data-plus]')) { S.trial = null; S.repl = null; S.sel = S.chart.length - 1; if (S.mode !== 'make') setMode('make', 'cand'); else if (S.pan !== 'cand' && S.pan !== 'input') { S.pan = 'cand'; } refresh(); pillHide(); const p = $('#pan'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); return; }
   const b = e.target.closest('.ch,[data-cont]'); if (!b) return;
   const i = b.dataset.cont != null ? +b.dataset.cont : +b.dataset.i;
   if (!S.chart[i]) return;
   if (!P.ui) previewChord(S.chart[i]);
-  selectChord(i, true);
+  S.trial = null; if (S.repl != null && S.repl !== i) S.repl = null;
+  selectChord(i, true); pillShow(i);
 });
-$('#stageBtn').addEventListener('click', () => { $('#stage').hidden = false; updateStage(); });
+function openStage() { pillHide(); $('#stage').hidden = false; updateStage(); }
+$('#stageBtn').addEventListener('click', openStage);
 $('#stClose').addEventListener('click', () => { $('#stage').hidden = true; });
 $('#stPlay').addEventListener('click', () => { if (REC.on) { recStopNow(); return; } P.ui ? stop() : play(); updateStage(); });
 $('#stNowBox').addEventListener('click', () => { const {ch, i} = cur(); if (!P.ui && i >= 0) previewChord(ch); });
@@ -7227,7 +7547,7 @@ $('#tb').addEventListener('click', e => {
   if (a === 'play') playFrom(i);
   if (a === 'del') delSel();
 });
-$('#panSeg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.pan = b.dataset.p; S.scView = null; if (S.pan === 'input') syncInp(); renderSeg(); renderPan(); renderDock(); setVols(); save(); });
+$('#panSeg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.pan = b.dataset.p; S.scView = null; S.trial = null; S.repl = null; pillHide(); renderChart(); if (S.pan === 'input') syncInp(); renderSeg(); renderPan(); renderDock(); setVols(); save(); });
 $('#folBtn').addEventListener('click', () => { S.follow = !S.follow; renderSeg(); save(); if (S.follow && P.ui && P.curI >= 0) setPlaying(P.curI); });
 /* panel: long-press preview + taps */
 const LP = {t:0, fired:false, el:null, x:0, y:0};
@@ -7238,7 +7558,7 @@ pan.addEventListener('pointerdown', e => {
   clearTimeout(LP.t);
   LP.t = setTimeout(() => {
     LP.fired = true; el.classList.remove('press');
-    if (el.dataset.k != null) { const c = S.cur[+el.dataset.k]; if (c && c.seq) { previewSeq(c.seq); toast(c.seq.map(x => nm(x)).join(' → ') + '（タップでまとめて追加）'); } else if (c) { previewChord(c); toast(nm(c) + ' を試聴中（タップで追加）'); } }
+    if (el.dataset.k != null) { const c = S.cur[+el.dataset.k]; if (c && c.seq) { previewSeq(c.seq); toast(c.seq.map(x => nm(x)).join(' → ') + 'を試聴中'); } else if (c) { previewChord(c); toast(nm(c) + ' を試聴中'); } }
     else { const r = SROWS[+el.dataset.sc]; if (r) { S.scView = {id:r.id, root:r.root}; renderPan(); playScale(r, cur().ch); } }
     try { navigator.vibrate && navigator.vibrate(8); } catch (x) {}
   }, 380);
@@ -7253,11 +7573,14 @@ pan.addEventListener('click', e => {
   const cl = e.target.closest('[data-cl]'); if (cl) { if (S.cmp !== cl.dataset.cl) setCmp(cl.dataset.cl); return; }
   const gd = e.target.closest('[data-guide]'); if (gd) { openGuide(gd.dataset.guide); return; }
   const fo = e.target.closest('[data-fol]'); if (fo) { S.follow = !S.follow; save(); renderPan(); if (S.follow && P.ui && P.curI >= 0) setPlaying(P.curI); return; }
-  const k = e.target.closest('[data-k]'); if (k) { const c = S.cur[+k.dataset.k]; if (c) addChord(c); return; }
+  const sty = e.target.closest('[data-sty]'); if (sty) { setStyle(sty.dataset.sty); return; }
+  if (e.target.closest('[data-lucky]')) { const L = S.cur.filter(c => !c.seq).slice(0, 7), tot = L.reduce((s, c) => s + c.score, 0); let r = Math.random() * tot; const c = L.find(x => (r -= x.score) <= 0) || L[0]; if (c) trial(c); return; }
+  const k = e.target.closest('[data-k]'); if (k) { const c = S.cur[+k.dataset.k]; if (c) { if (k.classList.contains('try')) trialOk(); else trial(c); } return; }
   const pg = e.target.closest('[data-pg]'); if (pg && !pg.disabled) { S.page += +pg.dataset.pg; renderPan(); return; }
   const vpg = e.target.closest('[data-vpg]'); if (vpg && !vpg.disabled) { S.vpage += +vpg.dataset.vpg; renderPan(); return; }
   // input
   const r = e.target.closest('[data-r]'); if (r) { S.inp.root = +r.dataset.r; renderPan(); previewChord({root:S.inp.root, q:S.inp.q, bass:null}); return; }
+  if (e.target.closest('[data-qmore]')) { S.qopen = !S.qopen; return; }
   const q = e.target.closest('[data-q]'); if (q) { S.inp.q = q.dataset.q; renderPan(); previewChord({root:S.inp.root, q:S.inp.q, bass:null}); return; }
   if (e.target.closest('[data-ip]')) { previewChord({root:S.inp.root, q:S.inp.q, bass:null}); return; }
   if (e.target.closest('[data-iadd]')) { addChord({root:S.inp.root, q:S.inp.q, bass:null, pref:null}); return; }
@@ -7283,7 +7606,12 @@ pan.addEventListener('click', e => {
   const vu = e.target.closest('[data-vu]'); if (vu && i >= 0) { const v = VLIST[+vu.dataset.vu]; pushUndo(); S.chart[i].v = S.chart[i].v === v.id ? null : v.id; refresh(); toast(S.chart[i].v ? '伴奏でこの押さえ方を使います' : '伴奏の押さえ方を自動に戻しました'); }
 });
 /* dock */
-$('#playBtn').addEventListener('click', () => REC.on ? recStopNow() : P.ui ? stop() : play());
+// 再生ボタンの長押しで録音（近道。見えるボタンは「とる」にある）
+{ let t = 0, fired = false; const b = $('#playBtn');
+  b.addEventListener('pointerdown', () => { fired = false; clearTimeout(t); if (P.ui || REC.on) return; t = setTimeout(() => { fired = true; try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} setMode('rec', 'rec'); recQuick(); }, 700); });
+  for (const x of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(x, () => clearTimeout(t));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', () => { if (fired) { fired = false; return; } if (S.trial) S.trial = null; REC.on ? recStopNow() : P.ui ? stop() : play(); }); }
 $('#bpmDn').addEventListener('click', () => setBpm(S.bpm - (S.bpm > 100 ? 5 : 2)));
 $('#bpmUp').addEventListener('click', () => setBpm(S.bpm + (S.bpm >= 100 ? 5 : 2)));
 let taps = [];
@@ -7292,7 +7620,7 @@ $('#bpmNum').addEventListener('click', () => {
   if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
   taps.push(now); if (taps.length > 5) taps.shift();
   if (taps.length >= 2) { setBpm(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1))); toast('テンポ ' + S.bpm); }
-  else toast('続けてタップするとテンポを測ります');
+  else toast('曲に合わせて続けてタップすると、その速さになります');
 });
 $('#rhyBtn').addEventListener('click', () => { renderSet(); bs('#bsSet'); });
 $('#adlBtn').addEventListener('click', () => { renderAdl(); bs('#bsAdl'); });
