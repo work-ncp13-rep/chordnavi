@@ -885,7 +885,7 @@ body[data-turn=me] .gbar,body[data-turn=me] .dock{background:#0f5c3f;border-colo
 .bars.fitb{overflow-y:auto}.bars.fitb .bar{min-height:0;height:var(--rh);margin:1px 0 2px;overflow:hidden}.bars.fitb .ch{padding:0 1px 0 3px;display:block;min-height:0;overflow:hidden;white-space:nowrap}.bars.fitb .ch .r{font-size:clamp(16px,calc(var(--rh)*.6),40px)}.bars.fitb .ch .a{font-size:clamp(12px,calc(var(--rh)*.4),26px)}.bars.fitb .ch .s{font-size:clamp(12px,calc(var(--rh)*.33),22px)}.bars.fitb .ch .b{font-size:clamp(12px,calc(var(--rh)*.33),22px)}
 .bars.cmpb .ch .scl,.bars.cmpb .ch .bt,.bars.cmpb .bar::after{display:none!important}.bars.cmpb .ch{line-height:calc(var(--rh) - 1px)!important}.bars.cmpb .ch>*{line-height:1}.bars.cmpb .sim{font-size:15px;padding:0;line-height:1}.bars.cmpb .plus{margin:0 2px;font-size:16px}
 .bars.fitb .bar.lab{margin-top:1px}.bars.cmpb .bar.lab::before{top:0!important;right:3px!important;left:auto!important;font-size:12px!important;line-height:1!important;background:none!important;padding:0!important;opacity:.8}
-.bars.fitb .bar:has(.ch~.ch) .ch .r{font-size:clamp(15px,calc(var(--rh)*.45),30px)}.bars.fitb .bar:has(.ch~.ch) .ch .a,.bars.fitb .bar:has(.ch~.ch) .ch .s{font-size:clamp(11px,calc(var(--rh)*.26),20px);letter-spacing:-.04em}
+.bars.fitb .bar:has(.ch~.ch):not(:has(.ch~.ch~.ch)) .ch{min-width:min-content;flex-shrink:1}.bars.fitb .bar:has(.ch~.ch) .ch .r{font-size:clamp(15px,calc(var(--rh)*.45),30px)}.bars.fitb .bar:has(.ch~.ch) .ch .a,.bars.fitb .bar:has(.ch~.ch) .ch .s{font-size:clamp(11px,calc(var(--rh)*.26),20px);letter-spacing:-.04em}
 .bars.fitb .bar.now{background-color:color-mix(in srgb,var(--mc) 24%,transparent)}
 .st-sheet.fitb .bar{min-height:0}.st-sheet{align-content:start;grid-auto-rows:auto}
 .ptab{flex:none;margin:0 10px 6px;min-width:0}.ptab[hidden]{display:none}.ptab .note{margin:6px 2px}
@@ -7094,7 +7094,7 @@ function ptRow(V, r) {
       const I = N.map((x, i) => i).filter(i => N[i].pos >= q - 1e-6 && N[i].pos < q + 1 - 1e-6); if (!I.length) continue;
       I.forEach(i => { if (N[i].d < 3) s += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${ya}" y2="${yz}" class="pq"/>`; });
       if (I.length > 1) { const A = xs[I[0]], Z = xs[I[I.length - 1]], fr = I.map(i => N[i].pos - q), tri = fr.some(z => Math.abs(z - 1 / 3) < .04) , six = !tri && I.some((i, z) => z && fr[z] - fr[z - 1] < .3);
-        s += `<line x1="${A}" x2="${Z}" y1="${yz}" y2="${yz}" class="pq b"/>${six ? `<line x1="${A}" x2="${Z}" y1="${yz - 4}" y2="${yz - 4}" class="pq b"/>` : ''}${tri ? `<text x="${(A + Z) / 2}" y="${ya + 5}" text-anchor="middle" class="p3">3</text>` : ''}`; }
+        s += `<line x1="${A}" x2="${Z}" y1="${yz}" y2="${yz}" class="pq b"/>${six ? `<line x1="${A}" x2="${Z}" y1="${yz - 4}" y2="${yz - 4}" class="pq b"/>` : ''}${tri ? `<text x="${Z + 7}" y="${yz}" text-anchor="middle" class="p3">3</text>` : ''}`; }
       else if (N[I[0]].d < .8) s += `<path d="M${xs[I[0]]} ${yz}l6 -5" class="pq"/>`;
     }
   }
@@ -7170,7 +7170,8 @@ function barsFit() {
   if (!whole) { b.classList.remove('fitb', 'cmpb'); b.style.maxHeight = S.ui.barsH ? S.ui.barsH + 'px' : ''; return; }
   const z = S.ui.fz || 1, sh = $('.sheet'), grid = getComputedStyle($('.app')).display === 'grid', H = (innerHeight || 700) / z;
   const av = (grid || foc) && sh.clientHeight > 80 ? sh.clientHeight - 14 : S.ui.barsH || H * (S.pan === 'tab' ? .3 : .34), h = fitRows(b, av, 22, foc ? 96 : grid ? 72 : 50);
-  b.style.maxHeight = grid || foc ? '' : Math.min(h, Math.max(av, 120)) + 'px';
+  if (grid || foc) { b.style.maxHeight = ''; return; }
+  b.style.maxHeight = 'none'; b.style.maxHeight = Math.min(Math.max(h, b.scrollHeight || 0) + 2, Math.max(av, 120, S.ui.barsH ? 0 : H * .42)) + 'px';
 }
 /* ===== スマホ向け／タブレット向けの切りかえ：同じ画面のまま、並べ方だけを変える ===== */
 function applyDev() {
