@@ -383,13 +383,26 @@ function setTab(t) {
   // はじめて「つくる」を開いたとき、升目が空なら いまのノリを入れておく（空のままだと音が止まるため）
   if (t === 'make' && !Object.values(D.ed.cells).some(c => c.some(Boolean))) ACT.edLoad(true);
   ED.col = -1; save(); renderPane(); renderStage(); $('#pane').scrollTop = 0; }
+// ギター版の「ドラム版で開く」から来たとき：テンポ・ノリ・構成を受け取る（10分以内のものだけ）
+function fromGuitar() {
+  if (new URLSearchParams(location.search).get('from') !== 'guitar') return null;
+  let x = null; try { x = JSON.parse(localStorage.getItem('chordnavi-to-drum') || 'null'); if (x) localStorage.setItem('chordnavi-to-drum', 'null'); } catch (e) {}
+  if (!x || Date.now() - x.t > 6e5) return null;
+  const was = JSON.stringify(D), p = allPats().find(a => a.id === x.pat && a.bpb === x.bpb) || allPats().find(a => a.bpb === x.bpb) || DPAT[0];
+  D.pat = p.id; D.su = p.su; D.sw = p.sw; D.tr.on = false; if (x.bpm >= 30 && x.bpm <= 300) D.bpm = Math.round(x.bpm);
+  const S2 = (x.secs || []).filter(s => s && s.bars > 0).map(s => ({n:String(s.n).slice(0, 12), bars:Math.min(64, s.bars), k:SEC_KIND[s.k] ? s.k : 'play', en:EN[s.en] ? s.en : 'mid', pat:allPats().some(a => a.id === s.pat && a.bpb === p.bpb) ? s.pat : '', kime:[0, 6, 12], kHat:false}));
+  if (S2.length) { D.song.secs = S2; D.song.on = true; }
+  D.tab = 'song'; save(); return {title:x.title, was};
+}
 function init() {
   load();
   if (!allPats().some(p => p.id === D.pat)) D.pat = '8beat';
   const q = new URLSearchParams(location.search).get('tab'); if (q && ['nori', 'sound', 'song', 'prac', 'make'].includes(q)) D.tab = q;
+  const got = fromGuitar();
   document.body.classList.toggle('nohint', !D.hint);
   if (D.tab === 'make' && !Object.values(D.ed.cells).some(c => c.some(Boolean))) { D.tab = 'nori'; setTab('make'); }
   bind(); renderAll(); requestAnimationFrame(frame);
+  if (got) toast(`ギター版の${got.title ? `「${got.title}」` : '曲'}と同じテンポ・構成にしました`, '元に戻す', () => { D = JSON.parse(got.was); if (P.on) stop(); save(); renderAll(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|claudeusercontent/.test(location.hostname)) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
   if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') window.__drum = {D:() => D, P, makeBar, scoreSVG, curPat, start, stop, buildTL};
 }

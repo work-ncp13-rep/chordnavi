@@ -13,3 +13,5 @@
 
 ## 更新するとき
 `index.html` や `sounds/` を変えたら `python3 tools/build_sw.py` を実行（オフライン用の一覧とキャッシュ名を更新）。
+ドラム版のパターン（`drum/src/patterns.js`）を変えたら、`python3 drum/build.py` → `python3 tools/sync_drum.py`（ギター版の伴奏に写す）→ `python3 tools/build_sw.py` の順に実行。
+
