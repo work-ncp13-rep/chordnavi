@@ -4622,7 +4622,7 @@ function degOf(pc, c) {
   return {0:'R', 1:'♭9', 2:'9', 3:'mø o'.includes(k) ? '♭3' : '♯9', 4:'3', 5:c.q.includes('sus') ? '4' : '11', 6:'øo'.includes(k) ? '♭5' : '♯11', 7:'5', 8:k === '+' ? '♯5' : '♭13', 9:k === '7' ? '13' : '6', 10:'♭7', 11:k === 'M' || c.q === 'mMaj7' || c.q === 'mel' ? '7' : '△7'}[iv];
 }
 function spanCtx(seg) {
-  const si = scaleInfo(seg), c = seg.ch, k = Q[c.q].k, nx = segNextReal(seg), vp = new Set((seg.vo || []).map(mod));
+  const si = scaleInfo(seg), c = seg.ch, k = Q[c.q].k, nx = segNextReal(seg), vp = new Set((seg.vo || []).map(x => mod(x)));
   const res = !!nx && mod(nx.ch.root - c.root) === 5;
   return {seg, si, c, k, root:c.root, dom:k === '7', res, toMin:res && 'mø'.includes(Q[nx.ch.q].k), bluesy:!!(P.hl && P.hl.bluesy), sid:si.row.id,
     strict:!!si.strict, free:(!c.sc || c.scAuto !== false) && c.q === '7', long:seg.len >= 2 * bpb(), vo13:vp.has(mod(c.root + 9)), vo9:vp.has(mod(c.root + 2)), pop:S.style === 'pop'};
@@ -5364,7 +5364,7 @@ function gdTabHTML(it, pc) {
 function gdVo(x) {
   const vs = TH.voicings(x.ch.root, x.ch.q, S.style); if (!vs.length) return null;
   if (x.vo && x.vo.length) { const key = [...x.vo].sort((a, b) => a - b).join(); const hit = vs.find(v => [...v.midi].sort((a, b) => a - b).join() === key); if (hit) return hit;
-    const pcs = new Set(x.vo.map(mod)), top = Math.max(...x.vo); let best = vs[0], bs = 1e9; for (const v of vs) { const s = v.midi.filter(m => !pcs.has(mod(m))).length * 3 + Math.abs(Math.max(...v.midi) - top) * .3; if (s < bs) { bs = s; best = v; } } return best; }
+    const pcs = new Set(x.vo.map(x => mod(x))), top = Math.max(...x.vo); let best = vs[0], bs = 1e9; for (const v of vs) { const s = v.midi.filter(m => !pcs.has(mod(m))).length * 3 + Math.abs(Math.max(...v.midi) - top) * .3; if (s < bs) { bs = s; best = v; } } return best; }
   return vs[0];
 }
 function gdDiagrams(pc, cur) {
@@ -7656,6 +7656,7 @@ function homeOpen() {
     <div class="mlbl">やりたいこと</div>
     <div class="hgrid">${Object.entries(MODES).map(([k, x]) => `<button class="hcard" data-hm="${k}" style="--c:${x.c}">${ICON[x.ic]}<span><b>${x.n}</b><small>${x.d}</small></span></button>`).join('')}</div>
     <div class="hrow"><button data-hm="my">${ICON.folder}マイ曲</button><button data-hm="drum">${ICON.layers}ドラム版</button><button data-hm="help">${ICON.help}使い方</button><button data-hm="disp">${ICON.text}文字・色</button></div>
+    ${devSeg()}
     <label class="hchk"><input type="checkbox" id="hmShow"${S.ui.home ? ' checked' : ''}> 起動したときにこの画面を出す</label></div>`;
   h.hidden = false; pillHide();
 }
