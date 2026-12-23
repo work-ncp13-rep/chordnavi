@@ -902,6 +902,8 @@ body[data-pan=tab]:not([data-turn]) .gbar:not(.must),body[data-pan=tab] #tb{disp
 .devs{display:flex;margin:4px 0 8px}.devs button{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}.devs svg{width:18px;height:18px}
 #devBtn{display:none}@media (min-width:600px){#devBtn{display:inline-flex}}
 html:not(.tabm) .app{max-width:560px}
+/* 縦の短いスマホ：譜面とTAB譜を先に見せ、操作と解説は下へ送って読む。再生ボタンは下に残す */
+body.shorty .app{overflow-y:auto;overscroll-behavior:contain}body.shorty .app>*{flex-shrink:0}body.shorty .pan{flex:none;overflow:visible}body.shorty .dock{position:sticky;bottom:0;z-index:6;margin-top:auto}
 @media (orientation:landscape) and (max-height:560px){html:not(.tabm) .app,html.tabm .app{max-width:none}body[data-pan=tab] .app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hd segbar" "sheet ptab" "dock dock"}body[data-pan=tab] .ptab{grid-area:ptab;overflow-y:auto}body[data-pan=tab] #pan,body[data-pan=tab] .gbar{display:none!important}}
 @media (min-width:880px) and (min-height:520px){.app{max-width:1280px;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);grid-template-areas:"hd hd" "sheet pan" "ptab pan" "gb pan" "tb pan" "segb pan" "dock dock"}.ptab{grid-area:ptab}}
 </style>
@@ -7118,7 +7120,7 @@ function ptDraw(id, force) {
   if (key !== V.key || force || !V.bars) { Object.assign(V, {key, w, per, n, R}); V.bars = ptData(V); V.slots = []; V.html = ''; }
   if (!V.bars) { h.innerHTML = '<p class="note">再生すると、ここにアドリブのTAB譜が出ます。</p>'; return; }
   const T = Math.ceil(V.bars.length / per), cb = ptBar(V), cr = Math.floor(cb / per); V.cb = cb;
-  if (V.play !== !!P.ui) { V.play = !!P.ui; V.slots = []; }
+  if (V.play !== !!P.ui) { V.play = !!P.ui; V.slots = []; if (P.ui && id === 'ptab') $('.app').scrollTop = 0; }
   if (V.slots.length !== Math.min(R, T) || V.cr !== cr || force) {
     V.cr = cr; const want = Array.from({length:Math.min(R, T)}, (_, k) => (cr + k) % T);
     if (V.slots.includes(cr) || !V.slots.length || !P.ui) { const keep = P.ui ? V.slots.map(r => want.includes(r) ? r : null) : want.slice(); while (keep.length < want.length) keep.push(null); const rest = want.filter(r => !keep.includes(r)); V.slots = keep.map(r => r != null ? r : rest.shift()); } else V.slots = want;
@@ -7167,6 +7169,7 @@ function ptWhy() {
 function fitRows(b, av, lo, hi) { const rows = Math.max(1, Math.ceil(b.querySelectorAll('.bar').length / 4)), rh = Math.max(lo, Math.min(hi, Math.floor(av / rows) - 3)); b.style.setProperty('--rh', rh + 'px'); b.classList.add('fitb'); b.classList.toggle('cmpb', rh < 42); return rows * (rh + 3) + 2; }
 function barsFit() {
   const b = $('#bars'); if (!b) return; const foc = document.body.classList.contains('focus'), whole = !!S.chart.length && (P.ui || S.mode === 'play') && !DM.cur;
+  document.body.classList.toggle('shorty', whole && S.pan === 'tab' && !foc && getComputedStyle($('.app')).display !== 'grid' && (innerHeight || 700) / (S.ui.fz || 1) < 780);
   if (!whole) { b.classList.remove('fitb', 'cmpb'); b.style.maxHeight = S.ui.barsH ? S.ui.barsH + 'px' : ''; return; }
   const z = S.ui.fz || 1, sh = $('.sheet'), grid = getComputedStyle($('.app')).display === 'grid', H = (innerHeight || 700) / z;
   const av = (grid || foc) && sh.clientHeight > 80 ? sh.clientHeight - 14 : S.ui.barsH || H * (S.pan === 'tab' ? .3 : .34), h = fitRows(b, av, 22, foc ? 96 : grid ? 72 : 50);
