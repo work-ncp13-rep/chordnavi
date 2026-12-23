@@ -879,6 +879,8 @@ body[data-turn=me] .gbar,body[data-turn=me] .dock{background:#0f5c3f;border-colo
 @media (orientation:landscape) and (max-height:560px){.m15bar{grid-area:gb;margin-bottom:46px}}
 @media (min-width:880px) and (min-height:520px){.m15bar{grid-area:gb;margin-bottom:52px}}
 .bar .ch.ghost{flex:1 1 0}#panSeg.six button{font-size:12.5px;letter-spacing:-.06em;padding:0}
+.st-sheet{align-content:start;grid-auto-rows:minmax(92px,auto)}.st-sheet .bar.now{background-color:color-mix(in srgb,var(--mc) 26%,transparent)}.st-sheet .ch.sel:not(.on){background:none;border-color:transparent;box-shadow:none}.st-sheet .ch.sel::after{display:none}
+.stage[data-v=three] .st-main{align-items:flex-start;flex:none;margin:auto 0}.stage[data-v=three] .st-sc,.stage[data-v=three] .st-tech{display:none}.stage[data-v=three] .st-beats{gap:6px}.stage[data-v=three] .st-beats i{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -2569,7 +2571,7 @@ const OMC = {a:null, b:null, on:false, t0:0, tm:0, n:null, k:0};
 const omcKey = () => [nm(OMC.a), nm(OMC.b)].sort().join('|');
 function omcPairs() { const P0c = s => ({...P0(s), dur:4}), out = [], seen = new Set(), add = (a, b) => { const k = [nm(a), nm(b)].sort().join('|'); if (nm(a) === nm(b) || seen.has(k)) return; seen.add(k); out.push([a, b]); };
   for (let i = 0; i + 1 < S.chart.length && out.length < 5; i++) add(S.chart[i], S.chart[i + 1]); [['C', 'G'], ['G', 'D'], ['Am', 'F'], ['C', 'F'], ['Em', 'D']].forEach(([a, b]) => { if (out.length < 9) add(P0c(a), P0c(b)); }); return out; }
-const omcV = c => { const vs = TH.voicings(c.root, c.q, S.style); return (c.v && vs.find(v => v.id === c.v)) || vs.find(v => v.cat === 'open') || vs[0] || null; };
+const omcV = c => { const vs = TH.voicings(c.root, c.q, S.style); return (c.v && vs.find(v => v.id === c.v)) || vs.filter(v => v.cat === 'open').sort((a, b) => b.midi.length - a.midi.length)[0] || vs[0] || null; };
 function renderOmc() {
   const L = omcPairs(); if (!OMC.a) [OMC.a, OMC.b] = L[0].map(c => ({...c}));
   const h = plGet().omc[omcKey()] || [], last = h[h.length - 1], best = h.length ? Math.max(...h.map(x => x[1])) : 0, box = (c, k) => { const v = omcV(c); return `<button class="omcc${OMC.on && OMC.k === k ? ' on' : ''}" data-omp="${k}" aria-label="${esc(nm(c))} を鳴らす"><b class="hand">${chordHTML(c)}</b>${v ? diagram(v) : ''}</button>`; };
@@ -3174,7 +3176,7 @@ function renderVoicingP() {
   const L = vNear(S.vcat ? all.filter(v => v.cat === S.vcat) : all, i), n = L.length; VLIST = L.map(x => x.v); S.vpage = Math.max(0, Math.min(S.vpage, n - 1));
   const x = L[S.vpage], v = x && x.v, pin = i >= 0 && v && S.chart[i].v === v.id, prev = i > 0 ? S.chart[i - 1] : null;
   return `<div class="cap"><b>${esc(nm(ch))}</b><span class="hint">${n ? (x.u ? 'いま伴奏で鳴っている形' : prev ? `${esc(nm(prev))} から近い順に ${S.vpage + 1}番目` : '弾きやすい順') : ''}</span><span class="gap"></span><button class="chipb fol" data-fol aria-pressed="${S.follow}" title="再生中のコードに追従">追従${S.follow ? 'ON' : 'OFF'}</button></div>
-    ${v ? `<div class="vbig" data-vbig><button class="vnav" data-vpg="-1" aria-label="前の形"${S.vpage ? '' : ' disabled'}>‹</button><button class="vfig" data-vp="${S.vpage}" aria-label="鳴らす">${diagram(v)}<small>${VCATS[v.cat]}・${v.pos > 1 ? v.pos + 'フレットから' : '1フレットから'}　${ICON.play}タップで鳴らす</small></button><button class="vnav" data-vpg="1" aria-label="次の形"${S.vpage < n - 1 ? '' : ' disabled'}>›</button></div><div class="vcnt">${S.vpage + 1} / ${n}</div>
+    ${v ? `<div class="vbig" data-vbig><button class="vnav" data-vpg="-1" aria-label="前の形"${S.vpage ? '' : ' disabled'}>‹</button><button class="vfig" data-vp="${S.vpage}" aria-label="鳴らす">${diagram(v)}<small>${VCATS[v.cat]}・${v.pos > 1 ? v.pos + 'フレットから' : 'ネックの先のほう'}　${ICON.play}タップで鳴らす</small></button><button class="vnav" data-vpg="1" aria-label="次の形"${S.vpage < n - 1 ? '' : ' disabled'}>›</button></div><div class="vcnt">${S.vpage + 1} / ${n}</div>
       ${i >= 0 ? `<button class="btn wide ${pin ? 'ghost' : 'red'}" data-vu="${S.vpage}">${pin ? '固定を外す（自動に戻す）' : '伴奏でこの形を使う'}</button>` : ''}` : '<p class="note">押さえ方が見つかりませんでした。</p>'}
     <div class="chips vcs"><button data-vc="" aria-pressed="${!S.vcat}">すべて</button>${cats.map(c => `<button data-vc="${c}" aria-pressed="${S.vcat === c}">${VCATS[c]}</button>`).join('')}</div>
     <div class="tg"><span>伴奏の押さえ方を自動でつなげる<small class="sub">曲全体で、指の動きが少ない形を選びます</small></span><button class="sw" data-vln aria-pressed="${!!(S.live.on && S.live.vl)}"></button></div>`;
@@ -3211,7 +3213,7 @@ function updateStage() {
   const n = S.chart.length, ci = P.ui && P.curI >= 0 ? P.curI : S.sel;
   const now = S.chart[ci], nx = n ? S.chart[ci + 1] || (S.loop && n > 1 ? S.chart[0] : null) : null;
   const total = Math.ceil(S.chart.reduce((a, c) => a + c.dur, 0) / bpb());
-  $('#stInfo').textContent = `Key ${TH.keyName(S.key)} ・ ${R().n} ・ ♩=${S.bpm}`;
+  $('#stInfo').textContent = `キー ${TH.keyName(S.key)} ・ ${R().n} ・ ♩=${S.bpm}`;
   $('#stBar').textContent = P.ui && P.nowAbs != null ? `${Math.floor(P.nowAbs / bpb()) + 1} / ${total} 小節` : `${n ? ci + 1 : 0} / ${n} コード`;
   $('#stNow').innerHTML = now ? chordHTML(now) : '—';
   $('#stSc').textContent = now && now.sc ? `${TH.spell(now.scr ?? now.root, S.key, (now.scr ?? now.root) === now.root ? now.pref : null)} ${SCJ[now.sc]}・${TH.roman(now, S.key)}` : '';
