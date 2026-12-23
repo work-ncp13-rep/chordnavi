@@ -887,7 +887,7 @@ html.huge .visb small,html.huge .visb b{display:none}
   <div class="chips" id="melInst" style="margin-top:6px"></div>
   <p class="note" id="melInfo"></p>
   <div class="lbl">音源</div>
-  <div class="tg">リアル音源（ギター・ベース・ビブラフォン）<button class="sw" id="realSw" aria-label="リアル音源を使う"></button></div>
+  <div class="tg">録音した楽器の音を使う（ギター・ピアノ・ベース・ドラム）<button class="sw" id="realSw" aria-label="リアル音源を使う"></button></div>
   <p class="note" id="sndStat"></p>
   <div class="tg"><span>反応の速さを優先<small class="sub">ONにするとタップへの反応は速くなりますが、音が途切れやすくなります。ふだんはOFF（音切れ防止）のままがおすすめです。</small></span><button class="sw" id="latSw" aria-label="反応の速さを優先"></button></div>
   <div class="lbl">音量</div>
@@ -898,7 +898,7 @@ html.huge .visb small,html.huge .visb b{display:none}
     <label for="vm">メロディ</label><input type="range" id="vm" min="0" max="1" step=".01">
     <label for="vs">アドリブ</label><input type="range" id="vs" min="0" max="1" step=".01">
   </div>
-  <p class="note">iPhoneで音が出ないときは、本体のマナーモード（消音スイッチ）を解除してください。ギター・ベース・ビブラフォンの音源: FluidR3_GM SoundFont（Frank Wen、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>）。<a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>（gleitz）の書き出しから一部の音を抜き出して使っています。ドラムは合成音です。録音の書き出し: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>・<a href="https://github.com/Vanilagy/webm-muxer">webm-muxer</a>（MIT）、<a href="https://github.com/zhuker/lamejs">lamejs</a>（LGPL-3.0）。</p>
+  <p class="note">iPhoneで音が出ないときは、本体のマナーモード（消音スイッチ）を解除してください。ギター・ベース・ビブラフォンの音源: FluidR3_GM SoundFont（Frank Wen、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>）。<a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>（gleitz）の書き出しから一部の音を抜き出して使っています。ピアノの音源: Salamander Grand Piano V3（Alexander Holm、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>、短く切ってモノラルにしています）。ドラムの音源: FatBoy soundfont（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。ブラシは合成音）。録音の書き出し: <a href="https://github.com/Vanilagy/mp4-muxer">mp4-muxer</a>・<a href="https://github.com/Vanilagy/webm-muxer">webm-muxer</a>（MIT）、<a href="https://github.com/zhuker/lamejs">lamejs</a>（LGPL-3.0）。</p>
 </section>
 <section class="bs tall" id="bsLib" aria-label="曲集">
   <div class="libtop">
@@ -2120,7 +2120,7 @@ const BASS = {
   city:[[0,'R',.5,.95],[.75,'8',.25,.7],[1.5,'R',.5,.8],[2,'R',.5,.9],[2.75,'5',.25,.7],[3,'8',.25,.7],[3.5,'R',.5,.8]],
 };
 const TONE = {crunch:{br:.62, lp:3600, slp:5200, g:'gtr-clean', b:'bass-el', drive:.6}, lead:{br:.7, lp:4200, slp:6200, g:'gtr-clean', b:'bass-el', drive:1},
-  epiano:{br:.5, lp:7000, slp:7000, syn:'epiano', b:'bass-el'}, organ:{br:.5, lp:6500, slp:6500, syn:'organ', b:'bass-el'}, pad:{br:.5, lp:5200, slp:5200, syn:'pad', b:'bass-el'},
+  epiano:{br:.5, lp:7000, slp:7000, syn:'epiano', b:'bass-el'}, piano:{br:.62, lp:7000, slp:15000, g:'piano', b:'bass-ac'}, organ:{br:.5, lp:6500, slp:6500, syn:'organ', b:'bass-el'}, pad:{br:.5, lp:5200, slp:5200, syn:'pad', b:'bass-el'},
   jazz:{br:.3, lp:2300, slp:5600, g:'gtr-jazz', b:'bass-ac'}, nylon:{br:.42, lp:3400, slp:9000, g:'gtr-nylon', b:'bass-ac'},
   steel:{br:.78, lp:7500, slp:12000, g:'gtr-steel', b:'bass-el'}, clean:{br:.55, lp:4600, slp:9000, g:'gtr-clean', b:'bass-el'}};
 
@@ -2133,7 +2133,7 @@ const S = {chart:sample(), key:{t:0, minor:false}, style:'jazz', rid:'swing', bp
   loop:true, cin:false, sample:true, sel:4, pan:'cand', page:0, vpage:0, follow:true, showSc:true, real:true, fbNames:false, scView:null,
   mel:null, melTitle:'', title:'', melOn:true, melInst:'vibes', melVol:.85,
   inp:{root:0, q:'maj7'}, solo:{mode:'scale', tone:'guitar', dens:1, vol:.8, lv:'easy', strict:true}, cmp:'easy', sb:{q:'', feel:'all', key:'all', sort:'cx'}, undo:[], cur:[],
-  mode:'make', pans:{}, inst:'auto', groove:{sw:null, lb:0, hu:0}, mix:{}, ui:{fz:1, theme:'dark', perf:'auto', home:true, swipe:true, vis:null, barsH:null}, songId:null, mood:{b:0, c:0}, secFx:true};
+  mode:'make', pans:{}, inst:'auto', groove:{sw:null, lb:0, hu:.35, v:2}, live:{on:true, bass:true, comp:true, dyn:true, vl:true, fill:4, end:true, intro:false}, mix:{}, ui:{fz:1, theme:'dark', perf:'auto', home:true, swipe:true, vis:null, barsH:null}, songId:null, mood:{b:0, c:0}, secFx:true};
 const STORE = 'chordnavi-v1';
 try {
   const d = JSON.parse(localStorage.getItem(STORE) || 'null');
@@ -2142,7 +2142,7 @@ try {
       root:mod(c.root), q:c.q, bass:Number.isInteger(c.bass) ? mod(c.bass) : null, pref:c.pref === 'b' || c.pref === '#' ? c.pref : null,
       dur:Math.min(128, +c.dur), v:typeof c.v === 'string' ? c.v : null, sc:typeof c.sc === 'string' && TH.SC[c.sc] ? c.sc : undefined,
       scr:Number.isInteger(c.scr) ? mod(c.scr) : undefined, scAuto:c.scAuto === false ? false : (c.scAuto === true ? true : !c.sc),
-      ...(typeof c.sec === 'string' && c.sec ? {sec:c.sec.slice(0, 20)} : {}), ...(['low', 'mid', 'high'].includes(c.en) ? {en:c.en} : {}), ...(c.lk && Number.isInteger(c.lk.t) ? {lk:{t:mod(c.lk.t), minor:!!c.lk.minor}} : {})}));
+      ...(typeof c.sec === 'string' && c.sec ? {sec:c.sec.slice(0, 20)} : {}), ...(['low', 'mid', 'high'].includes(c.en) ? {en:c.en} : {}), ...(RHY.some(r => r.id === c.rid) ? {rid:c.rid} : {}), ...(c.lk && Number.isInteger(c.lk.t) ? {lk:{t:mod(c.lk.t), minor:!!c.lk.minor}} : {})}));
     if (d.key && Number.isInteger(d.key.t)) S.key = {t:mod(d.key.t), minor:!!d.key.minor};
     if (d.style === 'pop' || d.style === 'jazz') S.style = d.style;
     if (RHY.some(r => r.id === d.rid)) S.rid = d.rid;
@@ -2153,7 +2153,8 @@ try {
     if (['make', 'play', 'rec', 'learn'].includes(d.mode)) S.mode = d.mode;
     if (d.pans && typeof d.pans === 'object') for (const k in d.pans) if (typeof d.pans[k] === 'string') S.pans[k] = d.pans[k];
     if (typeof d.inst === 'string') S.inst = d.inst;
-    if (d.groove && typeof d.groove === 'object') { const g = d.groove; S.groove = {sw:typeof g.sw === 'number' ? Math.max(-1, Math.min(1, g.sw)) : null, lb:Math.max(0, Math.min(40, +g.lb || 0)), hu:Math.max(0, Math.min(1, +g.hu || 0))}; }
+    if (d.groove && typeof d.groove === 'object') { const g = d.groove; S.groove = {sw:typeof g.sw === 'number' ? Math.max(-1, Math.min(1, g.sw)) : null, lb:Math.max(0, Math.min(40, +g.lb || 0)), hu:g.v === 2 || g.hu ? Math.max(0, Math.min(1, +g.hu || 0)) : .35, v:2}; }
+    if (d.live && typeof d.live === 'object') { for (const k of ['on', 'bass', 'comp', 'dyn', 'vl', 'end', 'intro']) if (typeof d.live[k] === 'boolean') S.live[k] = d.live[k]; if ([0, 4, 8].includes(d.live.fill)) S.live.fill = d.live.fill; }
     if (d.mix && typeof d.mix === 'object') for (const k of ['g', 'b', 'd', 's', 'm']) if (d.mix[k]) S.mix[k] = {m:!!d.mix[k].m, s:!!d.mix[k].s};
     if (d.ui && typeof d.ui === 'object') { const u = d.ui; if ([.9, 1, 1.15, 1.3].includes(u.fz)) S.ui.fz = u.fz; if (['dark', 'light', 'soft'].includes(u.theme)) S.ui.theme = u.theme; if (u.vis && typeof u.vis === 'object') S.ui.vis = u.vis; if (typeof u.barsH === 'number') S.ui.barsH = u.barsH; if (['auto', 'light', 'full'].includes(u.perf)) S.ui.perf = u.perf; S.ui.home = u.home !== false; S.ui.swipe = u.swipe !== false; S.ui.tut = !!u.tut; }
     if (typeof d.songId === 'string') S.songId = d.songId;
@@ -2173,7 +2174,7 @@ try {
 const DM = {cur:null, saved:null};   // お手本の再生中だけ使う一時設定
 const save = () => { if (DM.cur) return; try { localStorage.setItem(STORE, JSON.stringify({chart:S.chart, cmp:S.cmp, key:S.key, style:S.style, rid:S.rid, bpm:S.bpm, vol:S.vol, loop:S.loop, cin:S.cin, sample:S.sample,
   showSc:S.showSc, real:S.real, lowLat:!!S.lowLat, follow:S.follow, pan:S.pan, sel:S.sel, solo:S.solo, mel:S.mel, melTitle:S.melTitle, title:S.title, melOn:S.melOn, melInst:S.melInst, melVol:S.melVol, sb:{feel:S.sb.feel, key:S.sb.key, sort:S.sb.sort},
-  mode:S.mode, pans:S.pans, inst:S.inst, groove:S.groove, mix:S.mix, ui:S.ui, songId:S.songId, mood:S.mood, secFx:S.secFx})); if (S.songId) mySync(); } catch (e) {} };
+  mode:S.mode, pans:S.pans, inst:S.inst, groove:S.groove, live:S.live, mix:S.mix, ui:S.ui, songId:S.songId, mood:S.mood, secFx:S.secFx})); if (S.songId) mySync(); } catch (e) {} };
 const R = () => RHY.find(r => r.id === (DM.cur && DM.cur.rid || S.rid)) || RHY[0];
 const bpb = () => R().bpb;
 const nm = (c, key = c && c.lk || S.key) => TH.name(c, key);
@@ -2641,7 +2642,7 @@ function applyTone() {
   A.br = t.br; A.gi = t.g || 'gtr-clean'; A.bi = t.b; A.syn = t.syn || null; A.drive = t.drive || 0;
   A.drv.curve = A.drive ? driveCurve(A.drive) : null;
   if (A.syn) synPrep(A.syn);
-  if (S.real) { loadInst(t.g); loadInst(t.b); loadInst(leadInst()); if (S.solo.tone === 'vibes') loadInst('vibes'); if (S.mel && S.melOn) loadInst(MELI[S.melInst] || 'vibes'); }
+  if (S.real) { loadKit(); if (t.g) loadInst(t.g); loadInst(t.b); loadInst(leadInst()); if (S.solo.tone === 'vibes') loadInst('vibes'); if (S.mel && S.melOn) loadInst(MELI[S.melInst] || 'vibes'); }
   A.tone.frequency.setTargetAtTime(S.real && smpReady(t.g) ? t.slp : t.lp, A.ctx.currentTime, .02);
 }
 /* ---------- sampled instruments: FluidR3_GM (Frank Wen, CC BY 3.0) via gleitz/midi-js-soundfonts ---------- */
@@ -2743,7 +2744,7 @@ function pluck(m, t, dur, vel) {
   s.start(t); s.stop(Math.min(end + .12, t + life));
 }
 function strum(notes, t, dur, vel, sp) {
-  if (A.syn) sp = Math.min(sp, .004);
+  if (A.syn) sp = Math.min(sp, .004); else if (A.gi === 'piano') sp = Math.min(sp, .007);
   if (lightMode() && notes.length > 4) notes = notes.slice(-4);
   t += (Math.random() - .5) * .008;
   const s2 = sp * (.85 + Math.random() * .3);
@@ -2788,7 +2789,7 @@ function metal(t, dur, vel, bpF, hpF) {
 }
 // ドラムは最初に一度だけ音を作っておき、演奏中は録音済みの音を鳴らすだけにする（スマホの処理を大幅に軽く）
 const DRB = {b:{}, ready:false, busy:false};
-const DRLEN = {kick:.45, snare:.3, hat:.1, pedal:.12, ride:.95, rim:.08, brush:.36, crash:1.5};
+const DRLEN = {kick:.45, snare:.3, hat:.1, pedal:.12, ride:.95, rim:.08, brush:.36, crash:1.5, hatO:.5, tomH:.4, tomM:.46, tomF:.55};
 async function prepDrums() {
   if (DRB.busy || DRB.ready || !A.ctx || !window.OfflineAudioContext) return;
   DRB.busy = true; const sr = A.ctx.sampleRate, built = {};
@@ -2809,6 +2810,7 @@ async function prepDrums() {
 function drum(k, t, v = 1) {
   if (MC.on) { MC.ev.push({tr:'d', k, t, v}); return; }
   if (k !== 'click') { t += (Math.random() - .5) * .005; v *= .9 + Math.random() * .2; }
+  if (S.real && KIT.ready && KIT.b[k]) { kitNote(k, t, v); return; }
   const vs = DRB.ready && DRB.b[k];
   if (vs) { const s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = vs[Math.floor(Math.random() * vs.length)]; g.gain.value = v; s.connect(g); g.connect(A.gD); s.start(Math.max(t, 0)); return; }
   drumSyn(k, t, v);
@@ -2823,10 +2825,42 @@ function drumSyn(k, t, v) {
     case 'rim': tn(t, 'square', 1760, 1700, .028, v * .13); tn(t, 'triangle', 820, 780, .05, v * .3); nz(t, .02, 'bandpass', 2600, 1, v * .25); break;
     case 'brush': nz(t, .32, 'bandpass', 3800, .45, v * .19, .05); nz(t, .18, 'highpass', 6500, .5, v * .06, .03); break;
     case 'crash': metal(t, 1.4, v * .07, 7200, 5200); nz(t, 1.3, 'highpass', 5600, .5, v * .16); nz(t, .25, 'bandpass', 3500, .8, v * .08); break;
+    case 'hatO': metal(t, .45, v * .1, 9000, 6500); nz(t, .4, 'highpass', 8000, .6, v * .1); break;
+    case 'tomH': case 'tomM': case 'tomF': { const f = {tomH:230, tomM:168, tomF:112}[k]; tn(t, 'sine', f * 1.7, f, DRLEN[k] * .85, v * .7); nz(t, .05, 'bandpass', f * 6, 1, v * .18); break; }
     case 'click': tn(t, 'sine', v > .9 ? 1900 : 1300, v > .9 ? 1900 : 1300, .05, .5); break;
   }
 }
 
+
+/* 録音のドラム（ドラム版と同じ音：FatBoy soundfont, CC BY-SA 3.0）。弱い音ほどこもらせて、強さの差を音色にも出す */
+const KIT = {state:'', ready:false, b:{}, off:{}, hp:{}};
+const KGAIN = {kick:1, snare:1.4, rim:1.3, hat:2.6, pedal:2, hatO:2.6, tomH:1.2, tomM:1.2, tomF:1.25, crash:1.6, ride:1.25};
+const KPAN = {hat:-.32, hatO:-.32, pedal:-.25, crash:-.4, ride:.38, tomH:-.12, tomM:.08, tomF:.3};
+async function loadKit() {
+  if (KIT.state || !A.ctx) return; KIT.state = 'loading';
+  try {
+    const j = await (await fetch('drum/sounds/drums.json')).json();
+    await Promise.all(Object.keys(KGAIN).filter(k => j.smp[k]).map(async k => {
+      const buf = await decodeB64(j.smp[k]), d = buf.getChannelData(0), sr = buf.sampleRate; let pk = 0, on = 0;
+      for (let i = 0; i < Math.min(d.length, 8000); i++) pk = Math.max(pk, Math.abs(d[i]));
+      for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > pk * .04) { on = i; break; }
+      let h = on; for (; h < Math.min(d.length, on + sr * .06); h++) if (Math.abs(d[h]) >= pk * .5) break;
+      KIT.b[k] = buf; KIT.off[k] = Math.max(0, on / sr - .0005); KIT.hp[k] = (h - on) / sr;
+    }));
+    KIT.ready = true; KIT.state = 'ready';
+  } catch (e) { KIT.state = 'fail'; }
+}
+function kitNote(k, t, v) {
+  const ctx = A.ctx, s = ctx.createBufferSource(), g = ctx.createGain(), vv = Math.min(1.25, Math.max(.02, v)); s.buffer = KIT.b[k];
+  g.gain.setValueAtTime(Math.pow(vv, 1.2) * KGAIN[k], t); let nd = s;
+  if (/kick|snare|rim|tom/.test(k)) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600 + 17000 * Math.pow(Math.min(1, vv), 2); f.Q.value = .5; s.connect(f); nd = f; }
+  nd.connect(g); let out = g;
+  if (ctx.createStereoPanner && KPAN[k]) { const p = ctx.createStereoPanner(); p.pan.value = KPAN[k]; g.connect(p); out = p; }
+  out.connect(A.gD);
+  if ((k === 'hat' || k === 'pedal') && A.openHat && A.openHat.t < t) { A.openHat.g.gain.setTargetAtTime(0, t, .012); A.openHat = null; }
+  if (k === 'hatO') A.openHat = {g, t};
+  s.start(Math.max(ctx.currentTime, t - KIT.hp[k]), KIT.off[k]);
+}
 
 /* ---------- auto solo (adlib) ---------- */
 const SO = {last:64, dir:1, goal:70, left:0, rest:0, motif:null, first:false, reuse:false, hand:5};
@@ -3067,12 +3101,32 @@ function pickVoicing(c, prevC) {
   const p = TH.pcs(c), mid = p.map(pc => 52 + mod(pc - 4));
   return {fr:[-1,-1,-1,-1,-1,-1], midi:mid, id:''};
 }
-function timeline() {
+// 押さえ方を進行全体で選ぶ：前後のコードで音の動きがいちばん少ない組み合わせを、最後まで見通して決める（ピンで固定した形はそのまま）
+function linkVoicings(chart) {
+  if (!live('vl') || chart.length < 2) return null;
+  const r = R(), jz = S.style === 'jazz' && ['comp', 'ballad', 'waltz', 'bossa'].includes(r.id) && live('comp');
+  const pref = jz ? ['rootless', ...r.prefer.filter(x => x !== 'rootless')] : r.prefer;
+  const cand = chart.map(c => {
+    const vs = TH.voicings(c.root, c.q, S.style);
+    if (c.v) { const v = vs.find(x => x.id === c.v) || fromId(c.v); if (v) return [{v, c:0}]; }
+    const pool = vs.filter(x => pref.includes(x.cat)), use = pool.length ? pool : vs;
+    return use.length ? use.map(v => ({v, c:pref.indexOf(v.cat) * (jz ? 1.6 : 3) - v.sc * .15 + Math.abs(center(v) - (pref[0] === 'open' ? 2 : 6)) * .6})) : [{v:pickVoicing(c, null), c:0}];
+  });
+  cand.forEach(L => L.forEach(x => { x.m = x.v.midi.slice().sort((a, b) => a - b); }));
+  const move = (a, b) => { let s = 0; for (const m of b.m) { let d = 99; for (const q of a.m) d = Math.min(d, Math.abs(q - m)); s += d; } return s / b.m.length * 2.4 + Math.abs(a.m[a.m.length - 1] - b.m[b.m.length - 1]) * .8 + Math.abs(center(a.v) - center(b.v)) * .7; };
+  let prev = cand[0].map(x => ({s:x.c, p:[x.v]}));
+  for (let i = 1; i < cand.length; i++) prev = cand[i].map(x => { let best = null; prev.forEach((q, k) => { const s = q.s + move(cand[i - 1][k], x) + x.c; if (!best || s < best.s) best = {s, q}; }); return {s:best.s, prev:best.q, v:x.v}; });
+  let q = prev.reduce((a, b) => b.s < a.s ? b : a); const out = [];
+  while (q && q.v) { out.unshift(q.v); q = q.prev; }
+  if (q && q.p) out.unshift(q.p[0]);
+  return out.length === chart.length ? out : null;
+}
+function timeline(own) {
   const n = bpb();
   let pos = 0, prevC = null;
-  const chart = DM.cur ? DM.cur.chart : S.chart;
+  const chart = own || (DM.cur ? DM.cur.chart : S.chart), LK = linkVoicings(chart);
   const segs = chart.map((c, i) => {
-    const v = pickVoicing(c, prevC); prevC = v.fr.some(f => f > 0) ? center(v) : prevC;
+    const v = LK ? LK[i] : pickVoicing(c, prevC); prevC = v.fr.some(f => f > 0) ? center(v) : prevC;
     const s = {i, ch:c, start:pos, len:c.dur, vo:v.midi.slice().sort((a, b) => a - b)};
     pos += c.dur; return s;
   });
@@ -3098,8 +3152,10 @@ function compile(r) {
 }
 function arpSeq(vo) { const up = vo.slice(1); return [vo[0], ...up, ...up.slice(1, -1).reverse()]; }
 function gtr(e, seg, beat, t) {
-  const vo = seg.vo; if (!vo || !vo.length) return;
-  const spb = 60 / S.bpm, rem = seg.start + seg.len - beat;
+  let vo = seg.vo;
+  if (e.ant) { const nx = segNextReal(seg); if (nx && nx.vo && nx.vo.length) vo = nx.vo; }
+  if (!vo || !vo.length) return;
+  const spb = 60 / S.bpm, rem = e.ant ? 9 : seg.start + seg.len - beat;
   const dur = Math.min(e.len, rem > 0 ? rem : e.len) * spb, v = e.v;
   switch (e.a) {
     case 'D': strum(vo, t, dur, v, .011); break;
@@ -3132,23 +3188,63 @@ function walk(seg, beat, rem, nroot, apRoot) {
   if (!cs.length) { P.dir *= -1; cs = find(7); }
   return cs.length ? cs[Math.random() < .65 ? 0 : Math.min(1, cs.length - 1)] : near(root, P.last);
 }
+// ベースの居場所：前の音に近く、ただし高くなりすぎない所を選ぶ
+function nearB(pc, ref) { let b = 40, bs = 1e9; for (let m = 28; m <= 50; m++) if (mod(m) === mod(pc)) { const s = Math.abs(m - ref) + Math.max(0, m - 43) * .9; if (s < bs) { bs = s; b = m; } } return b; }
+// 歩くベース：1小節（またはコードが変わるまで）の線を先に組み立てる。頭はルート（同じコードが続くときは3度・5度）、最後は次のルートへ半音・全音・5度で近づく
+function walkLine(seg, beat, rem, nroot, apRoot) {
+  const b0 = Math.round(beat), W = P.wl = P.wl || {at:-1, seg:null, l:[]};
+  if (W.seg === seg.start + '|' + seg.ch.root && b0 >= W.at && b0 < W.at + W.l.length && W.ln === (P.loopN || 0)) return W.l[b0 - W.at];
+  const n = bpb(), c = seg.ch, root = c.bass ?? c.root, K = Math.max(1, Math.round(Math.min(rem, n - b0 % n))), last = rem <= K + .01, first = beat - seg.start < .01;
+  const f = Q[c.q].f, th = f.find(x => x === 3 || x === 4 || x === 5) ?? 4, fi = fifthOf(c), ct = new Set(f.filter(x => x < 12).map(x => mod(root + x))), sc = scaleInfo(seg).sc;
+  const lo = 28, hi = 50, L = P.last, wob = () => Math.random() * 2.2;
+  const starts = first ? [nearB(root, L)] : [nearB(root + th, L), nearB(root + fi, L), nearB(root, L)].filter(x => x !== L);
+  const s0 = starts[first ? 0 : Math.random() < .45 ? 0 : Math.min(starts.length - 1, Math.random() < .7 ? 1 : 2)] ?? nearB(root, L);
+  const tg = last ? nearB(nroot, s0) : nearB(root + (Math.random() < .5 ? th : fi), s0);
+  let ends = [tg - 1, tg + 1, tg - 2, tg + 2, tg + 7, tg - 5].filter(x => x >= lo && x <= hi);
+  const eCost = x => ({1:0, 2:sc.has(mod(x)) ? .8 : 5, 5:2, 7:2}[Math.abs(x - tg)] ?? 3);
+  if (last && apRoot != null) ends = [near(apRoot, s0, lo, hi)];
+  let best = null;
+  const step = (line, cost) => {
+    if (best && cost > best.c) return;
+    if (line.length === K) { if (!best || cost < best.c) best = {l:line, c:cost}; return; }
+    const p = line[line.length - 1], fin = line.length === K - 1;
+    const opts = fin ? ends : Array.from({length:15}, (_, k) => p - 7 + k).filter(x => x >= lo && x <= hi && (sc.has(mod(x)) || ct.has(mod(x))));
+    for (const x of opts) {
+      const d = Math.abs(x - p); let q = d === 0 ? 9 : d <= 2 ? .6 : d <= 5 ? 1 : d <= 7 ? 1.8 : 3 + (d - 7) * 1.5;
+      if (!fin && !ct.has(mod(x))) q += line.length % 2 === 0 ? 2.6 : .5;
+      if (line.length > 1 && x === line[line.length - 2]) q += 2.4;
+      q += Math.max(0, x - 45) * .8;
+      if (fin) q += eCost(x) + Math.abs(x - tg) * .05;
+      step([...line, x], cost + q + wob());
+    }
+  };
+  step([s0], 0);
+  Object.assign(W, {at:b0, seg:seg.start + '|' + seg.ch.root, l:best ? best.l : [s0], ln:P.loopN || 0});
+  return W.l[0];
+}
 function bass(e, seg, beat, t) {
   const spb = 60 / S.bpm, c = seg.ch, root = c.bass ?? c.root, rem = seg.start + seg.len - beat;
   const nx0 = segNext(seg), nx = segNextReal(seg), nroot = nx ? (nx.ch.bass ?? nx.ch.root) : root, apRoot = nx0 && nx0.ap === 'chrom' ? nx0.ch.root : null;
   let m, keep = false;
   switch (e.a) {
-    case 'R': m = near(root, P.last); break;
+    case 'R': m = live('bass') ? nearB(root, P.last) : near(root, P.last); break;
     case '5': m = near(root + fifthOf(c), P.last); break;
     case '3': m = near(root + (Q[c.q].f.includes(3) && !Q[c.q].f.includes(4) ? 3 : 4), P.last); break;
     case '6': m = near(root + 9, P.last); break;
     case 'b7': m = near(root + (Q[c.q].f.includes(11) ? 11 : 10), P.last); break;
     case '8': m = near(root, P.last); if (m + 12 <= 55) m += 12; keep = true; break;
     case 'F': if (rem <= 2.01 && nx && nx !== seg) { const tg = near(nroot, P.last); m = Math.abs(tg - 1 - P.last) < Math.abs(tg + 1 - P.last) ? tg - 1 : tg + 1; } else m = near(root + fifthOf(c), P.last); break;
-    default: m = walk(seg, beat, rem, nroot, apRoot);
+    case 'A': { // 次のコードのルートへ、半音か全音で近づく
+      const tg = nearB(nroot, P.last), sc = scaleInfo(seg).sc, up = P.last > tg ? 1 : -1;
+      const o = [tg + up, tg + 2 * up, tg - up].filter(x => x >= 28 && x <= 53 && Math.abs(x - P.last) <= 9);
+      m = o.find(x => sc.has(mod(x))) ?? o[0] ?? near(root, P.last); break; }
+    case 'N': m = nearB(nroot, P.last); break;
+    case 'G': m = P.last; keep = true; break;
+    default: m = live('bass') ? walkLine(seg, beat, rem, nroot, apRoot) : walk(seg, beat, rem, nroot, apRoot);
   }
   if (m == null) return;
   if (!keep) P.last = m;
-  bassNote(m, t, Math.min(e.len, rem > 0 ? rem : e.len) * spb * .92, e.v);
+  bassNote(m, t, (e.a === 'N' ? e.len : Math.min(e.len, rem > 0 ? rem : e.len)) * spb * .92, e.v);
 }
 // カウント：ドラム音量に関係なく、はっきり聞こえる木魚系のクリック（1拍目は高く強く）
 function countClick(t, acc) {
@@ -3163,39 +3259,46 @@ function doCount(k, t) {
   if (k % TPB === 0) { const b = ((k / TPB) % n + n) % n; countClick(t, b === 0); P.vis.push({time:t, beat:b, i:-1}); }
 }
 function doTick(tick, t) {
-  const r = R(), n = r.bpb;
-  t += grooveShift(tick, r);
+  const r0 = R(), n = r0.bpb, beat = tick / TPB, seg = segAt(beat), r = rhyOf(seg);
+  const ts = t + grooveShift(tick, r, 's'), chg = Math.abs(seg.start * TPB - tick) < .5;
   if (P.fx && P.fx.size) secFX(tick, t);
-  const beat = tick / TPB, seg = segAt(beat), chg = Math.abs(seg.start * TPB - tick) < .5;
   if (tick % TPB === 0) P.vis.push({time:t, beat:Math.round(beat) % n, i:seg.i, abs:Math.round(beat), ln:P.loopN || 0});
   if (tick % (n * TPB) === 0) soloBar(tick);
   const mm = S.melOn && P.melMap ? P.melMap.get(tick) : null;
-  if (mm) { const spt = 60 / S.bpm / TPB; for (const n of mm) { melNote(n.m, t, n.dT * spt * .95, n.v); P.vis.push({time:t, note:n.m, dur:n.dT * spt}); } }
+  if (mm) { const spt = 60 / S.bpm / TPB; for (const n of mm) { melNote(n.m, ts, n.dT * spt * .95, n.v); P.vis.push({time:ts, note:n.m, dur:n.dT * spt}); } }
   const sn = P.solo.get(tick);
   if (sn && soloOn()) {
-    const spt = 60 / S.bpm / TPB, pro = !!sn.ex;
-    lead(sn.m, t + (pro ? .006 : 0), sn.dT * spt * (sn.ex && sn.ex.gh ? .6 : .94) + (sn.end ? .25 : 0), sn.v, sn.ex);
-    P.vis.push({time:t, note:sn.m, dur:sn.dT * spt});
-    if (sn.tech) P.vis.push({time:t, tech:sn.tech});
+    const spt = 60 / S.bpm / TPB, pro = !!sn.ex, tri = tick % TPB === 8 && P.solo.has(tick - 4) ? t : ts;
+    lead(sn.m, tri + (pro ? .006 : 0), sn.dT * spt * (sn.ex && sn.ex.gh ? .6 : .94) + (sn.end ? .25 : 0), sn.v, sn.ex);
+    P.vis.push({time:tri, note:sn.m, dur:sn.dT * spt, solo:1, ti:seg.i, nx:sn.nx});
+    if (sn.tech) P.vis.push({time:tri, tech:sn.tech});
     adlRec(tick, sn);
   }
-  const evs = P.map.get(tick % (r.bars * n * TPB)) || [];
+  band(tick, t, seg, r, chg);
+}
+// 伴奏（ギター・ベース・ドラム）の1刻みぶん
+function band(tick, t, seg, r, chg) {
+  const n = r.bpb, beat = tick / TPB, span = n * TPB, lv = live();
+  if (lv && (tick % span === 0 || !P.bev || P.bev.r !== r.id)) P.bev = liveBar(r, tick - tick % span);
+  const evs = (lv ? P.bev.m.get(tick % span) : mapOf(r).get(tick % (r.bars * span))) || [];
+  const at = {g:t + grooveShift(tick, r, 'g'), b:t + grooveShift(tick, r, 'b'), d:t + grooveShift(tick, r, 'd')};
   let g = false, b = false;
   const skipG = P.noG === tick;
   if (chg && seg.tech && seg.lab) P.vis.push({time:t, tech:{kind:'cmp', id:seg.tech, txt:seg.lab}});
+  const en = secEnergy(seg), thin = en < .8 && tick % TPB;
   for (const e of evs) {
-    const en = secEnergy(seg), hu = hum();
-    if (e.p === 'g') { if (skipG || (seg.ap && !chg)) continue; if (en < .8 && tick % TPB) continue; g = true; gtr({...e, v:e.v * en * hu.v}, seg, beat, t + hu.t); }
-    else if (e.p === 'b') { b = true; bass({...e, v:e.v * Math.min(1.1, .4 + en * .6) * hu.v}, seg, beat, t + hu.t); }
-    else { if (en < .8 && /hat|ride|pedal/.test(e.a) && tick % TPB) continue; drum(e.a, t + hu.t + laid(e.a), e.v * (en < .8 ? .7 : en > 1 ? 1.1 : 1) * hu.v); }
+    const hu = hum(e.p, tick);
+    if (e.p === 'g') { if (skipG || (seg.ap && !chg)) continue; if (thin && !(lv && P.bev.comp)) continue; g = true; gtr({...e, v:e.v * en * hu.v}, seg, beat, at.g + hu.t); }
+    else if (e.p === 'b') { b = true; bass({...e, v:e.v * Math.min(1.1, .4 + en * .6) * hu.v}, seg, beat, at.b + hu.t); }
+    else { if (thin && !e.fill && /hat|ride|pedal/.test(e.a)) continue; drum(e.a, at.d + hu.t + laid(e.a), e.v * (en < .8 ? .7 : en > 1 ? 1.1 : 1) * hu.v); }
   }
   if (chg && seg.ap) {
     const spb = 60 / S.bpm;
-    if (!g) strum(seg.vo, t, (seg.ap === 'push' ? seg.len + 1.2 : seg.len + .15) * spb, seg.ap === 'push' ? .74 : .66, .009);
+    if (!g) strum(seg.vo, at.g, (seg.ap === 'push' ? seg.len + 1.2 : seg.len + .15) * spb, seg.ap === 'push' ? .74 : .66, .009);
     if (seg.ap === 'push') P.noG = Math.round((seg.start + seg.len) * TPB) % (P.hl.total * TPB);
   } else if (chg) {
-    if (!g && r.chg) gtr({a:r.chg, v:.7, len:Math.min(seg.len, 1.5)}, seg, beat, t);
-    if (!b) bass({a:'R', v:.85, len:Math.min(seg.len, 1)}, seg, beat, t);
+    if (!g && r.chg && !(lv && P.bev.comp)) gtr({a:r.chg, v:.7, len:Math.min(seg.len, 1.5)}, seg, beat, at.g);
+    if (!b) bass({a:'R', v:.85, len:Math.min(seg.len, 1)}, seg, beat, at.b);
   }
 }
 // 先読み：標準は0.3秒先まで音を予約（画面の処理で少し待たされても途切れない）。画面が裏に回ったときはさらに長く
@@ -3211,9 +3314,12 @@ function sched() {
   while (P.next < now + LOOK()) {
     if (P.endAt && P.next >= P.endAt - 1e-4) { P.on = false; clockOn(false); return; }
     if (P.cnt > 0) { doCount(-P.cnt, P.next); P.cnt--; P.next += spt; continue; }
+    if (P.pre) { auxTick(P.pre, P.next); P.next += spt; if (++P.pre.k >= P.pre.n) { P.pre = null; P.bev = null; } continue; }
+    if (P.post) { auxTick(P.post, P.next); P.next += spt; if (++P.post.k >= P.post.n) { P.post = null; P.vis.push({time:P.next, stop:true}); P.on = false; clockOn(false); return; } continue; }
     if (P.lpB != null && P.tick >= P.lpB) { P.tick = P.lpA; loopTick(); }
     if (P.tick >= end) {
       if (S.loop) { P.tick = 0; P.loopN = (P.loopN || 0) + 1; loopTick(); if (PRO.cmp()) P.hl = planHarm(P.tl, P.loopN); }
+      else if (live('end') && !REC.on && !DM.cur && !P.posted) { P.posted = true; P.post = endingAux(); continue; }
       else { P.vis.push({time:P.next, stop:true}); P.on = false; clockOn(false); return; }
     }
     doTick(P.tick, P.next);
@@ -3254,7 +3360,8 @@ function play(fromTick = 0) {
   if (!ctx) { toast('このブラウザは音の再生に対応していません'); return; }
   if (!S.chart.length) { toast('先にコードを追加してください'); return; }
   applyTone();
-  P.loopN = 0; P.noG = -1; rebuildTL(); P.map = compile(R()); P.melMap = buildMel();
+  P.loopN = 0; P.noG = -1; P.bev = null; P.wl = null; P.cpat = null; P.post = null; P.posted = false; rebuildTL(); P.melMap = buildMel();
+  P.pre = live('intro') && !REC.on && !REC.starting && !DM.cur && !(fromTick > 0) && !PR.on ? introAux() : null;
   const cb = P.cinBars != null ? P.cinBars : S.cin ? 1 : 0, end = P.tl.total * TPB, warm = outWake();
   P.tick = fromTick > 0 && fromTick < end ? Math.round(fromTick) : 0; P.cnt = cb * bpb() * TPB;
   const lp = P.lpPending || (!DM.cur && PR.on && PR.a != null ? {a:PR.a * bpb() * TPB, b:Math.min(end, (PR.b + 1) * bpb() * TPB)} : null);
@@ -3315,13 +3422,131 @@ function playScale(row, ch) {
 const MC = {on:false, ev:[]};
 const lightMode = () => { const p = S.ui && S.ui.perf; return p === 'light' || (p === 'auto' && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4)); };
 // ノリ：スウィング量（8分の裏の位置）、レイドバック（スネア・ハイハットを遅らせる）、ヒューマナイズ（揺れ）
-function grooveShift(tick, r) {
-  const G = S.groove; if (!G || G.sw == null) return 0;
-  const fr = tick % TPB; if (fr !== 6 && fr !== 8) return 0;
-  return (.5 + .22 * G.sw - fr / TPB) * 60 / S.bpm;
+const live = k => !DM.cur && !!(S.live && S.live.on && (!k || S.live[k]));
+// はね具合：ゆっくりは深く（長い：短い＝約2.2:1）、速くなるほど浅く。ドラムのライドは深め、ほかのパートは浅め。拍の頭は全員そろえる
+function swingRatio(part) { const b = S.bpm, d = b <= 120 ? 2.2 : Math.max(1.3, 2.2 - (b - 120) / 140 * .9); return part === 'd' ? d : Math.max(1.2, d * .8); }
+function grooveShift(tick, r, part) {
+  const G = S.groove, fr = tick % TPB; if (fr !== 6 && fr !== 8) return 0;
+  const spb = 60 / S.bpm, split = live() && r.sw && r.id !== 'shuffle';
+  if (G && G.sw != null) { let p = .5 + .22 * G.sw; if (split && part !== 'd') p = .5 + (p - .5) * .85; return (p - fr / TPB) * spb; }
+  if (!live() || !r.sw || fr !== 8) return 0;
+  const q = swingRatio(split ? part : 'd'); return (q / (1 + q) - fr / TPB) * spb;
 }
 const laid = k => /snare|hat|ride|pedal|rim|brush/.test(k) ? ((S.groove && S.groove.lb) || 0) / 1000 : 0;
-function hum() { const h = (S.groove && S.groove.hu) || 0; return h ? {t:(Math.random() - .5) * .024 * h, v:1 + (Math.random() - .5) * .3 * h} : {t:0, v:1}; }
+// 揺れ：前のずれを引きずりながらゆっくり変わる（1/f に近い）。速さの違う3つの揺れを足し、パートごとに別々に持つ。同じ瞬間の同じパートは一緒に動く
+const JT = {};
+function jit(p) {
+  const s = JT[p] = JT[p] || [0, 0, 0], ph = [.5, .9, .985]; let sum = 0;
+  for (let i = 0; i < 3; i++) { const g = Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(6.2832 * Math.random()); s[i] = ph[i] * s[i] + Math.sqrt(1 - ph[i] ** 2) * g; sum += s[i]; }
+  return sum / Math.sqrt(3);
+}
+function hum(p, tick) {
+  const h = (S.groove && S.groove.hu) || 0; if (!h) return {t:0, v:1};
+  const L = JT['_' + p]; let x = L && L.tick === tick ? L.x : null;
+  if (x == null) { x = Math.max(-.04, Math.min(.04, jit(p) * .016 * h)); JT['_' + p] = {tick, x}; }
+  return {t:x, v:1 + (Math.random() - .5) * .45 * h};
+}
+
+/* ---- 生の伴奏：1小節ごとに、コードのリズム・ベース・ドラムの強弱とフィルを組み立てる ---- */
+const RMAP = {};
+const mapOf = r => RMAP[r.id] || (RMAP[r.id] = compile(r));
+const rhyOf = seg => (P.sr && P.sr[seg.i]) || R();
+// コードのリズム：[拍, 弾き方, 長さ, 強さ, 食い（次のコードを先に弾く）]
+const CPAT = {
+  comp:[[[0,'hit',.9,.72],[1.5,'hit',.5,.8]], [[.5,'hit',.5,.66],[2,'hit',1,.74]], [[1.5,'hit',.4,.76],[3.5,'hit',.7,.72,1]], [[0,'hit',1.7,.7],[2.5,'hit',.5,.76]], [[1,'hit',.5,.66],[2.5,'hit',.4,.74],[3.5,'hit',.6,.7,1]], [[0,'chop',.4,.56],[1,'chop',.4,.7],[2,'chop',.4,.56],[3,'chop',.4,.7]]],
+  swing:[[[0,'chop',.55,.6],[1,'chop',.55,.82],[2,'chop',.55,.6],[3,'chop',.55,.82]], [[0,'chop',.55,.62],[1,'chop',.55,.8],[2,'chop',.55,.6],[3.5,'hit',.6,.7,1]], [[0,'chop',.55,.62],[1.5,'hit',.5,.74],[2,'chop',.5,.5],[3,'chop',.55,.8]]],
+  ballad:[[[0,'sus',2.4,.72],[2.5,'hit',1.4,.42]], [[0,'sus',3.6,.7]], [[0,'sus',1.4,.7],[1.5,'hit',.5,.4],[2,'sus',1.8,.52]], [[0,'sus',1.9,.7],[2,'sus',1.4,.5],[3.5,'hit',.5,.4,1]]],
+  waltz:[[[1,'hit',.7,.6],[2,'hit',.7,.55]], [[0,'hit',1.4,.62],[2,'hit',.6,.52]], [[1.5,'hit',1.2,.62]], [[0,'hit',.6,.55],[1.5,'hit',.5,.62]]],
+  bossa:[[[0,'pluck',.9,.7],[1.5,'pluck',.4,.6],[3,'pluck',.9,.64]], [[.5,'pluck',.4,.58],[2,'pluck',.9,.68],[3.5,'pluck',.9,.62,1]], [[0,'pluck',.9,.7],[1,'pluck',.5,.56],[2.5,'pluck',.6,.62],[3.5,'pluck',.9,.6,1]], [[.5,'pluck',.6,.62],[1.5,'pluck',.5,.58],[3,'pluck',.9,.62]]],
+  pop8:[[[0,'D',1,.86],[1,'D',.5,.7],[1.5,'U',1,.66],[2.5,'U',.5,.68],[3,'D',.5,.76],[3.5,'U',.5,.66]], [[0,'D',1,.86],[1,'D',.5,.7],[1.5,'U',.5,.6],[2,'D',.5,.74],[2.5,'U',.5,.6],[3,'D',.5,.76],[3.5,'U',.5,.66]], [[0,'D',1.5,.86],[1.5,'U',1,.66],[2.5,'U',.5,.64],[3,'D',.5,.78],[3.25,'cutU',.2,.4],[3.5,'U',.5,.7]]],
+};
+function compPat(r, k) {
+  const L = CPAT[r.id]; if (!L) return null;
+  const C = P.cpat = P.cpat && P.cpat.id === r.id ? P.cpat : {id:r.id, last:-1, a:0, b:1, g:-1}, g = Math.floor(k / 4);
+  const pick = () => { let i; do i = Math.floor(Math.random() * L.length); while (i === C.last && L.length > 1); C.last = i; return i; };
+  if (r.id === 'bossa') return L[(g % 2) * 2 + k % 2];                 // ボサは2小節で1組
+  if (r.id === 'swing' || r.id === 'pop8') return k % 4 === 3 ? L[1 + Math.floor(Math.random() * (L.length - 1))] : L[0];   // 基本の形を保ち、4小節目だけ変える
+  if (C.g !== g) { C.g = g; C.a = pick(); C.b = pick(); }              // 4小節ごとに形を入れかえ、最後の小節で少し変える
+  return L[k % 4 === 3 ? pick() : k % 2 ? C.b : C.a];
+}
+function liveBar(r, t0) {
+  const n = r.bpb, span = n * TPB, off = t0 % (r.bars * span), src = mapOf(r), m = new Map(), k = Math.round(t0 / span), H = P.hl || P.tl, tot = H.total * TPB;
+  const add = (tk, e) => { tk = Math.round(tk); if (tk < 0 || tk >= span) return; if (!m.has(tk)) m.set(tk, []); m.get(tk).push(e); };
+  const swT = b => { const f = Math.floor(b + 1e-6), x = b - f; return (f + (r.sw && Math.abs(x - .5) < 1e-6 ? 2 / 3 : x)) * TPB; };
+  for (let i = 0; i < span; i++) for (const e of src.get(off + i) || []) add(i, {...e});
+  const drop = f => { for (const [tk, L] of m) { const x = L.filter(e => !f(e, tk)); if (x.length) m.set(tk, x); else m.delete(tk); } };
+  const here = H.segs.filter(s => s.start * TPB < t0 + span - .5 && (s.start + s.len) * TPB > t0 + .5), endSeg = here[here.length - 1], nxS = endSeg && segNextReal(endSeg);
+  const turns = endSeg && nxS && nxS !== endSeg && (endSeg.start + endSeg.len) * TPB <= t0 + span + .5, en = secEnergy(here[0] || {i:-1});
+  // まとまり（フレーズ）の位置：セクションがあればその頭から数える
+  const sb = P.sb && here[0] && P.sb[here[0].i] || {b0:0, b1:H.total}, kb = Math.max(0, Math.round((t0 / TPB - sb.b0) / n)), secEnd = Math.abs(sb.b1 * TPB - (t0 + span)) < TPB;
+  const F = S.live.fill, isEnd = live('dyn') && F && !P.aux && (secEnd || (kb + 1) % F === 0) && (k > 0 || secEnd), isTop = live('dyn') && F && P.lastFill && !P.aux;
+  // コード
+  let comp = false; const cp = live('comp') && !P.aux ? compPat(r, k) : null;
+  if (cp) {
+    comp = true; drop(e => e.p === 'g');
+    cp.forEach(([b, a, len, v, ant]) => { if (en < .8 && cp.length > 2 && b % 1) return; const x = {p:'g', a, len, v}; if (ant) { if (!turns) x.len = Math.min(len, .5); else x.ant = true; } add(swT(b), x); });
+    const hit = s => [...m].some(([tk, L]) => tk + t0 >= s.start * TPB - .5 && tk + t0 < (s.start + s.len) * TPB - .5 && L.some(e => e.p === 'g' && !e.ant));
+    for (const s of here) if (!s.ap && !hit(s)) add(Math.max(0, s.start * TPB - t0), {p:'g', a:r.chg || 'hit', len:Math.min(s.len, 1), v:.66});
+  }
+  // ベース：小節の最後の音で次のコードへつなぐ。歩くベースには時々小さな「ゴースト」を足す
+  if (live('bass')) {
+    if (r.b === 'walk') { for (const b of [1, 3]) if (b < n && Math.random() < .13) add(swT(b + .5), {p:'b', a:'G', len:.28, v:.34}); }
+    else if (turns && nxS.ch.root !== endSeg.ch.root) {
+      const ks = [...m.keys()].filter(tk => tk >= (n - 1) * TPB && m.get(tk).some(e => e.p === 'b')).sort((a, b) => b - a);
+      if (ks.length) m.get(ks[0]).forEach(e => { if (e.p === 'b') e.a = r.b === 'bossa' || r.b === 'samba' ? 'N' : r.b === 'two' ? e.a : 'A'; });
+    }
+  }
+  // ドラム：2・4拍を強く、ゴースト、まとまりの終わりにフィル、次の頭にシンバル
+  if (live('dyn')) {
+    for (const [tk, L] of m) for (const e of L) if (e.p === 'd' && /hat|ride/.test(e.a)) { const on = tk % TPB === 0, bt = tk / TPB; e.v *= on ? (n === 4 ? (bt % 2 ? 1.14 : .94) : bt ? .95 : 1.08) : .92; }
+    const has = (tk, re) => (m.get(tk) || []).some(e => e.p === 'd' && re.test(e.a));
+    if (r.sw && r.id !== 'shuffle') { if (r.id !== 'ballad') for (let b = 0; b < n; b++) if (Math.random() < .2 * en) add(swT(b + .5), {p:'d', a:Math.random() < .75 ? 'snare' : 'kick', v:.13 + Math.random() * .1}); }
+    else if (['pop8', 'rock', 'pop16', 'city', 'funk16', 'hiphop'].includes(r.id)) {
+      for (const b of [1.75, 2.25, 3.25, .75]) if (Math.random() < (r.id === 'rock' ? .14 : .32) * en && !has(Math.round(b * TPB), /snare|kick/)) add(b * TPB, {p:'d', a:'snare', v:.13 + Math.random() * .06});
+      if (k % 2 && !isEnd && Math.random() < .55 && has(42, /hat/)) { drop((e, tk) => tk === 42 && e.p === 'd' && e.a === 'hat'); add(42, {p:'d', a:'hatO', v:.34}); }
+    }
+    if (isEnd) fillBar(r, add, drop, en, n);
+    if (isTop && en >= .8) { drop((e, tk) => tk === 0 && e.p === 'd' && /hat|ride/.test(e.a)); add(0, {p:'d', a:'crash', v:(r.sw || /bossa|samba/.test(r.id) ? .4 : .72) * Math.min(1.1, en)}); add(0, {p:'d', a:'kick', v:.6}); }
+    if (!P.aux) P.lastFill = isEnd;
+  }
+  return {m, comp, r:r.id};
+}
+const FILLS = {
+  jazz:[[[2,'snare',.3],[2 + 2/3,'snare',.4],[3,'tomH',.42],[3 + 1/3,'tomH',.4],[3 + 2/3,'tomF',.5]], [[3,'snare',.42],[3 + 2/3,'snare',.56]], [[2 + 2/3,'snare',.4],[3 + 2/3,'kick',.5],[3 + 1/3,'snare',.34]]],
+  pop:[[[3,'snare',.5],[3.25,'snare',.6],[3.5,'tomH',.7],[3.75,'tomF',.8]], [[2,'snare',.55],[2.25,'snare',.45],[2.5,'tomH',.65],[2.75,'tomH',.55],[3,'tomM',.72],[3.25,'tomM',.6],[3.5,'tomF',.8],[3.75,'tomF',.72]], [[3,'snare',.66],[3.5,'snare',.72],[3.75,'snare',.8]], [[2.5,'snare',.5],[3,'snare',.7],[3.25,'tomM',.6],[3.5,'tomF',.8]]],
+  latin:[[[3,'rim',.6],[3.5,'rim',.55],[3.75,'rim',.6]], [[2.5,'rim',.5],[3,'tomH',.36],[3.5,'tomF',.42]]],
+};
+function fillBar(r, add, drop, en, n) {
+  if (r.id === 'ballad' || r.id === 'arp') { add((n - 1) * TPB + 8, {p:'d', a:'brush', v:.5, fill:1}); return; }
+  const kind = r.sw && r.id !== 'shuffle' ? 'jazz' : /bossa|samba|reggae/.test(r.id) ? 'latin' : 'pop', L = FILLS[kind], F = L[en > 1 && kind === 'pop' ? 1 : Math.floor(Math.random() * L.length)], sh = n - 4, from = Math.min(...F.map(x => x[0])) + sh;
+  if (from < 0) return;
+  if (kind === 'pop') drop((e, tk) => e.p === 'd' && tk >= from * TPB - .5 && e.a !== 'kick');
+  F.forEach(([b, a, v]) => add((b + sh) * TPB + (r.sw && kind === 'pop' && Math.abs(b % 1 - .5) < 1e-6 ? 2 : 0), {p:'d', a, v:v * (en < .8 ? .7 : en > 1 ? 1.1 : 1), fill:1}));
+}
+// 自動のイントロ（2小節）と終わり（主和音を1小節のばす）。譜面には書かず、鳴らすときだけ付ける
+function auxOf(chart, one) {
+  const tl = timeline(chart), sv = [P.tl, P.hl]; P.tl = tl; const hl = {segs:tl.segs.map((s, k) => ({...s, k, i:-1})), total:tl.total}; [P.tl, P.hl] = sv;
+  return {hl, n:Math.round(tl.total * TPB), k:0, one};
+}
+const auxCh = (k, d, qs, dur) => { const root = mod(k.t + d), q = qs.find(x => TH.voicings(root, x, S.style).length) || 'maj'; return {root, q, bass:null, pref:null, dur, v:null}; };
+function introAux() {
+  const k = S.chart[0].lk || S.key, J = S.style === 'jazz', h = bpb() / 2, n = bpb(), a = n === 3 ? 3 : h;
+  const L = k.minor ? [[0, J ? 'm7' : 'm'], [8, J ? 'maj7' : 'maj'], [2, 'm7b5'], [7, '7']] : [[0, J ? 'maj7' : 'maj'], [9, J ? 'm7' : 'm'], [2, J ? 'm7' : 'm'], [7, J ? '13' : '7']];
+  return auxOf(L.map(([d, q]) => auxCh(k, d, [q, 'm7', '7', 'maj'], a)), false);
+}
+function endingAux() {
+  const c = S.chart[S.chart.length - 1], k = (c && c.lk) || S.key, J = S.style === 'jazz';
+  return auxOf([auxCh(k, 0, k.minor ? [J ? 'm6' : 'm', 'm'] : [J ? '69' : 'maj', 'maj7', 'maj'], bpb() * 2)], true);
+}
+function auxTick(x, t) {
+  const sv = {hl:P.hl, tl:P.tl, sx:P.sx, sr:P.sr, sb:P.sb}; Object.assign(P, {hl:x.hl, tl:x.hl, sx:null, sr:null, sb:null, aux:true});
+  try {
+    const r = R(), beat = x.k / TPB, seg = segAt(beat), chg = Math.abs(seg.start * TPB - x.k) < .5;
+    if (x.k % TPB === 0) P.vis.push({time:t, beat:Math.round(beat) % r.bpb, i:-1});
+    if (!x.one) band(x.k, t, seg, r, chg);
+    else if (x.k === 0) { const spb = 60 / S.bpm; strum(seg.vo, t, seg.len * spb * .95, .74, .03); bassNote(near(seg.ch.root, P.last, 28), t, seg.len * spb * .9, .85); drum('crash', t, r.sw ? .5 : .8); drum('kick', t, .7); }
+  } finally { Object.assign(P, sv, {aux:false}); }
+}
 // セクション：名前から伴奏の強さを決め、セクションの変わり目にフィルとクラッシュ
 const SECS = ['イントロ', 'Aメロ', 'Bメロ', 'サビ', '間奏', 'Cメロ', 'アウトロ'];
 const SEC_EN = {'イントロ':'low', 'Aメロ':'low', 'Bメロ':'mid', 'サビ':'high', '間奏':'mid', 'Cメロ':'mid', 'アウトロ':'low'};
@@ -3332,12 +3557,15 @@ function secList(chart = S.chart) {
   return out.filter(x => x.name || out.length > 1 || x.name === '');
 }
 function secIndex() {
-  P.sx = []; P.fx = new Map();
-  const ch = DM.cur ? null : S.chart; if (!ch || !ch.some(c => c.sec) || S.secFx === false) return;
-  const L = secList(ch);
+  P.sx = []; P.sr = []; P.sb = null; P.fx = new Map();
+  const ch = DM.cur ? null : S.chart; if (!ch || !ch.some(c => c.sec)) return;
+  const L = secList(ch), n = bpb(); P.sb = [];
+  for (const s of L) { const r = RHY.find(x => x.id === ch[s.i0].rid && x.bpb === n); for (let i = s.i0; i <= s.i1; i++) { P.sb[i] = s; if (r) P.sr[i] = r; } }
+  if (S.secFx === false) return;
   for (const s of L) { const en = EN_V[s.en || SEC_EN[s.name] || 'mid'] || 1; for (let i = s.i0; i <= s.i1; i++) P.sx[i] = en; }
+  const own = live('dyn') && S.live.fill;   // 生の伴奏のときは、フィルもシンバルも小節ごとに組み立てる
   L.forEach((s, k) => {
-    if (!k) return;
+    if (!k || own) return;
     const B = s.b0, en = P.sx[s.i0] || 1, f0 = Math.round((B - 1) * TPB);
     if (B >= 1) [0, 3, 6, 9].forEach((o, j) => P.fx.set(f0 + o, {k:'snare', v:.42 + j * .13}));
     if (en > 1) P.fx.set(Math.round(B * TPB), {k:'crash', v:.9});
@@ -4329,12 +4557,12 @@ function gdTake(it, v, fresh) {
   if (!fresh && GD.take && GD.take.k === k) return GD.take;
   if (P.ui || !ac()) return GD.take && GD.take.k === k ? GD.take : null;
   const kS = {key:S.key, bpm:S.bpm, loop:S.loop, cin:S.cin, melOn:S.melOn}, kD = DM.cur;
-  const kP = {on:P.on, hl:P.hl, tl:P.tl, map:P.map, melMap:P.melMap, vis:P.vis, loopN:P.loopN, noG:P.noG, solo:P.solo, sx:P.sx, fx:P.fx};
+  const kP = {on:P.on, hl:P.hl, tl:P.tl, map:P.map, melMap:P.melMap, vis:P.vis, loopN:P.loopN, noG:P.noG, solo:P.solo, sx:P.sx, fx:P.fx, bev:null, wl:null};
   const LOOPS = 2, bars = new Map(); let n = 4, sw = false;
   GD.take = null; MC.on = true; MC.ev = []; MC.solo = true; MC.adl = false;
   try {
     DM.cur = {...sp, gid:it.id, gv:v, shift:GD.shift, chart:DCH(sp.prog, GD.shift)}; S.key = DKEY(sp.key, GD.shift); S.bpm = sp.bpm || 126; S.melOn = false;
-    spReset(); P.loopN = 0; P.noG = -1; rebuildTL(); P.map = compile(R()); P.melMap = buildMel(); P.vis = []; soloReset();
+    spReset(); P.loopN = 0; P.noG = -1; P.bev = null; P.wl = null; P.cpat = null; rebuildTL(); P.melMap = buildMel(); P.vis = []; soloReset();
     n = bpb(); sw = !!R().sw;
     const end = P.tl.total * TPB, span = n * TPB, spt = 60 / S.bpm / TPB;
     for (let L = 0; L < LOOPS; L++) {
@@ -5619,7 +5847,7 @@ function openSections() {
   const draw = () => {
     const L = S.chart.some(c => c.sec) ? secList() : [], n = bpb(), {i} = cur();
     const rows = L.map((s, k) => `<div class="secrow"><b>${esc(s.name || '（名前なし）')}</b><span>${Math.round((s.b1 - s.b0) / n * 10) / 10}小節</span>
-      <select data-sen="${k}" aria-label="伴奏の強さ"><option value="">伴奏：自動</option>${['low', 'mid', 'high'].map(v => `<option value="${v}"${s.en === v ? ' selected' : ''}>${{low:'静か', mid:'ふつう', high:'盛り上げ'}[v]}</option>`).join('')}</select>
+      <select data-sen="${k}" aria-label="伴奏の強さ"><option value="">伴奏：自動</option>${['low', 'mid', 'high'].map(v => `<option value="${v}"${s.en === v ? ' selected' : ''}>${{low:'静か', mid:'ふつう', high:'盛り上げ'}[v]}</option>`).join('')}</select><select data-srh="${k}" aria-label="このセクションのリズム"><option value="">リズム：曲と同じ</option>${RHY.filter(r => r.bpb === n).map(r => `<option value="${r.id}"${S.chart[s.i0].rid === r.id ? ' selected' : ''}>${esc(r.n)}</option>`).join('')}</select>
       <span class="secbtn"><button data-sup="${k}" aria-label="上へ"${k ? '' : ' disabled'}>↑</button><button data-sdn="${k}" aria-label="下へ"${k < L.length - 1 ? '' : ' disabled'}>↓</button><button data-sdup="${k}">複製</button><button data-sdel="${k}" aria-label="削除">✕</button></span></div>`).join('');
     sheetBody(`<p class="note">セクション（Aメロ・Bメロ・サビなど）は、譜面で選んだコードから始まります。並べ替え・複製・削除はセクション単位でできます。</p>
       <div class="lbl">選んでいるコード${i >= 0 ? `（${esc(nm(S.chart[i]))}・${i + 1}番目）` : ''}からセクションを始める</div>
@@ -5633,6 +5861,7 @@ function openSections() {
   sheet('曲の構成（セクション）', '', e => {
     const t = e.target.closest('button,select'); if (!t) return;
     if (e.type === 'input' && t.dataset.sen != null) { const s = secList()[+t.dataset.sen]; S.chart[s.i0].en = t.value || null; refresh(); return; }
+    if (e.type === 'input' && t.dataset.srh != null) { const c = S.chart[secList()[+t.dataset.srh].i0]; if (t.value) c.rid = t.value; else delete c.rid; refresh(); return; }
     if (e.type !== 'click') return;
     const d = t.dataset, {i} = cur();
     if (d.snew != null && i >= 0) { pushUndo(); S.chart[i].sec = d.snew || undefined; if (!d.snew) delete S.chart[i].sec; refresh(); }
@@ -6153,10 +6382,10 @@ function renderExport() {
 const XP = {loops:1, solo:false};
 function midiBuild(loops, withSolo) {
   if (P.ui) stop(); if (!ac() || !S.chart.length) return null; applyTone();
-  const keep = {on:P.on, hl:P.hl, tl:P.tl, map:P.map, melMap:P.melMap, vis:P.vis, loopN:P.loopN, noG:P.noG, solo:P.solo, sx:P.sx, fx:P.fx};
+  const keep = {on:P.on, hl:P.hl, tl:P.tl, map:P.map, melMap:P.melMap, vis:P.vis, loopN:P.loopN, noG:P.noG, solo:P.solo, sx:P.sx, fx:P.fx, bev:null, wl:null};
   MC.on = true; MC.ev = []; MC.solo = withSolo; MC.adl = withSolo && adlCheck() && adlBars() > 0;
   try {
-    P.loopN = 0; P.noG = -1; rebuildTL(); P.map = compile(R()); P.melMap = buildMel(); P.vis = []; soloReset();
+    P.loopN = 0; P.noG = -1; P.bev = null; P.wl = null; P.cpat = null; rebuildTL(); P.melMap = buildMel(); P.vis = []; soloReset();
     const end = P.tl.total * TPB, spt = 60 / S.bpm / TPB;
     for (let L = 0; L < loops; L++) { if (L) { P.loopN = L; if (PRO.cmp()) P.hl = planHarm(P.tl, L); } for (let tk = 0; tk < end; tk++) { doTick(tk, (L * end + tk) * spt); if (P.vis.length > 500) P.vis.length = 0; } }
   } finally { MC.on = false; Object.assign(P, keep); }
@@ -6164,7 +6393,7 @@ function midiBuild(loops, withSolo) {
 }
 function smf(ev) {
   const DIV = 480, q = t => Math.max(0, Math.round(t * S.bpm / 60 * DIV)), inst = S.inst !== 'auto' ? S.inst : R().tone;
-  const GP = {jazz:26, clean:27, steel:25, nylon:24, crunch:29, lead:30, epiano:4, organ:16, pad:89}, DK = {kick:36, snare:38, hat:42, pedal:44, ride:51, rim:37, brush:38, crash:49, click:37};
+  const GP = {jazz:26, clean:27, steel:25, nylon:24, crunch:29, lead:30, piano:0, epiano:4, organ:16, pad:89}, DK = {kick:36, snare:38, hat:42, pedal:44, ride:51, rim:37, brush:38, crash:49, click:37, hatO:46, tomH:50, tomM:47, tomF:43};
   const T = [['ギター', 0, GP[inst] ?? 26, 'g'], ['ベース', 1, S.style === 'pop' ? 33 : 32, 'b'], ['ドラム', 9, 0, 'd'], ['アドリブ', 2, S.solo.tone === 'vibes' ? 11 : 26, 's'], ['メロディ', 3, {vibes:11, guitar:26, nylon:24}[S.melInst] || 11, 'm']];
   const vl = n => { const b = [n & 127]; while (n >>= 7) b.unshift((n & 127) | 128); return b; }, str = s => [...new TextEncoder().encode(s)];
   const chunk = (id, data) => [...str(id), (data.length >>> 24) & 255, (data.length >>> 16) & 255, (data.length >>> 8) & 255, data.length & 255, ...data];
@@ -6593,17 +6822,21 @@ function openDisp() {
 }
 
 /* ---- 楽器・ノリ（伴奏の設定の中） ---- */
-const INSTS = [['auto', 'リズムに合わせる'], ['jazz', 'ジャズギター'], ['clean', 'クリーン'], ['steel', 'アコギ'], ['nylon', 'ナイロン'], ['crunch', 'エレキ（クランチ）'], ['lead', 'エレキ（歪み）'], ['epiano', 'エレピ'], ['organ', 'オルガン'], ['pad', 'シンセパッド']];
+const INSTS = [['auto', 'リズムに合わせる'], ['jazz', 'ジャズギター'], ['clean', 'クリーン'], ['steel', 'アコギ'], ['nylon', 'ナイロン'], ['crunch', 'エレキ（クランチ）'], ['lead', 'エレキ（歪み）'], ['piano', 'ピアノ'], ['epiano', 'エレピ'], ['organ', 'オルガン'], ['pad', 'シンセパッド']];
 function renderGroove() {
   const G = S.groove, sw = G.sw == null ? null : G.sw;
   $('#instSel').innerHTML = INSTS.map(([v, l]) => `<button data-inst="${v}" aria-pressed="${S.inst === v}">${l}</button>`).join('');
-  $('#grooveBox').innerHTML = `<div class="tg"><span>スウィングの量を変える<small class="sub">オフ＝リズムの標準。0%でまっすぐ、100%で強く跳ねる</small></span><button class="sw" data-gsw aria-pressed="${sw != null}"></button></div>
+  const L = S.live, lsw = (k, l, s) => `<div class="tg"><span>${l}<small class="sub">${s}</small></span><button class="sw" data-lv2="${k}" aria-pressed="${!!L[k]}" aria-label="${l}"></button></div>`;
+  $('#grooveBox').innerHTML = `<div class="tg big"><span>人が弾いているような伴奏<small class="sub">ベースが歩き、コードのリズムが変わり、フィルや強弱が付きます。オフ＝決まった形をくり返す</small></span><button class="sw" data-lv2="on" aria-pressed="${!!L.on}" aria-label="人が弾いているような伴奏"></button></div>
+    ${L.on ? `<div class="chips"><span class="clb">フィル（区切りのドラム）</span>${[[0, 'なし'], [4, '4小節ごと'], [8, '8小節ごと']].map(([v, l]) => `<button data-lfill="${v}" aria-pressed="${L.fill === v}">${l}</button>`).join('')}</div>
+    <details class="more"><summary>もっと細かく</summary>${lsw('bass', 'ベースが次のコードへつなぐ', '同じ音のくり返しではなく、歩くように動きます')}${lsw('comp', 'コードのリズムを入れかえる', '小節ごとに刻みを変え、時々次のコードを先に弾きます')}${lsw('dyn', '強弱・小さなスネア・フィル', '2・4拍目を強く、区切りでフィルとシンバル')}${lsw('vl', '押さえ方を自動でつなげる', '進行全体で、音の動きが少ない形を選びます（ピンで固定した形はそのまま）')}${lsw('intro', 'イントロを付けて始める', '再生のたびに2小節の前奏が入ります')}${lsw('end', '最後をのばして終わる', 'ループをオフにしたとき、最後に主和音で締めます')}</details>` : ''}
+    <div class="tg"><span>スウィングの量を自分で決める<small class="sub">オフ＝テンポに合わせて自動（ゆっくりは深く、速いほど浅く）</small></span><button class="sw" data-gsw aria-pressed="${sw != null}"></button></div>
     ${sw != null ? `<div class="vrow"><span class="clb">まっすぐ</span><input type="range" min="-1" max="1" step=".05" value="${sw}" data-gv="sw" aria-label="スウィングの量"><span class="clb">跳ねる</span></div>` : ''}
     <div class="vrow"><span class="clb">もたり（レイドバック）<b>${G.lb}ms</b></span><input type="range" min="0" max="30" step="1" value="${G.lb}" data-gv="lb" aria-label="レイドバック"></div>
     <div class="vrow"><span class="clb">人間っぽい揺れ<b>${Math.round(G.hu * 100)}%</b></span><input type="range" min="0" max="1" step=".05" value="${G.hu}" data-gv="hu" aria-label="揺れ"></div>`;
 }
 $('#instSel').addEventListener('click', e => { const b = e.target.closest('[data-inst]'); if (!b) return; S.inst = b.dataset.inst; if (A.ctx) applyTone(); renderGroove(); save(); if (!P.ui && ac()) previewChord(cur().ch); });
-$('#grooveBox').addEventListener('click', e => { const b = e.target.closest('[data-gsw]'); if (!b) return; S.groove.sw = S.groove.sw == null ? (R().sw ? .5 : 0) : null; renderGroove(); save(); });
+$('#grooveBox').addEventListener('click', e => { const q = e.target.closest('[data-lv2],[data-lfill]'); if (q) { if (q.dataset.lv2) S.live[q.dataset.lv2] = !S.live[q.dataset.lv2]; else S.live.fill = +q.dataset.lfill; if (P.ui) rebuildTL(); const op = !!$('#grooveBox details[open]'); renderGroove(); if (op && $('#grooveBox details')) $('#grooveBox details').open = true; save(); return; } const b = e.target.closest('[data-gsw]'); if (!b) return; S.groove.sw = S.groove.sw == null ? (R().sw ? .5 : 0) : null; renderGroove(); save(); });
 $('#grooveBox').addEventListener('input', e => { const k = e.target.dataset.gv; if (!k) return; S.groove[k] = +e.target.value; const lb = e.target.parentElement.querySelector('b'); if (lb) lb.textContent = k === 'lb' ? S.groove.lb + 'ms' : Math.round(S.groove.hu * 100) + '%'; save(); });
 
 /* ---- 体験チュートリアル ---- */
