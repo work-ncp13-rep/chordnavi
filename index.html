@@ -2927,13 +2927,12 @@ function renderChart() {
 }
 const plusHTML = f => `<button class="plus" data-plus${f ? ` style="flex:${f} 1 0"` : ''} aria-label="ここに次のコードを足す">＋</button>`;
 const ghostHTML = f => `<button class="ch ghost hand" data-ghost${f ? ` style="flex:${f} 1 0"` : ''} aria-label="仮に置いたコード。タップで決定">${chordHTML(S.trial.seq ? S.trial.seq[0] : S.trial)}</button>`;
-// 仮置き：1回目のタップで点線で置いて、前のコードからつないで鳴らす。2回目で決定
+// 仮置き：1回目のタップで点線で置いて、触ったコードだけを鳴らす。2回目で決定（音は鳴らさない）
 function trial(c) {
   if (S.ui.tap1) { S.repl != null ? replWith(c) : addChord(c); return; }
-  S.trial = c; const at = S.repl != null ? S.repl : insAt(), prev = S.chart[at - 1];
-  renderChart(); renderPan(); renderGbar(); const g = document.querySelector('#bars .ghost'); if (g) { const b = g.parentElement, box = $('#bars'); if (b.offsetTop + b.offsetHeight > box.scrollTop + box.clientHeight || b.offsetTop < box.scrollTop) box.scrollTop = b.offsetTop - 4; }
+  S.trial = c; renderChart(); renderPan(); renderGbar(); const g = document.querySelector('#bars .ghost'); if (g) { const b = g.parentElement, box = $('#bars'); if (b.offsetTop + b.offsetHeight > box.scrollTop + box.clientHeight || b.offsetTop < box.scrollTop) box.scrollTop = b.offsetTop - 4; }
   if (P.ui) return;
-  previewSeq([...(prev ? [prev] : []), ...(c.seq || [c])]);
+  c.seq ? previewSeq(c.seq) : previewChord(c);
 }
 function trialOk() { const c = S.trial; if (!c) return; S.trial = null; if (S.repl != null) replWith(c); else addChord(c, true); }
 function replWith(c) {
@@ -3009,7 +3008,7 @@ function renderGbar() {
 }
 $('#gbar').addEventListener('click', e => {
   const b = e.target.closest('[data-gb]'); if (!b) return; const k = b.dataset.gb;
-  if (k === 'ok') trialOk(); else if (k === 'no') { S.trial = null; pvCut(); refresh(); } else if (k === 'rx') { S.repl = null; refresh(); }
+  if (k === 'ok') trialOk(); else if (k === 'no') { S.trial = null; PSQ++; pvCut(); refresh(); } else if (k === 'rx') { S.repl = null; refresh(); }
   else if (k === 'play') play(); else if (k === 'keep') openMy(); else if (k === 'snd') { renderSet(); bs('#bsSet'); } else if (k === 'stage') openStage();
 });
 /* 1回だけのヒント：その画面を初めて開いたときに出す。メニューからもう一度出せる */
@@ -3250,8 +3249,11 @@ function ac() {
     try { if (navigator.audioSession) navigator.audioSession.type = A.sess || 'playback'; } catch (e) {}
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
-    comp.connect(ctx.destination);
-    A.comp = comp; A.master = ctx.createGain(); A.master.gain.value = .9; A.master.connect(comp);
+    // 仕上げ段：音が重なって上限を超えるとバリッと割れるので、少し下げてから、上限の手前でなめらかに抑える
+    const og = ctx.createGain(), lim = ctx.createDynamicsCompressor(), sc = ctx.createWaveShaper();
+    og.gain.value = .7; lim.threshold.value = -7; lim.knee.value = 4; lim.ratio.value = 16; lim.attack.value = .002; lim.release.value = .14; sc.curve = safeCurve(); sc.oversample = '2x';
+    comp.connect(og); og.connect(lim); lim.connect(sc); sc.connect(ctx.destination);
+    A.comp = comp; A.fin = sc; A.wk = null; A.lastOut = null; A.master = ctx.createGain(); A.master.gain.value = .9; A.master.connect(comp);
     A.tone = ctx.createBiquadFilter(); A.tone.type = 'lowpass'; A.tone.Q.value = .5; A.tone.connect(A.master);
     A.drv = ctx.createWaveShaper(); A.drv.oversample = '2x'; A.drv.connect(A.tone);
     A.gG = ctx.createGain(); A.gG.connect(A.drv);
@@ -3264,7 +3266,7 @@ function ac() {
     A.dl = ctx.createDelay(1.5);
     const dlf = ctx.createBiquadFilter(), fb = ctx.createGain(), dw = ctx.createGain();
     dlf.type = 'lowpass'; dlf.frequency.value = 2300; fb.gain.value = .3; dw.gain.value = .17;
-    sl.connect(A.dl); A.dl.connect(dlf); dlf.connect(fb); fb.connect(A.dl); dlf.connect(dw); dw.connect(A.master);
+    sl.connect(A.dl); A.dl.connect(dlf); dlf.connect(fb); fb.connect(A.dl); dlf.connect(dw); dw.connect(A.master); A.dw = dw;
     A.rv = ctx.createConvolver();
     const sr = ctx.sampleRate, ir = ctx.createBuffer(2, Math.floor(sr * 1.5), sr);
     for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 2.6); }
@@ -3291,26 +3293,25 @@ function rebuildAudio(opt) {
 // iPhoneはマイクを閉じると端末の周波数が元に戻る。古い音声エンジンのまま鳴らすと音程がずれることがあるので、次に鳴らす前に作り直す
 document.addEventListener('visibilitychange', () => { if (P.on) sched(); });
 // 出力のウォームアップ：Bluetoothイヤホンや、マイクを開いた直後のスマホは、鳴り始めの0.5〜1秒が聞こえないことがある。
-// 聞こえないほど小さな音を流しておいて出力を起こしておき、カウントの1拍目から確実に鳴らす
+// 鳴らす直前の1.6秒だけ、ごく小さな音で出力を起こす。前は止めたあとも流し続けていて、サーッという雑音になっていた
+const WAKE = 1.6;
 function outWake() {
-  const ctx = A.ctx; if (!ctx) return 0;
-  clearTimeout(A.kaOff);
-  if (!A.ka || A.ka.ctx !== ctx) {
-    try {
-      const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = .0004;
-      s.connect(g); g.connect(ctx.destination); s.start();
-      A.ka = {ctx, s, t0:ctx.currentTime};
-    } catch (e) { return 9; }
-  }
-  return ctx.currentTime - A.ka.t0;
+  const ctx = A.ctx; if (!ctx) return 0; const now = ctx.currentTime;
+  if (A.wk && now < A.wk.t0 + WAKE) return now - A.wk.t0;
+  if (P.on || (A.lastOut != null && now - A.lastOut < 8)) return 9;   // さっきまで鳴っていれば、出力はまだ起きている
+  try {
+    const len = Math.ceil(ctx.sampleRate * WAKE), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.min(1, i / 2000, (len - i) / (len * .3));
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = .0003;
+    s.connect(g); g.connect(ctx.destination); s.start(now);
+    A.wk = {t0:now}; A.lastOut = now + WAKE;
+  } catch (e) { return 9; }
+  return 0;
 }
-function outSleep(after = 25000) {
-  clearTimeout(A.kaOff);
-  A.kaOff = setTimeout(() => { if (A.ka && !P.on && !(typeof REC !== 'undefined' && (REC.on || REC.view))) { try { A.ka.s.stop(); } catch (e) {} A.ka = null; } }, after);
-}
+const safeCurve = () => { const n = 4097, c = new Float32Array(n), k = .75; for (let i = 0; i < n; i++) { const x = i * 2 / (n - 1) - 1, a = Math.abs(x); c[i] = Math.sign(x) * (a <= k ? a : k + (1 - k) * .8 * Math.tanh((a - k) / ((1 - k) * .8))); } return c; };
 function freshCtx() { if (A.stale && !P.ui) { A.stale = false; rebuildAudio(null); } }
+// すっと細くなって消える（いきなり切らない）
+function fadeOut(g, t) { const v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); for (const [d, k] of [[.06, .42], [.14, .14], [.24, .04], [.42, 0]]) g.linearRampToValueAtTime(v * k, t + d); }
 // 停止したときは、先読みで予約済みの音ごと楽器の通り道を差し替えて、確実に消す
 function swapBuses() {
   const ctx = A.ctx; if (!ctx || !A.dst) return;
@@ -3318,11 +3319,18 @@ function swapBuses() {
   for (const k of Object.keys(A.dst)) {
     const old = A[k], nw = ctx.createGain();
     nw.gain.value = old.gain.value; A.dst[k].forEach(d => nw.connect(d)); A[k] = nw;
-    old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0, t + .06);
+    fadeOut(old.gain, t);
     setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 6000);
   }
+  if (A.dw) { const g = A.dw.gain; g.cancelScheduledValues(t); g.setValueAtTime(.17, t); g.linearRampToValueAtTime(0, t + .3); g.setValueAtTime(0, t + 1.4); g.linearRampToValueAtTime(.17, t + 1.5); }   // やまびこも一緒に消す
   setVols();
 }
+// 音の終わり：弦の響きが自然に細くなるように消す。録音された音が先に終わるときは、その手前から消し始める（急に途切れない）
+function endEnv(g, amp, t, end, life, tau) {
+  const z = t + life, f = Math.max(t + .01, Math.min(end, z - Math.min(.65, life * .3))), k = f < end ? .14 : tau;
+  g.gain.setValueAtTime(amp, f); g.gain.setTargetAtTime(0, f, k); return Math.min(z, f + k * 7);
+}
+const relT2 = d => A.rel || (d > .6 ? .11 : .05);   // 伸ばした音はゆっくり、短く切る音は歯切れよく
 function silentUnlock() {
   try {
     const sr = 8000, n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
@@ -3396,9 +3404,9 @@ function smpNote(name, m, t, dur, vel, dest, rel = .08, fx) {
   const life = (e.buf.duration - e.off) / pr, end = t + Math.max(.04, dur), amp = vel * e.norm;
   pbFx(src.playbackRate, pr, t, end, rel, fx);
   g.gain.setValueAtTime(amp, t);
-  if (end < t + life) { g.gain.setValueAtTime(amp, end); g.gain.exponentialRampToValueAtTime(.0005, end + rel); }
+  const off = endEnv(g, amp, t, end, life, A.rel || Math.max(rel * .5, relT2(dur)));
   src.connect(g); g.connect(dest);
-  src.start(t, e.off); src.stop(Math.min(end + rel + .02, t + life));
+  src.start(t, e.off); src.stop(off);
   return true;
 }
 function sndStat() {
@@ -3444,9 +3452,9 @@ function pluck(m, t, dur, vel) {
   s.buffer = buf; s.playbackRate.value = rate;
   const end = t + Math.max(.04, dur), life = buf.duration / rate;
   g.gain.setValueAtTime(vel, t);
-  if (end < t + life) { g.gain.setValueAtTime(vel, end); g.gain.exponentialRampToValueAtTime(.0005, end + .09); }
+  const off = endEnv(g, vel, t, end, life, relT2(dur));
   s.connect(g); g.connect(A.rtG || A.gG);
-  s.start(t); s.stop(Math.min(end + .12, t + life));
+  s.start(t); s.stop(off);
 }
 function strum(notes, t, dur, vel, sp) {
   if (A.syn) sp = Math.min(sp, .004); else if (A.gi === 'piano') sp = Math.min(sp, .007);
@@ -3723,9 +3731,9 @@ function lead(m, t, dur, vel, ex) {
   const life = buf.duration / rate, end = t + Math.max(.06, dur);
   pbFx(s.playbackRate, rate, t, end, .06, ex);
   g.gain.setValueAtTime(vel * 1.1, t);
-  if (end < t + life) { g.gain.setValueAtTime(vel * 1.1, end); g.gain.exponentialRampToValueAtTime(.0005, end + .06); }
+  const off = endEnv(g, vel * 1.1, t, end, life, relT2(dur));
   s.connect(g); g.connect(A.gS);
-  s.start(t); s.stop(Math.min(end + .1, t + life));
+  s.start(t); s.stop(off);
 }
 /* ---------- song melody ---------- */
 const MELI = {vibes:'vibes', guitar:'gtr-clean', nylon:'gtr-nylon'};
@@ -3746,8 +3754,8 @@ function melNote(m, t, dur, vel) {
   src.buffer = buf; src.playbackRate.value = rate;
   const life = buf.duration / rate, end = t + Math.max(.06, dur);
   g.gain.setValueAtTime(vel, t);
-  if (end < t + life) { g.gain.setValueAtTime(vel, end); g.gain.exponentialRampToValueAtTime(.0005, end + .06); }
-  src.connect(g); g.connect(A.gM); src.start(t); src.stop(Math.min(end + .1, t + life));
+  const off = endEnv(g, vel, t, end, life, relT2(dur));
+  src.connect(g); g.connect(A.gM); src.start(t); src.stop(off);
 }
 function buildMel() {
   const map = new Map();
@@ -4095,7 +4103,7 @@ function stop() {
     if (!REC.on && !(REC.stems && REC.stems.length)) swapBuses();
     else { const g = A.master.gain, t = A.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + .08); g.setValueAtTime(.9, t + .5); }
   }
-  techHide(); if (DM.cur) demoEnd(); outSleep();
+  techHide(); if (DM.cur) demoEnd(); if (A.ctx) A.lastOut = A.ctx.currentTime;
   setPlaying(-1); setDot(-1); clearBarNow(); renderChart(); renderDock(); updateStage();
   if (S.pan === 'scale') renderPan();
 }
@@ -4103,16 +4111,17 @@ function restartIfPlaying() { if (P.ui) { stop(); setTimeout(play, 520); } }
 // 試聴は専用の通り道で鳴らし、次の試聴が来たら前の音をすぐ消す（前のコードと重ならない）
 function pvCut() {
   const p = A.pv; if (!p || !A.ctx) return; A.pv = null; const t = A.ctx.currentTime;
-  for (const g of [p.g, p.b]) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .035); }
-  setTimeout(() => { try { p.g.disconnect(); p.b.disconnect(); } catch (e) {} }, 250);
+  for (const g of [p.g, p.b, p.s]) fadeOut(g.gain, t);
+  setTimeout(() => { try { p.g.disconnect(); p.b.disconnect(); p.s.disconnect(); } catch (e) {} }, 900);
 }
 function pvRoute(fn) {
   if (!ac()) return; pvCut();
-  const g = A.ctx.createGain(), b = A.ctx.createGain(); g.connect(A.gG); b.connect(A.gB);
-  A.pv = {g, b}; A.rtG = g; A.rtB = b;
-  try { fn(); } finally { A.rtG = null; A.rtB = null; }
+  const g = A.ctx.createGain(), b = A.ctx.createGain(), s = A.ctx.createGain(), gS = A.gS; g.connect(A.gG); b.connect(A.gB); s.connect(gS);
+  A.pv = {g, b, s}; A.rtG = g; A.rtB = b; A.gS = s; A.rel = .2;
+  try { fn(); } finally { A.rtG = null; A.rtB = null; A.gS = gS; A.rel = 0; }
 }
-function previewChord(c, v) {
+function previewChord(c, v, inSeq) {
+  if (!inSeq) PSQ++;
   if (!ac()) return;
   applyTone();
   const vv = v || pickVoicing({...c, v:c.v}, null);
@@ -5692,7 +5701,7 @@ async function capOpen(stream, stems, withAcc) {
   stems.forEach(s => names.push(s.name));
   const n = names.length, mg = ctx.createChannelMerger(n), nodes = [mg];
   const C = {n, names, sr:ctx.sampleRate, ch:names.map(() => []), len:0, i0:-1, lvl:0, on:false, si:names.indexOf('sync'), vi:names.indexOf('voice'), nodes, done:null, sp:null};
-  if (withAcc) { const sp = C.sp = ctx.createChannelSplitter(2); A.comp.connect(sp); sp.connect(mg, 0, 0); sp.connect(mg, 1, 1); nodes.push(sp); }
+  if (withAcc) { const sp = C.sp = ctx.createChannelSplitter(2); A.fin.connect(sp); sp.connect(mg, 0, 0); sp.connect(mg, 1, 1); nodes.push(sp); }
   const sy = C.sy = ctx.createConstantSource(); sy.offset.value = 0; sy.start(); sy.connect(mg, 0, C.si); nodes.push(sy);
   const mono = src => { const g = ctx.createGain(); g.channelCount = 1; g.channelCountMode = 'explicit'; g.channelInterpretation = 'speakers'; src.connect(g); nodes.push(g); return g; };
   if (stream) { const ms = ctx.createMediaStreamSource(stream); nodes.push(ms); mono(ms).connect(mg, 0, C.vi); }
@@ -5730,7 +5739,7 @@ function capClose(C) {
   if (C.wk) C.wk.port.onmessage = null;
   for (const nd of C.nodes) { try { nd.disconnect(); } catch (e) {} }
   try { C.sy.stop(); } catch (e) {}
-  if (C.sp) { try { A.comp.disconnect(C.sp); } catch (e) {} }
+  if (C.sp) { try { A.fin.disconnect(C.sp); } catch (e) {} }
 }
 // アドリブ・メロディを伴奏から分けて録る（あとで音量を変えられるように）。聞こえ方は普段と同じ。
 function stemOpen(name, src) {
@@ -6231,7 +6240,7 @@ async function rvPlanNote() {
   }
   if (REC.view === 'review' && RP.fmt === f && $('#rvNote')) $('#rvNote').textContent = s;
 }
-function recOnClose() { pvStop(); REC.open = false; if (!REC.on) outSleep(8000); }
+function recOnClose() { pvStop(); REC.open = false; }
 function recOpen() {
   if (REC.on) { recStopNow(); return; }
   REC.open = true; if (ac()) outWake();
@@ -7787,7 +7796,9 @@ function defDur(at) {
   const pos = S.chart.reduce((a, c) => a + c.dur, 0) % n;
   return pos ? n - pos : n;
 }
-function previewSeq(seq) { seq.forEach((x, j) => setTimeout(() => previewChord(x), j * 470)); }
+// 続けて試聴：途中で別の所を触ったら、残りは鳴らさない
+let PSQ = 0;
+function previewSeq(seq) { const id = ++PSQ; seq.forEach((x, j) => setTimeout(() => { if (id === PSQ && !P.ui) previewChord(x, null, true); }, j * 560)); }
 function addChord(c, quiet) {
   pushUndo(); touch();
   const at = insAt();
@@ -8079,8 +8090,8 @@ pan.addEventListener('click', e => {
   if (e.target.closest('[data-qmore]')) { S.qopen = !S.qopen; return; }
   const q = e.target.closest('[data-q]'); if (q) { S.inp.q = q.dataset.q; renderPan(); previewChord({root:S.inp.root, q:S.inp.q, bass:null}); return; }
   if (e.target.closest('[data-ip]')) { previewChord({root:S.inp.root, q:S.inp.q, bass:null}); return; }
-  if (e.target.closest('[data-iadd]')) { addChord({root:S.inp.root, q:S.inp.q, bass:null, pref:null}); return; }
-  if (e.target.closest('[data-irep]') && i >= 0) { pushUndo(); touch(); Object.assign(ch, {root:S.inp.root, q:S.inp.q, bass:null, pref:null, v:null, scAuto:true}); previewChord(ch); refresh(); return; }
+  if (e.target.closest('[data-iadd]')) { addChord({root:S.inp.root, q:S.inp.q, bass:null, pref:null}, true); return; }
+  if (e.target.closest('[data-irep]') && i >= 0) { pushUndo(); touch(); Object.assign(ch, {root:S.inp.root, q:S.inp.q, bass:null, pref:null, v:null, scAuto:true}); refresh(); return; }
   // scale
   if (e.target.closest('[data-scx]')) { S.scOpen = !S.scOpen; renderPan(); return; }
   const fp = e.target.closest('[data-fp]'); if (fp) { S.fbPos = +fp.dataset.fp; renderPan(); return; }
